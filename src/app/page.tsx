@@ -1,69 +1,29 @@
-import Image from "next/image";
-import styles from "./page.module.css";
+import Link from "next/link";
+import { site } from "@/lib/site";
 
+/** Home. Built section by section (docs/status.md); the hero scene is the next piece of work. */
 export default function Home() {
   return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className={styles.intro}>
-          <h1>
-            To get started, edit the{" "}
-            <code className={styles.code}>page.tsx</code> file.
-          </h1>
-          <p>
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className={styles.secondary}
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+    <section className="wrap" style={{ paddingBlock: "clamp(72px, 14vh, 160px)" }} aria-labelledby="hero-title">
+      <h1 id="hero-title" style={{ maxWidth: "12.5em" }}>
+        Growth does not happen by chance, it is by choice.
+      </h1>
+      <p className="lede" style={{ marginTop: 28, fontFamily: "var(--f-display)", fontSize: "var(--t-h3)" }}>
+        It requires a structured system.
+        <br />
+        We design and build it.
+      </p>
+      <div style={{ display: "flex", flexWrap: "wrap", gap: 12, marginTop: 36 }}>
+        <Link className="btn" href={site.cta.href}>
+          {site.cta.label}
+        </Link>
+        <a className="btn btn--line" href={site.whatsapp.href}>
+          {site.whatsapp.label}
+        </a>
+      </div>
+      <p className="quiet" style={{ marginTop: 16 }}>
+        Pick a time that suits you. We confirm within 24 hours.
+      </p>
+    </section>
   );
 }

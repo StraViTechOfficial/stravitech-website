@@ -1,0 +1,64 @@
+/* Foundations: DESIGN.md §2. Change values here, nowhere else. */
+:root {
+  /* canvas and surface steps (elevation = one step up in fill) */
+  --bg: #0a0f1c;
+  --s1: #0d1322;
+  --s2: #10172a;
+  --s3: #151d31;
+  --s4: #1b2540;
+
+  /* one blue-white line tint at three strengths */
+  --line: rgba(222, 230, 242, 0.08);
+  --line-2: rgba(222, 230, 242, 0.15);
+  --line-3: rgba(222, 230, 242, 0.26);
+
+  /* text */
+  --ink: #edf0f4;
+  --ink-2: #a5aebb;
+  --ink-3: #737e8f;
+
+  /* cyan = the change (law 7) */
+  --cyan: #4fc3e0;
+  --cyan-fill: #12a5c9;
+  --cyan-wash: rgba(79, 195, 224, 0.1);
+
+  /* status colours: inside scenes only (law 17) */
+  --wait: #e0a94f;
+  --done: #5cc296;
+  --stop: #e2726b;
+
+  /* buttons */
+  --btn-bg: #edf0f4;
+  --btn-bg-h: #ffffff;
+  --btn-ink: #0a1633;
+
+  /* type */
+  --f-display: var(--font-newsreader), Georgia, serif;
+  --f-body: var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-word: var(--font-sora), var(--font-inter), sans-serif;
+  --f-mono: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+
+  --t-h1: clamp(2.5rem, 1.2rem + 4.4vw, 4.75rem);
+  --t-h2: clamp(2rem, 1.2rem + 2.6vw, 3.5rem);
+  --t-h3: clamp(1.375rem, 1.1rem + 0.9vw, 1.75rem);
+  --t-lede: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
+  --t-body: 1.0625rem;
+  --t-small: 0.9375rem;
+
+  /* shape (by role) */
+  --r-ctl: 3px;
+  --r-chip: 4px;
+  --r-win: 8px;
+
+  /* layout */
+  --wrap: 1240px;
+  --gut: clamp(20px, 4vw, 48px);
+  --hdr: 68px;
+  --sec: clamp(72px, 10vw, 144px);
+
+  /* motion (DESIGN §5) */
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --hover-in: 50ms;
+  --hover-out: 300ms;
+  --step: 420ms;
+}

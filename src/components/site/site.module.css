@@ -1,0 +1,38 @@
+/* header: 68px, one hairline under it, solid canvas (no blur, law 3) */
+.hdr { position: sticky; top: 0; z-index: 40; height: var(--hdr); background: var(--bg); border-bottom: 1px solid var(--line); }
+.hdrIn { display: flex; align-items: center; height: 100%; gap: 36px; }
+.brand { display: inline-flex; align-items: center; gap: 10px; margin-right: auto; }
+.brandTile { width: 34px; height: 34px; border-radius: var(--r-chip); }
+.brandName { font: 600 20px/1 var(--f-word); letter-spacing: -0.02em; color: var(--ink); }
+.brandName span { color: var(--cyan-fill); }
+.nav { display: flex; gap: 28px; font-size: 0.9375rem; color: var(--ink-2); }
+.nav a, .ftr a { transition: color var(--hover-out) var(--ease); }
+.nav a:hover, .ftr a:hover { color: var(--ink); transition-duration: var(--hover-in); }
+
+.menu { display: none; position: relative; }
+.menu summary { list-style: none; display: grid; place-items: center; width: 44px; height: 44px; margin-right: -10px; cursor: pointer; }
+.menu summary::-webkit-details-marker { display: none; }
+.menu summary span, .menu summary span::before { display: block; width: 20px; height: 1.5px; background: var(--ink); content: ""; }
+.menu summary span::before { transform: translateY(6px); }
+.menu summary span { transform: translateY(-3px); }
+.menuPanel { position: fixed; inset: var(--hdr) 0 auto; display: grid; gap: 4px; padding: 12px var(--gut) 24px; background: var(--s1); border-bottom: 1px solid var(--line-2); }
+.menuPanel a:not(:global(.btn)) { padding: 14px 0; border-bottom: 1px solid var(--line); font-size: 1.0625rem; }
+.menuPanel :global(.btn) { margin-top: 16px; }
+
+@media (max-width: 880px) {
+  .hdr .nav, .hdr .hdrCta { display: none; }
+  .menu { display: block; }
+}
+
+/* footer */
+.ftr { border-top: 1px solid var(--line); padding: 64px 0 40px; font-size: 0.906rem; color: var(--ink-2); }
+.ftrGrid { display: grid; grid-template-columns: 1.3fr 1.2fr 0.8fr 1fr; gap: 32px; }
+.ftrAbout { display: grid; gap: 16px; align-content: start; justify-items: start; }
+.ftr h3 { font: 600 0.8125rem/1.4 var(--f-body); letter-spacing: 0; color: var(--ink); margin-bottom: 12px; }
+.ftr nav, .ftrContact { display: grid; gap: 8px; align-content: start; justify-items: start; }
+.ftrAddr { color: var(--ink-3); font-size: 0.844rem; }
+.ftrWhere { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--line); }
+.ftrWhere span { color: var(--ink-3); }
+.ftrBase { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-top: 20px; color: var(--ink-3); font-size: 0.8125rem; }
+@media (max-width: 960px) { .ftrGrid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 560px) { .ftrGrid { grid-template-columns: 1fr; } }
