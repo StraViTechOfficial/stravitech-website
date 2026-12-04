@@ -15,6 +15,7 @@ const paths = {
   building: "M3.5 13.5v-10a1 1 0 0 1 1-1h7a1 1 0 0 1 1 1v10M2 13.5h12M6 5.5h1M9 5.5h1M6 8h1M9 8h1M7 13.5v-2.5h2v2.5",
   pause: "M5.5 3.5v9M10.5 3.5v9",
   play: "M5 3.2v9.6l7.5-4.8L5 3.2z",
+  whatsapp: "M8 2a6 6 0 0 0-5.2 9L2 14l3.1-.8A6 6 0 1 0 8 2zM6 5.7c0 2.2 2.1 4.3 4.3 4.3l.7-1.1-1.3-.6-.7.5a3.3 3.3 0 0 1-1.8-1.8l.5-.7L7 5 6 5.7z",
 } as const;
 
 export type IconName = keyof typeof paths;

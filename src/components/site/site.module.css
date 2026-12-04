@@ -1,6 +1,11 @@
 /* header: 68px, one hairline under it, solid canvas (no blur, law 3) */
 .hdr { position: sticky; top: 0; z-index: 40; height: var(--hdr); background: var(--bg); border-bottom: 1px solid var(--line); }
 .hdrIn { display: flex; align-items: center; height: 100%; gap: 36px; }
+/* over the Home hero the header is clear until the page scrolls (Hero.tsx sets data-top) */
+.hdr { transition: background-color var(--hover-out) var(--ease), border-color var(--hover-out) var(--ease); }
+:global(body:has([data-hero][data-top])) .hdr:not(:has(details[open])) { background: transparent; border-color: transparent; }
+:global(body:has([data-hero][data-top])) .nav { color: var(--film-ink-2); }
+@media (scripting: none) { :global(body:has([data-hero])) .hdr { position: relative; background: transparent; border-color: transparent; } }
 .brand { display: inline-flex; align-items: center; gap: 10px; margin-right: auto; }
 .brandTile { width: 34px; height: 34px; border-radius: var(--r-chip); }
 .brandName { font: 600 20px/1 var(--f-word); letter-spacing: -0.02em; color: var(--ink); }

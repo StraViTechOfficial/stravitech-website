@@ -23,138 +23,52 @@
 
 ### Content
 
-| Element | Copy | Notes |
-|---|---|---|
-| **Eyebrow** | Business growth firm | The category (D22), so a first-time visitor knows what StraViTech is in one look (D85) |
-| **Headline (H1)** | Growth does not happen by chance, it is by choice. | Founder wording (D60, confirmed by D84). The page's only H1 |
-| **Subline, line 1** | It requires a structured system. | Lede style |
-| **Subline, line 2 (accent)** | We design and build it. | Accent style (see UI). This is the core claim (D23) in its shortest form |
-| **Primary button** | Schedule a free consultation | D43. Leads to the contact form |
-| **Secondary button** | Message us on WhatsApp | D44. Pre-filled message: "Hi StraViTech, I'd like to schedule a free consultation about my business." |
-| **Microcopy** (under the buttons) | Pick a time that suits you. We confirm within 24 hours. | D44, D15 |
-| **Story captions** | Step cards: Your business today [confirm] · Vision → Direction · Structure → Accountability · Operations → Execution · Presence → Visibility, each with its area descriptor (D19). Final frame: Direction + Accountability + Execution + Visibility → Growth, area names small above each term | D59, D91, D92. Never numbered (D7) |
-| **Story label** (screen readers, `aria-label`) | A business grows, one area at a time. It starts as an established office building. Vision brings direction: a cyan blueprint of a bigger building is drawn. Structure brings accountability: a steel frame rises inside it. Operations bring execution: the floors fill and light up as work moves through them. Presence brings visibility: the sign lights up and people arrive. The finished building stands complete: direction, accountability, execution and visibility, together, lead to growth. | Full sentences; inner parts `aria-hidden`; captions `data-nosnippet` |
-| **Control labels** | Pause story · Replay story · Play story | Visible icon, text label for screen readers |
-
-**Voice check (`voice-guide.md` §3.9):** headline about the result, not "we" ✔ · lines ≤ 12 words ✔ · no banned words or structures ✔ · negation set-up in the H1 accepted as a founder override (D60, D84) · size-, sector- and location-neutral ✔ · British spelling, sentence case ✔.
+| Element | Copy |
+|---|---|
+| **Headline (H1)** | Growth does not happen by chance, it is by choice. |
+| **Subline** | It requires a structured system. / We design and build it. |
+| **Primary button** | Schedule a free consultation → contact form |
+| **Secondary button** | Message us on WhatsApp. Pre-filled: "Hi StraViTech, I'd like to schedule a free consultation about my business." |
+| **Microcopy** | Pick a time that suits you. We confirm within 24 hours. |
+| **Control labels** | Pause background video · Play background video |
 
 ### UI
+- Full-screen film behind the text, dark navy grade, text in the left column. The header is clear over the film and turns solid on scroll.
+- Headline and subline in Newsreader, buttons and microcopy in Inter.
+- Film: 13.5 s silent loop (shop, worried owner, laptop, the shop grows into a glass building, handshake). Files in `public/media/hero/`.
 
-```
-DESKTOP (≥ 960 px)
-① opening (0–1.5 s)                         ② final layout (buttons appear after the story)
-┌──────────────────────────────────────┐    ┌──────────────────────────────────────┐
-│                                      │    │ BUSINESS GROWTH FIRM  ┌────────────┐ │
-│  Growth does not happen by chance,   │ →  │ Growth does not       │ story      │ │
-│          it is by choice.            │    │ happen by chance,     │ panel      │ │
-│                                      │    │ it is by choice.      │            │ │
-│                                      │    │ It requires a …       │            │ │
-│                                      │    │ We design and build it└────────────┘ │
-│                                      │    │ [Schedule a free consultation] [◯ WhatsApp]  │
-│                                      │    │ Pick a time that suits you. …        │
-└──────────────────────────────────────┘    └──────────────────────────────────────┘
- headline alone, centred                       text 6 cols (buttons under the subline) · panel 6 cols
-
-PHONE (375 px): eyebrow · headline (3 lines) · subline · stacked buttons · microcopy · story panel
-```
-
-| Item | Spec |
-|---|---|
-| **Surface** | Light (white) section; the story sits in a **Navy 950 story panel** (C30) with the blueprint grid (D71, D77). Not a full dark hero |
-| **Layout** | Desktop: the hero fills the first screen (viewport height minus the header). Text 6 columns, story panel 6, vertically centred; the buttons and microcopy sit **in the left column under the subline**. Phones: text, buttons, then the panel |
-| **Eyebrow** | `--text-label` (Inter 600, uppercase, +0.08em), Grey 600 |
-| **Headline** | Sora 600, Navy 800, with **"Growth" and "choice" in Cyan 600** (`#0E93B4`, the cyan for large display words on light, D94), tracking −0.03em, line height 1.04. Final layout: three lines ("Growth does not / happen by chance, / it is by choice."), sized so the longest line fills the text column (up to 64 px). Opening state: two lines, centred, sized to the page width (up to 112 px), tracking −0.035em. Phones: 34 → 48 px |
-| **Subline** | **70% of the headline size**, Sora, line height 1.2 (D95). Line 1 Sora 500, Navy 800. Line 2 "We design and build it." Sora 600 in **Cyan 600**, the same cyan as "choice" (D94), with a short Cyan 500 line (2 px, 64 px wide) drawn under it |
-| **Buttons** | C9 primary (Navy 800) and secondary (navy outline, single-colour WhatsApp glyph). Desktop: large size (56 px high), side by side in the left column under the subline; hidden during the opening and the story, then they grow from their centres (H1). Phones: stacked full width under the subline |
-| **Microcopy** | `--text-small`, Grey 600, under the buttons |
-| **Story panel** | Aspect 4:3 desktop and phone. Building in flat front elevation (D77). Captions sit along the panel's foot: four slots in fixed order (Vision · Structure · Operations · Presence), `--text-label`, each with a small cyan dot; a slot is dim until its beat, then lights and **stays lit**, so the final frame shows all four. Layout: two rows of two (tablet and desktop; one row from 1440 px), one per line on phones |
-| **Control** | One 44 × 44 px button inside the panel, lower right (top right on phones, clear of the captions): Pause / Play / Replay (M5) |
-| **Finished frame in HTML** | The panel ships with the finished building and all four captions lit (no JS, reduced motion, print) |
-| **Mobile sticky bar** | Appears only after the hero leaves the screen (G5) |
-
-### Motion
-
-**H1 Hero sequence (desktop, D89, D93).** A guided flow, one thing at a time:
+### Motion (desktop, on a full page load)
 
 | Time | What happens |
 |---|---|
-| 0.0 s | The headline stands alone, large and centred on two lines ("Growth" and "choice" in cyan). It is the LCP element, never faded |
-| 1.5 s | It moves and scales into the left column over 1.0 s (FLIP, transform only, `--ease-in-out`) |
-| 2.5 s | "Business growth firm" fades in above it |
-| 2.6 s | "It requires a structured system." slides in from the left (24 px, 600 ms) |
-| 2.8 s | "We design and build it." slides in after it; the cyan line draws under it at 3.2 s |
-| 3.3 s | The story panel fades in (600 ms) |
-| 3.6 s | The building story starts (H2) |
-| ≈ 32 s | When the story ends, the two buttons **grow from their own centres** (scale 0 → 1, 450 ms, no bounce, the second 100 ms after the first); the microcopy fades in after them |
+| 0.0 s | The headline stands alone, large and centred on two lines |
+| 1.5 s | It moves into the left column over 1 s |
+| 2.6 s | The two sublines slide in from the left |
+| 4.3 s | The buttons grow from their centres, then the microcopy fades in. They come early if the reader scrolls or tabs to them |
 
-**The buttons appear earlier** the moment the visitor moves on: scrolls more than 80 px, presses the story's pause button, or reaches them with the keyboard (they stay focusable while hidden). Their space is kept from the start, so nothing shifts. The header's "Schedule a free consultation" stays visible throughout.
-
-**Phones (D93):** no centred opening; buttons visible from the start, under the text. The two subline lines slide in from the left (0.3 s, 0.45 s), then the cyan line draws. **Reduced motion and no JS:** the final layout at once, buttons visible. Built in `prototype/js/hero.js`.
-
-**H2 Building story (desktop, 28.5 s, plays once, step by step, D91, D92).** M5 Story timeline. The story introduces **one area at a time**: a step card in the caption area names the step ("Vision → Direction" plus the area's fixed descriptor, D19), then the drawing for that area plays, then it holds so the reader takes it in. Colours follow D72: the existing building in story greys, everything StraViTech adds in cyan, the result in Navy 800, Soft Tint and Cyan 300 with cyan accents. Starts after the hero opening settles (D89).
-
-| Time | Step card (caption area) | What the drawing does |
-|---|---|---|
-| 0.0–3.0 s | **Your business today** [confirm wording] | The established four-floor building fades in, in story greys; at 1.5 s one window light changes, so it reads as occupied |
-| 3.0–8.6 s | **Vision → Direction** · Where the business is going, and the targets that get it there | 3.8 s a cyan dimension line rises beside the building · 4.2–6.4 s a dashed cyan outline of the taller, wider building draws around it, node dots at its corners · 6.4 s dimension ticks mark the new height (no numbers) · hold |
-| 8.6–14.4 s | **Structure → Accountability** · Who owns what, who decides, how leadership reviews progress | 9.3 s steel columns rise from the ground, one after another · 10.5 s beams set in floor by floor; the existing floors sit inside the new frame · 12.2 s one cyan diagonal brace locks in · 12.6 s the blueprint fades to a faint trace · hold |
-| 14.4–20.4 s | **Operations → Execution** · How work, documents, approvals and money move | 15.0 s the floors fill bottom to top and the old grey building hands over to them; the lift shaft appears · 16.6 s windows light floor by floor · 17.4 s the lift runs up · 18.2 s cyan dots move along the floors: work moving through the business · hold |
-| 20.4–26.0 s | **Presence → Visibility** · How the market finds, judges and contacts the business | 21.1 s the roof sign appears and lights in cyan (no text, no logo) · 22.1 s a soft light passes across the glass · 22.5 s two or three people walk in towards the entrance · hold |
-| 26.0–28.5 s | **The sum** (D92) | The caption area builds the equation term by term: **Direction + Accountability + Execution + Visibility**, each with its area name small above it, then **→ Growth** on its own line in Cyan 300 |
-| 28.5 s → | | Ambient (M6) until paused or off screen: window lights change, the lift moves, a person walks past |
-
-**Step card style:** area name and outcome word in Sora 600 (18 → 22 px), the area name white, the arrow and outcome in Cyan 300; the descriptor below in small text. One card at a time, each rising in and fading out within its step; the caption area keeps one height throughout. The finished frame (no JS, reduced motion) shows the full sum: Direction + Accountability + Execution + Visibility → Growth.
-
-**H2m Building story (phone, about 23 s).** The same timeline at 0.8×. Simpler drawing: one wide window per bay, one walking figure fewer, no glass light.
-
-**Replay on return (D96):** once played, if the panel leaves the screen completely (the reader has scrolled a section away) and later comes back into view, the story starts again from the beginning. Small scrolls that keep any part of it on screen do not restart it, and a story the reader paused stays paused.
-
-**Rules (all from 4.3 / 4.4):** pauses off screen and in a hidden tab; Pause/Replay control throughout (WCAG 2.2.2); transform and opacity only, plus M2 stroke drawing on small paths; silent; reduced motion shows the finished frame with a Play button; inline SVG + CSS ≤ 60 KB (about 27 KB).
-
-### Decisions for section 1
-- **D84:** headline and subline stay in the founder's wording (Q5.1-a, option A).
-- **D85:** the category "Business growth firm" shows as an eyebrow above the H1 (Q5.1-b, option A).
-
-### Facts still needed (not blocking section 1)
-- None for the hero. Before section 2: client names and logo files (SVG preferred).
+Phones start in the finished layout over a lighter copy of the film. Reduced motion, data saver and no JavaScript show the finished layout over a still image. Built in `src/components/home/Hero.tsx`.
 
 ---
 
-### Build notes (prototype)
-- Files: `prototype/index.html` (§1 markup), `prototype/css/home.css` (hero layout and story timeline), shared foundation in `prototype/css/tokens.css`, `base.css`, `components.css`, `prototype/js/motion.js`, `site.js`.
-- The building SVG is generated by `prototype/tools/build_hero_story.py` (edit timings there, then run it). Story SVG: about 25 KB (budget 60 KB).
-- Phones use the same timeline at 0.8× (12 s) with one wide window per bay, one walking figure fewer and no glass band.
+## 2. Clients: "Trusted by"
 
-## 2. Client names: "Trusted by" (D98)
-
-**One point (principle 45):** real businesses run on what StraViTech built. Scan-layer proof: names and logos, no sentences.
+**One point:** real businesses run on what StraViTech built. Names and logos, no sentences.
 
 ### Content
-| Element | Copy | Notes |
-|---|---|---|
-| **Label** (H2, label style) | Trusted by | Founder wording (D98) |
-| **Clients** (in this order) | Krisha Mechatronics · Marriotz (MEEP: Marriotz Electromech & Engineering Projects) · Sara Optics · Offertag · Reform (Business & Financial Services) · Dalal · U in sUccess · Bulbule Enterprise | All eight, permission granted (D9). No industry labels (D29). Each links to its case study once one exists |
-| **Alt text** | The client's name as they write it | Sara Optics and Dalal supply icons only, so their names are set in type beside the icon (the text is the name; the icon is decorative) |
-| **Row label** (screen readers) | Client logos. Focus or hover to pause. | The row itself is focusable |
-
-### UI
-| Item | Spec |
+| Element | Copy |
 |---|---|
-| **Place** | Directly under the hero, white surface, `--space-7` above and `--space-8` below |
-| **Label** | Centred, Sora 600, 1.3 rem, Navy 800: the same style and size as the header name (D99) |
-| **Logos** | In their own colours (D99). Heights set per logo for equal visual weight (base 34 px phone, 40 px desktop). Files in `prototype/img/clients/` prepared for a light background: white or black backgrounds removed, white lettering (Reform, Marriotz) set in Navy 800, trimmed, WebP at 2× |
-| **Loop** | One row across the container, edges fading out (mask), seamless endless loop |
-| **No JS / reduced motion** | A still, centred, wrapping row showing all eight |
+| **Heading (H2)** | Trusted by |
+| **Clients** (in this order) | Krisha Mechatronics · Marriotz Electromech & Engineering Projects · Sara Optics · Offertag · Reform Business & Financial Services · Dalal · U in sUccess · Bulbule Enterprise. Permission granted for all eight. Sara Optics and Dalal supply icons only, so their names are set in type |
 
-### Motion
-- **Endless loop** at 36 px/s, leftwards. It **eases** to a stop and back (no jerks).
-- **Pauses** on mouse hover, on press-and-hold (touch), on keyboard focus (the row itself is focusable), and when off screen or the tab is hidden. No pause button (D99).
-- **Drag and swipe:** mouse drag or touch swipe moves the row; on release it keeps the fling speed and glides back to its normal speed. A drag never triggers a click. Vertical page scrolling on phones stays native.
-- Built in `prototype/js/logos.js`.
+### UI and motion
+- One endless row directly under the hero, fading out at both edges. New clients are added in `src/lib/clients.ts`.
+- It drifts left at 32 px/s, also on hover. Dragging, swiping or scrolling sideways moves it either way; a throw keeps its speed and glides back to the pace. Press and hold, or keyboard focus, stops it.
+- Reduced motion and no JavaScript show every logo in a still, wrapping row.
+- Logo colour: one colour or full colour, on a review toggle until the founder picks.
 
 ### Facts still needed
-- A larger Bulbule Enterprise logo (the file supplied is 115 × 36 px and looks soft on high-resolution screens).
-- What was built for Reform, U in sUccess, Bulbule Enterprise and Offertag (for case studies, proof inventory §5).
+- A larger Bulbule Enterprise logo (the file is 98 × 34 px).
+- What was built for Reform, U in sUccess, Bulbule Enterprise and Offertag (for case studies).
 
 ## 3. Problems and solutions (D110, D111)
 

@@ -43,11 +43,13 @@ Why this resolves the "AI-made" problem while staying dark and mock-led: what ge
 2. **Hairlines, not cards.** A group of items is one outlined container with inner dividers, or rows between rules. Separate floating boxes are the exception and need a reason.
 3. **No glow, no gradient, no glass, no grain.** The only gradient on the site is inside the logo. A mask that fades a scene into the canvas is allowed.
 4. **No shadow on the page.** A scene window may carry one shadow in the canvas colour to seat it; nothing else does.
-5. **One frame system.** The site has a single drawn frame language used everywhere: container rails, hairline dividers, and one small marker (corner tick or figure label). It is chosen once, in the Home hero, and never mixed with a second texture.
+5. **One frame system.** The site has a single drawn frame language used everywhere: container rails, hairline dividers, and one small marker (corner tick or figure label). It is chosen once and never mixed with a second texture.
 6. **No eyebrow pills.** The H2 names the section. Where a label is truly needed it is one quiet sentence-case word or a small mono figure number.
 7. **Cyan means the change.** It marks the moment StraViTech's contribution arrives in a scene, the active step, and the "Vi". It is never on buttons, borders, numerals and labels at once. At most one cyan element is visible per screen outside a scene.
 8. **Buttons:** primary is light on navy, secondary is a hairline outline; 3 px radius; two sizes. Hover changes colour only.
 9. **Icons:** one line set, 1.5–1.75 px stroke, 16–20 px, inline SVG, in text colour. No icon tiles, no coloured icons, no emoji.
+
+**Agreed exception: the Home hero (D147).** It is a full-screen film with a navy grade and scrim gradients. Laws 3, 10 and 12, and the ban on stock imagery, do not apply to it. Nothing else on the site uses footage.
 
 ## 4. Laws: scenes and mocks
 
@@ -76,6 +78,8 @@ Why this resolves the "AI-made" problem while staying dark and mock-led: what ge
 29. **Hover never moves the layout.** Colour or brightness only. No lift, tilt, cursor-following light or magnetic effects.
 30. **Compositor only.** Animate transform and opacity; SVG stroke drawing is allowed on small drawings.
 
+**Agreed exception: the Home client logos (D149)** are a moving row, so laws 25 and 27 and the marquee ban do not apply to it.
+
 ## 6. Laws: sections, pages and type
 
 31. **One point per section, carried by the heading** (principles 45–48). Heading plus scene must make the point without the body text.
@@ -84,7 +88,7 @@ Why this resolves the "AI-made" problem while staying dark and mock-led: what ge
 34. **Two-level headings:** the first sentence in primary text, the continuation in secondary, inside one heading, where a section would otherwise need a heading and a paragraph.
 35. **Numbers are set as numbers:** tabular figures, a small mono or uppercase caption beneath, a hairline between them. Only real, sourced numbers.
 36. **Numbered markers only for real sequences** (the five stages).
-37. **Logos: two treatments, switchable during review.** One colour (drawn in text colour through a mask) and full colour, both in the same hairline grid, each linking to its case study; a review switch flips between them until the founder picks one. No white tiles in either.
+37. **Logos: two treatments, switchable during review.** One colour (drawn in text colour through a mask) and full colour, both in the same moving row, each linking to its case study; a review switch flips between them until the founder picks one. No white tiles in either.
 38. **Pages tell their own story.** No section, scene or CTA is reused from another page; a page type shares its template, not its content.
 39. **Every page ends in one invitation:** the consultation button and WhatsApp, written from upside and ease.
 
@@ -136,7 +140,7 @@ Why this resolves the "AI-made" problem while staying dark and mock-led: what ge
 
 | Item | State |
 |---|---|
-| Frame marker (law 5) | Chosen in the Home hero |
+| Frame marker (law 5) | Not chosen yet; the Home hero does not use one |
 | Client logos (law 37) | Both treatments behind a review switch until the founder picks |
 
 The research behind these laws (reference-site teardowns, the AI-slop audit, earlier studies) is archived outside this repository in `~/stravitech/website-prototype/` (`research/ref-dark-product-sites/`, `research/ai-slop/`). It is not needed to build.
