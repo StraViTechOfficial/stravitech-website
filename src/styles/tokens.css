@@ -36,11 +36,13 @@
   --f-display: var(--font-newsreader), Georgia, serif;
   --f-body: var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --f-word: var(--font-sora), var(--font-inter), sans-serif;
+  --f-pen: var(--font-caveat), "Segoe Print", cursive; /* pen notes on documents inside scenes */
   --f-mono: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
 
   --t-h1: clamp(2.5rem, 1.2rem + 4.4vw, 4.75rem);
   --t-h2: clamp(2rem, 1.2rem + 2.6vw, 3.5rem);
   --t-h3: clamp(1.375rem, 1.1rem + 0.9vw, 1.75rem);
+  --t-reason: clamp(1.75rem, 1.15rem + 1.6vw, 2.375rem);
   --t-lede: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
   --t-body: 1.0625rem;
   --t-small: 0.9375rem;
@@ -73,4 +75,148 @@
   --t-hero-centre: min(7.4rem, calc((min(100vw, 1800px) - 2 * var(--gut)) / 17.6));
   --ease-move: cubic-bezier(0.65, 0, 0.35, 1);
   --ease-settle: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* everyday tools in problem scenes: a desktop in dark mode (neutral greys, so they differ from the business system) */
+  --os-0: #191919;
+  --os-1: #202020;
+  --os-2: #2b2b2b;
+  --os-3: #383838;
+  --os-line: rgba(255, 255, 255, 0.09);
+  --os-ink: #f2f2f2;
+  --os-ink-2: #bdbdbd;
+  --os-ink-3: #8d8d8d;
+  --os-blue: #6aa5f2;
+  --os-sheet: #1f9d61;
+  --os-doc: #3f7fd6;
+  --os-pdf: #d9534c;
+  --os-pic: #8b72dd;
+  --os-folder: #e9b949;
+  --chat-bg: #0e171c;
+  --chat-bar: #1f2b32;
+  --chat-mine: #0c5547;
+  --chat-read: #58b9e6;
+
+  /* printed documents inside scenes */
+  --paper: #f3f4f6;
+  --paper-ink: #1b2230;
+  --paper-2: #667083;
+  --paper-line: #d8dce3;
+  --paper-stop: #c23b33;
+  --paper-done: #1b7f55;
+  --paper-done-wash: #dff0e7;
+
+  /* client apps shown in Client work, in their own colours */
+  --app-bg: #f7f8fa;
+  --app-card: #ffffff;
+  --app-sel: #f1f3f5;
+  --app-line: #e3e6ea;
+  --app-line-2: #cbd1d9;
+  --app-ink: #1a1d21;
+  --app-ink-2: #4f5864;
+  --app-ink-3: #697381;
+  --app-done: #15803d;
+  --app-done-wash: #e7f6ec;
+  --app-wait: #d97706;
+  --app-wait-wash: #fcf1e2;
+  --app-info: #2563eb;
+  --app-info-wash: #e7eefd;
+  --app-stop: #c62828;
+  --app-bar: #98a1ad;
+  --app-star: #e5a100;
+  --krisha: #eb1e25;
+  --krisha-wash: #ffe4e4;
+  --biz: #0b7391; /* "Your business", the sample company on How we work */
+  --offertag: #0a2353;
+
+  /* "Your business" on How we work: one colour per team and per area; amber and red stay for status */
+  --biz-deep: #0a3542;
+  --biz-soft: #b9dbe4;
+  --hue-blue: #2563eb;
+  --hue-blue-wash: #e8effe;
+  --hue-violet: #7048e8;
+  --hue-violet-wash: #f0ebfe;
+  --hue-teal: #0b8aa8;
+  --hue-teal-wash: #e1f4f8;
+  --hue-green: #12855a;
+  --hue-green-wash: #e2f6ec;
+  --hue-amber: #c96a04;
+  --hue-amber-wash: #fdf0dc;
+  --note: #ffedab;
+  --note-ink: #4b3a05;
+  --dots: #d9dee5;
+
+  /* Google, as it is */
+  --g-blue: #4285f4;
+  --g-red: #ea4335;
+  --g-yellow: #fbbc05;
+  --g-green: #34a853;
+  --g-link: #1a0dab;
+  --g-ai: #f2f6fe;
+  --map: #e9eef0;
+  --map-park: #cdebd2;
+  --map-water: #b5dff0;
+
+  /* Marriotz's app, as it is */
+  --meep-bg: #eaedf0;
+  --meep-side: #eef0f3;
+  --meep-soft: #f2f4f6;
+  --meep-on: #d2d5d8;
+  --meep-hover: #e0e3e6;
+  --meep-print: #e7e9ed;
+  --meep-th: #e6e8eb;
+  --meep-line: #d6dade;
+  --meep-line-2: #c8cdd2;
+  --meep-line-3: #9aa1a9;
+  --meep-ink: #0c121a;
+  --meep-ink-2: #535b65;
+  --meep-black: #0c121a;
+  --meep-done: #00785a;
+  --meep-done-wash: #d3e9e4;
+  --meep-done-line: #86d1b8;
+  --meep-client: #615fff;
+  --meep-ref: #ff2056;
+  --meep-items: #00a6f4;
+
+  /* Sara Optics's app, as it is */
+  --f-sara: "Segoe UI", var(--font-inter), Tahoma, Arial, sans-serif;
+  --sara-head: #1f3a5f;
+  --sara-mark: #15294a;
+  --sara-tab: #d7dee8;
+  --sara-bg: #e9e9e9;
+  --sara-btn: #f6f6f6;
+  --sara-btn-h: #e4e9f0;
+  --sara-th: #f0f0f0;
+  --sara-off: #efefef;
+  --sara-line: #c5c5c5;
+  --sara-line-2: #dddddd;
+  --sara-field: #9a9a9a;
+  --sara-ink: #222222;
+  --sara-ink-2: #666666;
+  --sara-hint: #b4b4b4;
+  --sara-paid: #1e6b3a;
+  --sara-due: #9e2b2b;
+  --sara-toast: #333333;
+  --sara-veil: rgba(0, 0, 0, 0.35);
+
+  /* Offertag's site, as it is (its navy is --offertag) */
+  --ot-bg: #f5f7fa;
+  --ot-soft: #eef1f6;
+  --ot-line: #e2e6ee;
+  --ot-line-2: #d3d9e3;
+  --ot-ink: #101b37;
+  --ot-ink-2: #596378;
+  --ot-save: #0b7944;
+  --ot-star: #b4740a;
+  --ot-star-wash: #f5e8cc;
+  --ot-veil: rgba(0, 0, 0, 0.22);
+
+  /* the desktop window around a client app */
+  --mac: #e9ebef;
+  --mac-edge: #ffffff;
+  --mac-close: #ff5f57;
+  --mac-min: #febc2e;
+  --mac-max: #28c840;
+  --r-mac: 12px;
+  --phone: #05070c;
+  --phone-edge: #39414f;
 }

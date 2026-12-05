@@ -8,6 +8,7 @@ import "./globals.css";
 const newsreader = localFont({ src: "../fonts/newsreader_vf_latest_latin-opsz-normal.woff2", variable: "--font-newsreader", weight: "200 800", display: "swap" });
 const inter = localFont({ src: "../fonts/inter-latin-wght-normal.woff2", variable: "--font-inter", weight: "100 900", display: "swap" });
 const sora = localFont({ src: "../fonts/sora-latin-wght-normal.woff2", variable: "--font-sora", weight: "100 800", display: "swap", preload: false });
+const caveat = localFont({ src: "../fonts/caveat-latin-600-normal.woff2", variable: "--font-caveat", weight: "600", display: "swap", preload: false });
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -21,7 +22,7 @@ export const viewport: Viewport = { themeColor: "#0a0f1c", colorScheme: "dark" }
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en-GB" className={`${newsreader.variable} ${inter.variable} ${sora.variable}`}>
+    <html lang="en-GB" className={`${newsreader.variable} ${inter.variable} ${sora.variable} ${caveat.variable}`}>
       <body>
         <a className="skip" href="#main">
           Skip to content

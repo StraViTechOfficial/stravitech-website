@@ -1,0 +1,37 @@
+.lost { overflow: clip; }
+.grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr); align-items: center; gap: 48px clamp(40px, 6vw, 96px); min-height: calc(100svh - var(--hdr)); padding-block: 56px; }
+.code { margin-bottom: 18px; font: 500 0.8125rem var(--f-mono); color: var(--ink-3); }
+.grid h1 { max-width: 10em; }
+.lede { max-width: 28em; margin-top: 22px; }
+.routes { margin-top: 40px; border-top: 1px solid var(--line-2); }
+.routes li { border-bottom: 1px solid var(--line); }
+.routes a { display: grid; grid-template-columns: 150px minmax(0, 1fr) 18px; align-items: center; gap: 16px; padding: 14px 0; font-weight: 600; }
+.line { font-weight: 400; font-size: var(--t-small); color: var(--ink-3); transition: color var(--hover-out) var(--ease); }
+.routes svg { color: var(--ink-3); transition: color var(--hover-out) var(--ease); }
+.routes a:hover :is(.line, svg) { color: var(--ink); transition-duration: var(--hover-in); }
+
+.sheet svg { width: 100%; overflow: visible; }
+.walked { fill: none; stroke: var(--ink); stroke-width: 1.5; stroke-dasharray: 1; }
+.start { fill: var(--ink); }
+.missing { fill: none; stroke: var(--ink-3); stroke-dasharray: 3 5; }
+.break { fill: none; stroke: var(--ink-3); }
+.branch path { fill: none; stroke: var(--line-3); stroke-width: 1.25; stroke-dasharray: 1; }
+.branch circle { fill: var(--ink-2); }
+
+/* plays once: the walked line, the break, then the five routes onward */
+.sheet[data-state="wait"] .walked, .sheet[data-state="wait"] .branch path { stroke-dashoffset: 1; }
+.sheet[data-state="wait"] :is(.missing, .break, .branch circle) { opacity: 0; }
+.sheet[data-state="play"] .walked { animation: draw 0.7s var(--ease) both; }
+.sheet[data-state="play"] :is(.missing, .break) { animation: appear 0.3s var(--ease) 0.75s both; }
+.sheet[data-state="play"] .branch path { animation: draw 0.7s var(--ease) calc(1.05s + var(--i) * 0.09s) both; }
+.sheet[data-state="play"] .branch circle { animation: appear 0.25s var(--ease) calc(1.6s + var(--i) * 0.09s) both; }
+@keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes appear { from { opacity: 0; } }
+
+@media (max-width: 899px) {
+  .grid { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+  .sheet { order: -1; max-width: 360px; }
+  .routes a { grid-template-columns: minmax(0, 1fr) 18px; }
+  .line { grid-row: 2; }
+  .routes svg { grid-row: 1 / span 2; grid-column: 2; }
+}

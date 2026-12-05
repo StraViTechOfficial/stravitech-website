@@ -1,0 +1,18 @@
+.building { fill: none; stroke: none; }
+.ground { stroke: var(--line-3); stroke-width: 1.5; }
+.floor { fill: var(--s2); stroke: var(--line); }
+.pane { fill: var(--s4); }
+.lit { fill: var(--ink-3); }
+.door rect { fill: var(--ink); }
+.door path { fill: var(--s3); stroke: var(--ink-3); transform-box: fill-box; transform: scaleX(var(--door, 1)); transition: transform 600ms var(--ease); }
+.door path:last-child { transform-origin: 100% 50%; }
+.column { stroke: var(--ink-2); stroke-width: 1.5; }
+.beam { stroke: var(--ink-3); stroke-width: 1.2; }
+.brace { stroke: var(--ink-2); stroke-width: 1.5; stroke-linecap: round; }
+.pen { stroke: var(--ink); stroke-width: 1.8; opacity: 0; }
+.plan { stroke: var(--ink-2); stroke-width: 1.4; stroke-dasharray: 7 5; }
+.dim { stroke: var(--ink-3); stroke-width: 1.2; }
+.node { fill: var(--ink-2); }
+.sign rect { fill: var(--cyan); }
+.sign text { font: 600 15px var(--f-body); letter-spacing: -0.01em; fill: var(--bg); }
+.person { fill: var(--ink-2); }

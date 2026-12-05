@@ -1,0 +1,5 @@
+.pause { display: none; place-items: center; flex: none; width: 32px; height: 32px; border-radius: var(--r-ctl); color: var(--ink-3); transition: color var(--hover-out) var(--ease); }
+.pause:hover { color: var(--ink); transition-duration: var(--hover-in); }
+.pause[data-live] { display: grid; }
+.pause svg { display: none; grid-area: 1 / 1; }
+.pause[data-s="pause"] svg:nth-child(1), .pause[data-s="play"] svg:nth-child(2), .pause[data-s="replay"] svg:nth-child(3) { display: block; }

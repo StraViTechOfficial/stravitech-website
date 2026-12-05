@@ -1,0 +1,40 @@
+.invitation { position: relative; display: grid; align-items: center; min-height: max(min(100svh, 820px), 42vw); overflow: clip; }
+.grid { pointer-events: none; }
+.words { position: relative; z-index: 1; width: fit-content; max-width: min(46%, 35rem); pointer-events: auto; }
+.words h2 { font-size: var(--t-h1); line-height: 1.02; }
+.words :global(.lede) { margin-top: 24px; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px; }
+.note { margin-top: 18px; }
+
+/* the map runs off the right edge and fades out towards the words */
+.map { position: absolute; inset: 0 0 0 auto; width: 56%; height: 100%; cursor: crosshair; font: 500 15px var(--f-body); mask-image: linear-gradient(90deg, transparent, #000 13%); }
+.map path { fill: none; stroke: var(--ink-3); stroke-opacity: 0.28; stroke-linejoin: round; }
+.map path[data-main] { stroke-opacity: 0.6; }
+.map path[data-route] { stroke: var(--cyan); stroke-opacity: 1; stroke-width: 2.5; stroke-linecap: round; }
+.map circle { fill: var(--ink); }
+.map text { fill: var(--ink); stroke: var(--bg); stroke-width: 6; stroke-linejoin: round; paint-order: stroke; user-select: none; }
+.map [data-goal] circle { fill: var(--cyan); }
+.map [data-goal] circle:first-child { fill: var(--bg); stroke: var(--cyan); stroke-width: 1.5; }
+.map [data-goal] text { transform: translate(-17px, -32px); }
+.map [data-side^="below"] text { transform: translate(-17px, 46px); }
+.map [data-side$="left"] text { text-anchor: end; transform: translate(17px, -32px); }
+.map [data-side="below left"] text { transform: translate(17px, 46px); }
+
+/* on arrival: the start, then the route, then the goal */
+@media (prefers-reduced-motion: no-preference) {
+  .map[data-state="wait"] [data-route], .map[data-state="play"] [data-route] { stroke-dasharray: 1; animation: draw 1.6s var(--ease-move) 0.2s both; }
+  .map[data-state="wait"] [data-goal], .map[data-state="play"] [data-goal] { animation: appear var(--step) var(--ease) 1.6s both; }
+  .map[data-state="wait"] * { animation-play-state: paused !important; }
+}
+@keyframes draw { from { stroke-dashoffset: 1; } }
+@keyframes appear { from { opacity: 0; } }
+
+@media (max-width: 899px) {
+  .invitation { display: block; min-height: 0; padding-bottom: 0; }
+  .words { max-width: none; }
+  .map { position: relative; display: block; width: 100%; height: max(430px, 84vw); margin-top: 32px; font-size: 17px; mask-image: linear-gradient(transparent, #000 10%); }
+}
+@media (max-width: 599px) { .map { font-size: 25px; } }
+@media (max-width: 480px) {
+  .words, .actions, .actions > * { width: 100%; }
+}

@@ -1,0 +1,41 @@
+.hero { overflow: clip; }
+.grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); align-items: center; gap: clamp(32px, 5vw, 80px); min-height: min(calc(100svh - var(--hdr)), 860px); padding-block: 48px; }
+.grid h1 { max-width: 9.5em; font-size: min(var(--t-h1), 10.5svh); }
+.lede { max-width: 27em; margin-top: 28px; }
+
+/* the drawing: drafting rules, dashed plans, solid builds */
+.sheet { justify-self: end; width: min(100%, 560px, (100svh - var(--hdr) - 150px) * 1.33); }
+.sheet svg { display: block; width: 100%; overflow: visible; }
+.rules path { stroke: var(--line); }
+.ground { stroke: var(--line-3); }
+.plan { fill: none; stroke: var(--ink-3); stroke-dasharray: 4 4; }
+.built rect { fill: var(--s3); stroke: var(--line-3); }
+.top { stroke: var(--ink); stroke-width: 1.5; }
+.change { stroke: var(--cyan); stroke-width: 2; }
+.dim path { fill: none; stroke: var(--ink-3); }
+
+.key { display: flex; gap: 24px; margin-top: 18px; padding-left: 4%; font-size: var(--t-small); color: var(--ink-3); }
+.key span { display: inline-flex; align-items: center; gap: 10px; }
+.key span::before { content: ""; width: 14px; height: 14px; border-radius: 2px; }
+.keyPlan::before { border: 1px dashed var(--ink-3); }
+.keyBuilt::before { background: var(--s3); border: 1px solid var(--line-3); border-top: 2px solid var(--ink); }
+
+/* plays once on arrival: the plans are drawn, the height is measured, then each column is built to its plan */
+.built, .plan, .dim { transform-box: fill-box; }
+.built { transform-origin: 50% 100%; }
+.dim { transform-origin: 50% 100%; }
+.sheet[data-state="wait"] :is(.plan, .dim, .key) { opacity: 0; }
+.sheet[data-state="wait"] .built { transform: scaleY(0); }
+.sheet[data-state="play"] .plan { animation: appear 0.4s var(--ease) calc(var(--i) * 70ms) both; }
+.sheet[data-state="play"] .dim { animation: rise 0.6s var(--ease-move) 0.55s both; }
+.sheet[data-state="play"] .built { animation: rise 0.6s var(--ease-settle) calc(1.1s + var(--i) * 110ms) both; }
+.sheet[data-state="play"] .change { animation: appear 0.3s var(--ease) 2.2s both; }
+.sheet[data-state="play"] .key { animation: appear 0.4s var(--ease) 0.2s both; }
+@keyframes appear { from { opacity: 0; } }
+@keyframes rise { from { transform: scaleY(0); } }
+
+@media (max-width: 979px) {
+  .grid { grid-template-columns: minmax(0, 1fr); min-height: 0; padding-block: 56px 72px; gap: 56px; }
+  .grid h1 { font-size: var(--t-h1); }
+  .sheet { justify-self: stretch; width: 100%; max-width: 560px; }
+}

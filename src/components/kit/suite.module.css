@@ -1,0 +1,33 @@
+/* the sample company's app; it takes its light colours from MacWindow. Sizes: 24 figures · 16 title · 14 text · 12.5 label */
+.suite, .sheet { position: absolute; inset: 0; font-size: 14px; line-height: 1.35; color: var(--ink-2); animation: open 300ms var(--ease); }
+@keyframes open { from { opacity: 0; } }
+.suite b, .sheet b { font-weight: 600; color: var(--ink); }
+.suite { display: grid; grid-template-columns: 172px minmax(0, 1fr); }
+.suite aside { padding: 14px 10px; border-right: 1px solid var(--line); background: var(--s1); }
+.suite aside p { display: flex; align-items: center; gap: 9px; padding: 0 6px 16px; font-weight: 600; color: var(--ink); white-space: nowrap; }
+.suite aside i { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 6px; background: var(--mark); color: var(--mark-ink); font: 700 13px/1 var(--f-body); }
+.suite aside span { display: flex; align-items: center; gap: 10px; height: 35px; padding: 0 9px; border-radius: 6px; }
+.suite aside [data-on] { background: var(--hue-teal-wash); color: var(--mark); font-weight: 600; }
+.suite main { position: relative; display: flex; flex-direction: column; min-width: 0; }
+.suite header, .sheet header { display: flex; align-items: center; gap: 12px; flex: none; height: 56px; padding: 0 20px; border-bottom: 1px solid var(--line); }
+.suite header > b, .sheet header > b { margin-right: auto; font-size: 17px; letter-spacing: -0.015em; }
+[data-narrow] .suite { grid-template-columns: minmax(0, 1fr); }
+[data-narrow] .suite aside { display: none; }
+
+.tile { display: grid; place-items: center; flex: none; border-radius: 8px; background: var(--hue-wash); color: var(--hue); }
+.btn { display: inline-flex; align-items: center; gap: 7px; height: 34px; padding: 0 14px; border-radius: 6px; background: var(--mark); color: var(--mark-ink); font-size: 13.5px; font-weight: 600; white-space: nowrap; transition: transform 120ms var(--ease), background-color 250ms, color 250ms; }
+.btn[data-press] { transform: scale(0.94); }
+.btn[data-done] { background: var(--hue-green-wash); color: var(--hue-green); }
+.tag { display: inline-flex; align-items: center; gap: 5px; height: 23px; padding: 0 8px; border-radius: 5px; background: var(--hue-wash); color: var(--hue); font-size: 12.5px; font-weight: 600; white-space: nowrap; }
+
+.arrive { opacity: 0; transform: translateY(10px); transition: opacity 360ms var(--ease), transform 480ms var(--ease); transition-delay: calc(var(--i) * 90ms); }
+.arrive[data-show] { opacity: 1; transform: none; }
+
+@property --count { syntax: "<integer>"; inherits: false; initial-value: 0; }
+.num { counter-reset: n var(--count); transition: --count 900ms var(--ease); }
+.num::after { content: counter(n); }
+.meter { display: block; height: 6px; border-radius: 3px; background: var(--s3); overflow: hidden; }
+.meter i { display: block; height: 100%; border-radius: 3px; background: var(--hue, var(--mark)); transform-origin: 0 0; transition: transform 900ms var(--ease); }
+
+.notice { position: absolute; z-index: 4; right: 18px; bottom: 18px; display: flex; align-items: center; gap: 12px; padding: 11px 18px 11px 11px; border: 1px solid var(--line-3); border-radius: 10px; background: var(--s2); font-size: 13px; }
+.notice b { display: block; font-size: 14px; }

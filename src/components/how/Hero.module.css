@@ -1,0 +1,44 @@
+.hero { overflow: clip; }
+.grid { display: grid; grid-template-columns: minmax(0, 0.94fr) minmax(0, 1.06fr); align-items: center; gap: clamp(28px, 3vw, 48px); min-height: min(calc(100svh - var(--hdr)), 900px); padding-block: 32px; }
+.grid h1 { max-width: 6.4em; font-size: min(var(--t-h1), 10.5svh); }
+.lede { max-width: 28em; margin-top: 24px; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px; }
+
+.sheet { position: relative; justify-self: end; width: min(100%, (100svh - var(--hdr) - 64px) * 1.36); }
+.sheet > svg { display: block; width: 100%; overflow: visible; }
+.leads path { fill: none; stroke: var(--line-3); }
+.sheet ul { position: absolute; inset: 0; pointer-events: none; }
+.sheet li { position: absolute; left: calc(var(--x) * 100% + 10px); top: calc(var(--y) * 100%); display: flex; align-items: center; height: 0; }
+.sheet li[data-left] { left: auto; right: calc((1 - var(--x)) * 100% + 10px); text-align: right; }
+.sheet li a { font-size: 0.875rem; line-height: 1.35; color: var(--ink-3); pointer-events: auto; }
+.sheet li b { display: block; font: 400 1.25rem/1.25 var(--f-display); color: var(--ink); }
+
+/* pointing at a name shows its part; the other three step back */
+.sheet [data-part], .leads path { transition: opacity var(--hover-out) var(--ease); }
+.sheet:has([data-tag]:is(:hover, :focus-visible)) :is([data-part], .leads path) { opacity: 0.16; }
+.sheet:has([data-tag="vision"]:is(:hover, :focus-visible)) :is([data-part="vision"], [data-lead="vision"]),
+.sheet:has([data-tag="structure"]:is(:hover, :focus-visible)) :is([data-part="structure"], [data-lead="structure"]),
+.sheet:has([data-tag="operations"]:is(:hover, :focus-visible)) :is([data-part="operations"], [data-lead="operations"]),
+.sheet:has([data-tag="presence"]:is(:hover, :focus-visible)) :is([data-part="presence"], [data-lead="presence"]) { opacity: 1; }
+
+/* the drawing waits for its first line; if the script never arrives, it shows anyway */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .sheet:not([data-ready]) { opacity: 0; animation: show 0.4s 2s forwards; }
+}
+@keyframes show { to { opacity: 1; } }
+
+@media (max-width: 1023px) {
+  .grid { grid-template-columns: minmax(0, 1fr); min-height: 0; padding-block: 56px 64px; gap: 48px; }
+  .grid h1 { font-size: var(--t-h1); }
+  .sheet { justify-self: stretch; width: 100%; }
+}
+/* narrow: the names take the corners */
+@media (max-width: 619px) {
+  .sheet { padding-block: 64px; text-align: left; }
+  .sheet li, .sheet li[data-left] { inset: 0 0 auto auto; height: auto; }
+  .sheet li[data-left] { inset: 0 auto auto 0; }
+  .sheet li:nth-child(2) { inset: auto 0 0 auto; }
+  .sheet li:nth-child(3) { inset: auto auto 0 0; }
+  .leads { display: none; }
+}
+@media (max-width: 480px) { .actions > * { width: 100%; } }

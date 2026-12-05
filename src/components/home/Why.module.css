@@ -1,0 +1,40 @@
+.head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: end; }
+.head :global(.lede) { max-width: 25em; padding-left: clamp(28px, 4vw, 56px); }
+
+/* four reasons in one frame, split by hairlines */
+.reasons { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: clamp(40px, 5vw, 72px); border-block: 1px solid var(--line-2); }
+/* the right-hand drawing waits for the left (1ms, because the build turns 0s into an invalid 0) */
+.reasons li { --wait: 1ms; display: grid; grid-template-rows: subgrid; grid-row: span 3; row-gap: 0; padding: clamp(32px, 3.4vw, 48px) clamp(28px, 4vw, 56px) clamp(36px, 4vw, 56px) 0; }
+.reasons li:nth-child(even) { --wait: 1.6s; padding-inline: clamp(28px, 4vw, 56px) 0; border-left: 1px solid var(--line-2); }
+.reasons li:nth-child(n + 3) { border-top: 1px solid var(--line-2); }
+.reasons h3 { font-size: var(--t-reason); line-height: 1.12; text-wrap: balance; }
+.reasons p { max-width: 31em; margin-top: 14px; color: var(--ink-2); }
+
+/* the drawings: quiet lines, and white for what matters */
+.reasons svg { width: 100%; max-width: 500px; height: auto; margin-top: clamp(32px, 3.4vw, 48px); overflow: visible; font: 500 13.5px var(--f-body); }
+.reasons path { fill: none; stroke: var(--ink-3); stroke-opacity: 0.6; }
+.reasons text { fill: var(--ink-2); }
+.reasons path[data-main] { stroke: var(--ink); stroke-opacity: 1; stroke-width: 1.5; }
+.reasons path[data-plan] { stroke: var(--ink-3); stroke-opacity: 1; stroke-dasharray: 3 4; }
+.reasons path[data-solid] { fill: var(--ink); stroke: none; }
+.reasons text[data-main] { fill: var(--ink); }
+.reasons [data-draw] { stroke-dasharray: 1; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .reasons [data-state] :is([data-in], [data-draw]) { animation: appear 0.35s var(--ease) calc(var(--wait) + var(--t)) both paused; }
+  .reasons [data-state] [data-draw] { animation-name: draw; animation-duration: 0.9s; animation-timing-function: var(--ease-move); }
+  .reasons [data-state="play"] :is([data-in], [data-draw]) { animation-play-state: running; }
+}
+@keyframes appear { from { opacity: 0; } }
+@keyframes draw { from { stroke-dashoffset: 1; } }
+
+@media (max-width: 899px) {
+  .head { grid-template-columns: minmax(0, 1fr); }
+  .head :global(.lede) { margin-top: 20px; padding: 0; }
+}
+@media (max-width: 1099px) { .reasons svg { font-size: 15px; } }
+@media (max-width: 719px) {
+  .reasons { grid-template-columns: minmax(0, 1fr); }
+  .reasons li, .reasons li:nth-child(even) { --wait: 1ms; padding: 32px 0 40px; border-left: 0; }
+  .reasons li + li { border-top: 1px solid var(--line-2); }
+}

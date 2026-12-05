@@ -1,0 +1,74 @@
+/* one invoice on white paper, drawn at 520 × 660 and scaled to its column; each part writes its share as it is read */
+.title { max-width: 14em; }
+.layout { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 96px); align-items: start; }
+.layout :global(.tlink) { grid-column: 2; justify-self: start; }
+.frame { grid-row: span 2; position: sticky; top: max(24px, calc(50svh - 340px)); display: flex; justify-content: center; container-type: inline-size; height: min(680px, 100svh - 48px); }
+.stage { position: relative; flex: none; align-self: start; width: 520px; max-width: none; height: 660px; transform-origin: 50% 0; scale: min(1.1, calc(100cqw / 540px), calc((min(680px, 100svh - 48px)) / 670px)); font-size: 12px; line-height: 1.35; }
+
+.paper { position: absolute; inset: 0; display: flex; flex-direction: column; padding: 0 32px 22px; border-radius: var(--r-chip); background: var(--paper); color: var(--paper-2); }
+.paper b { font-weight: 600; color: var(--paper-ink); }
+.head { display: flex; justify-content: space-between; align-items: center; height: 70px; flex: none; border-bottom: 2px solid var(--paper-ink); }
+.from { display: flex; align-items: center; gap: 10px; font-size: 13px; }
+.from i { width: 22px; height: 22px; border-radius: var(--r-ctl); background: var(--paper-ink); }
+.doc { font: 500 24px/1 var(--f-display); letter-spacing: -0.015em; }
+
+/* a word or figure; until its part is read it is a grey bar */
+.t { border-radius: 2px; transition: color var(--step) var(--ease), background-color var(--step) var(--ease), border-color var(--step) var(--ease); border-bottom: 1.5px solid transparent; }
+
+.quote { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--paper-line); font-size: 11.5px; }
+.meta { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; padding: 14px 0 10px; }
+.meta dt { font-size: 10.5px; }
+.meta dd { margin-top: 3px; font-weight: 600; font-size: 13px; color: var(--paper-ink); }
+.attached { padding-bottom: 14px; font-size: 11.5px; }
+
+.lines { width: 100%; border-collapse: collapse; font-size: 12px; }
+.lines th { padding: 7px 0; border-top: 1px solid var(--paper-ink); border-bottom: 1px solid var(--paper-line); font-weight: 500; font-size: 10.5px; text-align: left; }
+.lines td { padding: 9px 0; border-bottom: 1px solid var(--paper-line); color: var(--paper-ink); }
+.lines th:nth-child(n + 2), .lines td:nth-child(n + 2) { text-align: right; }
+.lines th:first-child { width: 52%; }
+
+.sum { display: grid; justify-content: end; padding: 10px 0 4px; }
+.sum > div { display: grid; grid-template-columns: 190px 90px; padding: 4px 0; }
+.sum dd { text-align: right; color: var(--paper-ink); font-weight: 600; }
+.sum > div:last-child { margin-top: 4px; padding-top: 8px; border-top: 1px solid var(--paper-ink); }
+.sum > div:last-child dt { color: var(--paper-ink); font-weight: 600; }
+.sum > div:last-child dd { font-size: 15px; }
+.inWords { padding-top: 4px; text-align: right; font-size: 11px; font-style: italic; }
+
+.foot { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; margin-top: auto; }
+.ledger, .due { padding: 10px 12px; border: 1px solid var(--paper-line); border-radius: var(--r-chip); }
+.ledger > div, .due > div { display: flex; justify-content: space-between; gap: 10px; padding: 3px 0; }
+.ledger dd, .due dd { color: var(--paper-ink); font-weight: 500; }
+.ledger > div:last-child { margin-top: 3px; padding-top: 6px; border-top: 1px solid var(--paper-line); }
+.ledger > div:last-child dd { font-weight: 600; }
+
+.report { display: flex; align-items: center; gap: 8px; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--paper-line); font-size: 11px; }
+.report svg { flex: none; width: 13px; height: 13px; color: var(--paper-done); transition: opacity var(--step) var(--ease); }
+
+/* with scripts the invoice follows the reader: parts not read yet are grey bars, the part being read is the change */
+@media (scripting: enabled) {
+  [data-s="next"] .t { color: transparent; background-color: var(--paper-line); }
+  [data-s="now"] .t { background-color: var(--cyan-wash); border-bottom-color: var(--cyan-fill); }
+  .report[data-s="next"] svg { opacity: 0; }
+}
+
+.list { padding-top: 10svh; }
+.list > div { padding: clamp(36px, 6svh, 60px) 0; border-top: 1px solid var(--line-2); }
+.list dt { font: 400 var(--t-h3)/1.2 var(--f-display); letter-spacing: -0.012em; color: var(--ink-2); transition: color var(--step) var(--ease); }
+.list [data-on] dt { color: var(--ink); }
+.list dd { max-width: 26em; margin-top: 10px; color: var(--ink-2); }
+
+@media (max-width: 899px) {
+  .layout { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .frame { grid-row: auto; top: 0; z-index: 1; height: 62svh; padding-top: 12px; overflow: hidden; background: var(--bg); }
+  /* on phones the invoice is narrower and scaled by width only; once the lower parts are read it slides up to show them */
+  .stage { --k: min(1, calc(100cqw / 400px)); width: 400px; height: 760px; scale: var(--k); transition: translate 700ms var(--ease); }
+  .stage[data-low] { translate: 0 calc(62svh - 28px - 760px * var(--k)); }
+  .paper { padding-inline: 20px; }
+  .meta { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .lines th:first-child { width: auto; }
+  .sum > div { grid-template-columns: 196px 64px; }
+  .foot { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .layout :global(.tlink) { grid-column: 1; }
+  .list { padding-top: 0; }
+}

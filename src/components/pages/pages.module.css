@@ -1,0 +1,19 @@
+/* parts shared by the footer pages: breadcrumb, questions, split heading */
+.crumbs { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 28px; font-size: var(--t-small); color: var(--ink-3); }
+.crumbs > span { display: inline-flex; gap: 10px; }
+.crumbs a { color: var(--ink-2); transition: color var(--hover-out) var(--ease); }
+.crumbs a:hover { color: var(--ink); transition-duration: var(--hover-in); }
+
+.split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: 40px clamp(32px, 6vw, 96px); align-items: start; }
+
+.questions details { border-top: 1px solid var(--line-2); }
+.questions details:last-child { border-bottom: 1px solid var(--line-2); }
+.questions summary { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 20px 0; font-size: 1.125rem; line-height: 1.4; cursor: pointer; list-style: none; }
+.questions summary::-webkit-details-marker { display: none; }
+.questions summary svg { flex: none; color: var(--ink-3); }
+.questions [open] summary svg { transform: scaleY(-1); }
+.questions details p { max-width: 42em; padding-bottom: 24px; color: var(--ink-2); }
+
+@media (max-width: 899px) {
+  .split { grid-template-columns: minmax(0, 1fr); }
+}

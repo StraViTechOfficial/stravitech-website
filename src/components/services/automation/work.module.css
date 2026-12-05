@@ -1,0 +1,116 @@
+.head { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); align-items: end; gap: 20px clamp(32px, 6vw, 96px); margin-bottom: clamp(36px, 4vw, 56px); }
+.head h2 span { display: block; }
+
+.cards { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 16px; }
+.card { grid-column: span 5; display: flex; flex-direction: column; padding: 28px 32px 32px; border: 1px solid var(--line-2); border-radius: var(--r-win); background: var(--s1); }
+.card[data-wide] { grid-column: span 7; }
+.card p { max-width: 30em; margin-top: 10px; color: var(--ink-2); }
+.card .art p { max-width: none; margin: 0; }
+.art { display: grid; place-items: center; height: 272px; margin-bottom: 28px; font-size: 0.875rem; line-height: 1.3; }
+.art i, .art em { font-style: normal; }
+.art svg { flex: none; }
+.foot { display: flex; justify-content: flex-end; margin-top: 12px; }
+
+/* words that take each other's place; the last one is the finished state */
+.swap { display: grid; }
+.swap > * { grid-area: 1 / 1; opacity: 0; }
+.swap > :last-child { opacity: 1; }
+
+.top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding-bottom: 10px; border-bottom: 1px solid var(--line-2); }
+.top b { font-weight: 600; font-size: 0.9375rem; }
+.top span { color: var(--ink-2); font-size: 0.8125rem; }
+.blank { color: var(--ink-3); }
+.cap { color: var(--ink-3); font-size: 0.75rem; letter-spacing: 0.02em; }
+
+/* a cyan wash that marks where something has just arrived */
+.wash { position: absolute; inset: 0 -8px; border-radius: var(--r-chip); background: var(--cyan-wash); opacity: 0; pointer-events: none; }
+.button { justify-self: start; padding: 4px 10px; border: 1px solid var(--line-3); border-radius: var(--r-ctl); background: var(--s4); font-size: 0.75rem; font-weight: 500; white-space: nowrap; }
+.amber { color: var(--wait); }
+.cyan { color: var(--cyan); }
+
+/* read: the insurer's PDF on white paper beside the record it fills */
+.read { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; width: 100%; align-items: center; }
+.paper { padding: 14px 16px; border-radius: var(--r-chip); background: var(--paper); color: var(--paper-ink); }
+.paperTop { display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 8px; margin-bottom: 4px; border-bottom: 1.5px solid var(--paper-ink); }
+.paperTop b { font-weight: 700; font-size: 0.8125rem; letter-spacing: 0.02em; text-transform: uppercase; }
+.paperTop span { color: var(--paper-2); font-size: 0.6875rem; }
+.paper dl > div { position: relative; display: grid; grid-template-columns: 74px minmax(0, 1fr); gap: 6px; padding: 5px 0; border-bottom: 1px solid var(--paper-line); font-size: 0.6875rem; }
+.paper dt { color: var(--paper-2); }
+.paper dd { font-weight: 500; }
+.mark { position: absolute; inset: 1px -6px; border: 1.5px solid var(--cyan-fill); border-radius: var(--r-ctl); opacity: 0; pointer-events: none; }
+.form { display: grid; gap: 4px; }
+.rows > div { display: grid; grid-template-columns: 88px minmax(0, 1fr); padding: 6px 0; border-bottom: 1px solid var(--line); font-size: 0.75rem; }
+.rows dt { color: var(--ink-2); }
+.rows dd { font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.confirm { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 8px; }
+.saved { display: inline-flex; align-items: center; gap: 6px; color: var(--cyan); font-size: 0.75rem; font-weight: 500; }
+.saved svg { flex: none; width: 14px; height: 14px; }
+
+/* send: the message with both documents */
+.send { display: grid; gap: 12px; width: min(100%, 330px); }
+.card .art .status { display: flex; justify-content: space-between; padding: 8px 12px; border: 1px solid var(--line-2); border-radius: var(--r-win); background: var(--s2); font-size: 0.8125rem; color: var(--done); }
+.status b { color: var(--ink); font-weight: 600; }
+.thread { display: grid; gap: 8px; }
+.to { color: var(--ink-3); font-size: 0.75rem; }
+.bubble { display: grid; gap: 10px; padding: 12px 14px; border: 1px solid var(--line-2); border-radius: var(--r-win); background: var(--s4); }
+.card .art .bubble p { font-size: 0.8125rem; line-height: 1.45; }
+.files { display: flex; flex-wrap: wrap; gap: 6px; }
+.file { display: inline-flex; align-items: center; gap: 6px; padding: 5px 8px; border: 1px solid var(--line-2); border-radius: var(--r-chip); background: var(--s2); font-size: 0.75rem; }
+.file svg { flex: none; width: 13px; height: 13px; color: var(--ink-2); }
+.card .art .delivery { justify-items: end; color: var(--ink-3); font-size: 0.75rem; }
+.readAt { display: inline-flex; align-items: center; gap: 6px; color: var(--cyan); }
+.readAt svg { flex: none; width: 14px; height: 14px; }
+
+/* held: one item in the list a person decides */
+.held { display: grid; gap: 12px; width: min(100%, 330px); }
+.item { display: grid; gap: 8px; padding: 12px; border: 1px solid var(--line-2); border-left: 2px solid var(--wait); border-radius: var(--r-win); background: var(--s2); }
+.itemTop { display: flex; align-items: center; gap: 8px; font-size: 0.8125rem; color: var(--ink-2); }
+.itemTop svg { flex: none; width: 15px; height: 15px; }
+.itemTop b { font-weight: 600; color: var(--ink); }
+.compare { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.compare dt { color: var(--ink-3); font-size: 0.6875rem; }
+.compare dd { font-weight: 500; font-size: 0.875rem; }
+.compare dd[data-over] { color: var(--wait); }
+.card .art .reason { color: var(--wait); font-size: 0.75rem; font-weight: 500; }
+.card .art .note { padding-top: 8px; border-top: 1px solid var(--line); color: var(--ink-2); font-size: 0.75rem; }
+
+/* report: the clock beside the report arriving */
+.report { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 32px; width: 100%; align-items: center; }
+.clock { display: grid; justify-items: center; gap: 10px; }
+.clock svg { width: 132px; height: 132px; }
+.face { fill: var(--s2); stroke: var(--line-3); stroke-width: 1.5; }
+.clock line { stroke: var(--ink-3); stroke-width: 1; }
+.clock line[data-hour] { stroke: var(--ink-2); stroke-width: 1.5; }
+.clock .hour { stroke: var(--ink); stroke-width: 3; stroke-linecap: round; }
+.clock .minute { stroke: var(--ink); stroke-width: 2; stroke-linecap: round; }
+.pin { fill: var(--cyan); }
+.time { display: grid; justify-items: center; gap: 2px; color: var(--ink-2); font-size: 0.75rem; }
+.time .swap { justify-items: center; font-size: 1.125rem; color: var(--ink); }
+.time b { font-weight: 600; }
+.inbox { display: grid; gap: 10px; }
+.mail { display: grid; grid-template-columns: 16px minmax(0, 1fr) auto; align-items: center; gap: 10px; padding: 9px 12px; border: 1px solid var(--line-2); border-radius: var(--r-win); background: var(--s3); font-size: 0.8125rem; color: var(--ink-2); }
+.mail svg { width: 16px; height: 16px; color: var(--cyan); }
+.mail > span:nth-child(2) { display: grid; }
+.mail b { font-weight: 600; color: var(--ink); }
+.sheet { padding: 14px 16px; border-radius: var(--r-chip); background: var(--paper); color: var(--paper-ink); }
+.sheet > b { font-weight: 700; font-size: 0.8125rem; }
+.sheet dl { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 10px 0; padding: 10px 0; border-block: 1px solid var(--paper-line); }
+.sheet dt { color: var(--paper-2); font-size: 0.6875rem; }
+.sheet dd { margin-top: 2px; font-weight: 600; font-size: 1rem; }
+.card .art .sheet p { color: var(--paper-2); font-size: 0.6875rem; }
+
+@media (max-width: 999px) {
+  .head { grid-template-columns: minmax(0, 1fr); }
+  .card, .card[data-wide] { grid-column: 1 / -1; }
+}
+@media (max-width: 599px) {
+  .card { padding: 24px 20px; }
+  .art { height: auto; min-height: 236px; margin-inline: -4px; }
+  .read { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .report { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .clock { grid-template-columns: auto auto; align-items: center; justify-content: start; }
+  .clock svg { width: 84px; height: 84px; }
+  .time { justify-items: start; }
+  .time .swap { justify-items: start; }
+  .sheet dl { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

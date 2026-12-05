@@ -1,0 +1,112 @@
+/* one screen of the job system, drawn at 500 × 560 and scaled to its column; it changes as each part is read */
+.title { max-width: 14em; }
+.layout { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 96px); align-items: start; }
+.layout :global(.tlink) { grid-column: 2; justify-self: start; }
+.frame { grid-row: span 2; position: sticky; top: max(24px, calc(50svh - 310px)); display: flex; justify-content: center; container-type: inline-size; height: min(640px, 100svh - 48px); }
+.stage { flex: none; align-self: start; width: 500px; max-width: none; height: 560px; transform-origin: 50% 0; scale: min(1.12, calc(100cqw / 520px), calc((min(640px, 100svh - 48px)) / 580px)); font-size: 12px; line-height: 1.3; }
+.stage i, .stage em { font-style: normal; }
+.stage svg { flex: none; }
+
+/* the screen and its three pictures, one over another */
+.screen { position: relative; height: 372px; border: 1px solid var(--line-2); border-radius: var(--r-win); background: var(--s1); transition: border-color var(--step) var(--ease); }
+.notes, .draft, .app { position: absolute; inset: 0; padding: 20px 22px; transition: opacity var(--step) var(--ease); }
+.notes, .draft { opacity: 0; }
+
+/* the work study */
+.head { display: grid; gap: 4px; padding-bottom: 14px; border-bottom: 1px solid var(--line-2); }
+.head b { font-weight: 600; font-size: 15px; }
+.head span { color: var(--ink-2); }
+.flow { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; margin-top: 56px; }
+.flow li { position: relative; display: grid; justify-items: center; }
+.note { display: grid; place-items: center; width: 100%; height: 48px; padding: 0 4px; border: 1px solid var(--line-3); border-radius: var(--r-chip); background: var(--s3); text-align: center; font-weight: 500; transition: border-color var(--step) var(--ease); }
+.arrow { position: absolute; top: 17px; right: -13px; width: 12px; height: 12px; color: var(--ink-3); }
+.wait { position: relative; width: 150%; margin-top: 40px; padding: 8px 10px; border: 1px dashed var(--wait); border-radius: var(--r-chip); color: var(--wait); font-size: 11px; text-align: center; }
+.wait::before { content: ""; position: absolute; left: 50%; bottom: 100%; height: 40px; border-left: 1px dashed var(--wait); }
+
+/* the draft: the application's layout in outline */
+.bar { display: block; height: 7px; border-radius: 2px; background: var(--line-3); }
+.box { display: block; border: 1px dashed var(--ink-3); border-radius: var(--r-ctl); transition: border-color var(--step) var(--ease); }
+.draft .top { align-items: center; }
+.draft .tabs .bar { height: 26px; border: 1px dashed var(--ink-3); background: none; transition: border-color var(--step) var(--ease); }
+.draft .fields > div { display: grid; gap: 7px; padding: 9px 0 8px; border-bottom: 1px dashed var(--line-2); }
+.draft .steps > span { display: grid; justify-items: center; gap: 8px; }
+.draft .ring { border-style: dashed; }
+.pen { position: absolute; right: 22px; bottom: 8px; color: var(--ink-2); font: 400 17px var(--f-pen); }
+
+/* the application */
+.top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; height: 40px; padding-bottom: 12px; border-bottom: 1px solid var(--line-2); }
+.top p { display: flex; align-items: baseline; gap: 10px; }
+.top b { font-weight: 600; font-size: 15px; }
+.top p span { color: var(--ink-2); font-size: 13px; }
+.stageName { padding: 3px 9px; border: 1px solid var(--line-3); border-radius: var(--r-chip); color: var(--ink-2); font-weight: 500; font-size: 11.5px; }
+.tabs { display: flex; gap: 6px; margin-top: 12px; }
+.roles span { padding: 5px 10px; border-radius: var(--r-chip); color: var(--ink-2); transition: background-color var(--step) var(--ease), color var(--step) var(--ease); }
+.roles [data-on] { background: var(--s4); color: var(--ink); font-weight: 500; }
+.fields { display: grid; grid-template-columns: 1fr 1fr; column-gap: 24px; margin-top: 10px; }
+.app .fields > div { padding: 9px 0 8px; border-bottom: 1px solid var(--line); }
+.fields dt { color: var(--ink-2); font-size: 11.5px; }
+.fields dd { margin-top: 3px; font-weight: 500; font-size: 13.5px; }
+.swap { display: grid; }
+.swap > * { grid-area: 1 / 1; opacity: 0; transition: opacity var(--step) var(--ease); }
+.swap > :last-child { opacity: 1; }
+.hidden { display: flex; align-items: center; gap: 6px; color: var(--ink-2); font-weight: 400; transition: color var(--step) var(--ease); }
+.hidden svg { width: 13px; height: 13px; }
+.steps { position: relative; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); margin-top: 22px; }
+.steps::before { content: ""; position: absolute; left: 8%; right: 8%; top: 10px; border-top: 1px solid var(--line-2); }
+.app .steps li { position: relative; display: grid; justify-items: center; gap: 8px; text-align: center; color: var(--ink-2); font-size: 10.5px; }
+.ring { display: grid; place-items: center; width: 21px; height: 21px; border: 1.5px solid var(--line-3); border-radius: 50%; background: var(--s1); transition: border-color var(--step) var(--ease); }
+.ring svg { width: 11px; height: 11px; }
+.steps [data-done] .ring { border-color: transparent; background: var(--s4); color: var(--done); }
+.steps [data-done] span { color: var(--ink); }
+.steps [data-now] .ring { border-color: var(--ink-2); }
+.steps [data-now] span { color: var(--ink); font-weight: 500; }
+
+/* the connections */
+.links { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 30px; transition: opacity var(--step) var(--ease); }
+.links li { position: relative; display: grid; gap: 3px; padding: 10px 12px; border: 1px solid var(--line-2); border-radius: var(--r-win); transition: border-color var(--step) var(--ease); }
+.links li::before { content: ""; position: absolute; left: 50%; bottom: 100%; height: 30px; border-left: 1px solid var(--line-3); transition: border-color var(--step) var(--ease); }
+.links b { font-weight: 600; font-size: 12.5px; }
+.links span { color: var(--ink-2); font-size: 11.5px; }
+
+/* data moved in, teams trained */
+.moved { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--line-2); transition: opacity var(--step) var(--ease); }
+.moved p { display: flex; align-items: baseline; gap: 10px; color: var(--ink-2); }
+.moved b { color: var(--ink); font-weight: 400; font-size: 26px; letter-spacing: -0.02em; transition: color var(--step) var(--ease); }
+.moved ul { display: flex; gap: 12px; }
+.moved li { display: flex; align-items: center; gap: 4px; }
+.moved li svg { width: 12px; height: 12px; color: var(--done); transition: color var(--step) var(--ease); }
+.moved .quiet { color: var(--ink-2); }
+
+/* with scripts the screen follows the reader: what is not built yet waits, the part being read is the change */
+@media (scripting: enabled) {
+  .stage[data-at="0"] .notes { opacity: 1; }
+  .stage[data-at="1"] .draft { opacity: 1; }
+  .stage:is([data-at="0"], [data-at="1"]) .app { opacity: 0; }
+  .stage:is([data-at="0"], [data-at="1"], [data-at="2"]) .links { opacity: 0.12; }
+  .stage:not([data-at="4"], [data-at="5"]) .roles [data-on] { background: none; color: var(--ink-2); font-weight: 400; }
+  .stage:not([data-at="4"], [data-at="5"]) .swap > :first-child { opacity: 1; }
+  .stage:not([data-at="4"], [data-at="5"]) .swap > :last-child { opacity: 0; }
+  .stage:not([data-at="5"]) .moved { opacity: 0.12; }
+
+  .stage[data-at="0"] .note { border-color: var(--cyan); }
+  .stage[data-at="1"] :is(.box, .tabs .bar, .ring) { border-color: var(--cyan); }
+  .stage[data-at="2"] .screen { border-color: var(--cyan); }
+  .stage[data-at="3"] .links li, .stage[data-at="3"] .links li::before { border-color: var(--cyan); }
+  .stage[data-at="4"] .roles [data-on] { background: var(--cyan-wash); color: var(--cyan); }
+  .stage[data-at="4"] .hidden { color: var(--cyan); }
+  .stage[data-at="5"] .moved b, .stage[data-at="5"] .moved li svg { color: var(--cyan); }
+}
+
+.list { padding-top: 10svh; }
+.list > div { padding: clamp(36px, 6svh, 60px) 0; border-top: 1px solid var(--line-2); }
+.list dt { font: 400 var(--t-h3)/1.2 var(--f-display); letter-spacing: -0.012em; color: var(--ink-2); transition: color var(--step) var(--ease); }
+.list [data-on] dt { color: var(--ink); }
+.list dd { max-width: 26em; margin-top: 10px; color: var(--ink-2); }
+
+@media (max-width: 899px) {
+  .layout { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .frame { grid-row: auto; top: 0; z-index: 1; height: 54svh; padding-top: 12px; overflow: hidden; background: var(--bg); }
+  .stage { scale: min(1, calc(100cqw / 500px), calc((54svh - 12px) / 560px)); }
+  .layout :global(.tlink) { grid-column: 1; }
+  .list { padding-top: 0; }
+}

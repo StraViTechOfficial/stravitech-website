@@ -1,0 +1,116 @@
+.head { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); align-items: end; gap: 20px clamp(32px, 6vw, 96px); margin-bottom: clamp(36px, 4vw, 56px); }
+.head h2 span { display: block; }
+
+.cards { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 16px; }
+.card { grid-column: span 5; display: flex; flex-direction: column; padding: 28px 32px 32px; border: 1px solid var(--line-2); border-radius: var(--r-win); background: var(--s1); }
+.card[data-wide] { grid-column: span 7; }
+.card p { max-width: 30em; margin-top: 10px; color: var(--ink-2); }
+.card .art p { max-width: none; margin: 0; }
+.art { display: grid; place-items: center; height: 272px; margin-bottom: 28px; font-size: 0.875rem; line-height: 1.3; }
+.art i, .art em { font-style: normal; }
+.art svg { flex: none; }
+.foot { display: flex; justify-content: flex-end; margin-top: 12px; }
+
+/* words that take each other's place; the last one is the finished state */
+.swap { display: grid; }
+.swap > * { grid-area: 1 / 1; opacity: 0; }
+.swap > :last-child { opacity: 1; }
+
+.top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding-bottom: 10px; border-bottom: 1px solid var(--line-2); }
+.top b { font-weight: 600; font-size: 0.9375rem; }
+.top span { color: var(--ink-2); font-size: 0.8125rem; }
+.blank { color: var(--ink-3); }
+.cap { color: var(--ink-3); font-size: 0.75rem; letter-spacing: 0.02em; }
+
+/* a cyan wash that marks where something has just arrived */
+.wash { position: absolute; inset: 0 -8px; border-radius: var(--r-chip); background: var(--cyan-wash); opacity: 0; pointer-events: none; }
+
+/* date: the quotation beside the paper and the machine's week */
+.quote { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 32px; width: 100%; align-items: start; }
+.rows > div { position: relative; display: grid; grid-template-columns: 76px minmax(0, 1fr); padding: 9px 0; border-bottom: 1px solid var(--line); }
+.rows dt { color: var(--ink-2); font-size: 0.8125rem; }
+.rows dd { font-weight: 500; }
+.delivery dd b { font-weight: 600; white-space: pre; }
+.card .art .paper { display: grid; gap: 4px; padding-bottom: 14px; margin-bottom: 12px; border-bottom: 1px solid var(--line); font-size: 0.8125rem; color: var(--ink-2); }
+.paper b { font-weight: 500; color: var(--ink); }
+.paper em { color: var(--wait); }
+.week { position: relative; display: grid; grid-template-columns: repeat(var(--days), minmax(0, 1fr)); gap: 8px; margin-top: 44px; --track: 112px; }
+.day { display: grid; gap: 8px; justify-items: center; }
+.day span { color: var(--ink-2); font-size: 0.75rem; white-space: nowrap; }
+.track { position: relative; width: 100%; height: var(--track); border: 1px solid var(--line-2); border-radius: var(--r-chip); overflow: hidden; }
+.track i { position: absolute; inset: auto 0 0; background: var(--s4); }
+/* the order's machine time, sitting in the free part of two days */
+.slot { position: absolute; top: 0; left: calc((100% + 8px) / var(--days) * var(--at)); width: calc((100% + 8px) / var(--days) * 2 - 8px); height: calc(var(--track) * var(--free)); display: grid; place-items: center; border-radius: var(--r-chip); border: 1px solid var(--cyan); background: var(--s3); color: var(--cyan); font-size: 0.75rem; font-weight: 600; }
+.waiting { position: absolute; inset: -1px; border: 1px dashed var(--wait); border-radius: var(--r-chip); background: var(--s2); opacity: 0; }
+.paperIn { position: absolute; top: -20px; height: calc(var(--track) + 20px); left: calc((100% + 8px) / var(--days) * var(--at) - 4.5px); border-left: 1px dashed var(--ink-3); }
+.paperIn span { position: absolute; bottom: 100%; left: 0; transform: translateX(-50%); padding-bottom: 2px; color: var(--ink-2); font-size: 0.6875rem; white-space: nowrap; }
+
+/* stock: the reels for the order, the two missing, and the purchase order */
+.stock { display: grid; gap: 12px; width: min(100%, 330px); }
+.card .art .need { display: flex; justify-content: space-between; color: var(--ink-2); font-size: 0.8125rem; }
+.need span:last-child { color: var(--ink); font-weight: 500; }
+.reels { display: flex; gap: 6px; }
+.reels > span { display: grid; }
+.reel { width: 38px; height: 38px; fill: var(--s3); stroke: var(--ink-2); stroke-width: 1.5; }
+.reel circle + circle { fill: var(--s1); }
+.reel[data-dashed] { fill: none; stroke-dasharray: 3 3; }
+.reel[data-dashed] circle + circle { fill: none; }
+.short .reel { stroke: var(--wait); }
+.ordered .reel { stroke: var(--cyan); }
+.card .art .note { font-size: 0.8125rem; font-weight: 500; }
+.amber { color: var(--wait); }
+.cyan { color: var(--cyan); }
+.po { display: flex; justify-content: space-between; gap: 12px; padding: 10px 12px; border-radius: var(--r-win); border: 1px solid var(--cyan); background: var(--s4); }
+.po > div { display: grid; gap: 2px; font-size: 0.75rem; color: var(--ink-2); }
+.po > div:last-child { text-align: right; }
+.po b { font-weight: 600; font-size: 0.875rem; color: var(--ink); }
+.card .art .after { display: flex; justify-content: space-between; padding-top: 10px; border-top: 1px solid var(--line); color: var(--ink-2); font-size: 0.8125rem; }
+.after b { font-weight: 500; color: var(--ink); }
+
+/* status: three views of the same order */
+.views { display: grid; gap: 10px; width: min(100%, 340px); }
+.view { position: relative; display: grid; gap: 8px; padding: 10px 12px; border: 1px solid var(--line-2); border-radius: var(--r-win); background: var(--s2); }
+.view .wash { inset: 0; border-radius: var(--r-win); }
+.viewTop { display: flex; justify-content: space-between; font-size: 0.75rem; color: var(--ink-2); }
+.viewTop b { font-weight: 600; font-size: 0.8125rem; color: var(--ink); }
+.bar { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 3px; }
+.bar i { position: relative; height: 4px; border-radius: 2px; background: var(--line-2); overflow: hidden; }
+.bar [data-done] { background: var(--ink-2); }
+.bar b { position: absolute; inset: 0; background: var(--cyan); transform-origin: 0 50%; }
+.viewFoot { display: flex; justify-content: space-between; align-items: center; gap: 10px; min-height: 26px; font-size: 0.8125rem; }
+.now { color: var(--cyan); font-weight: 500; }
+.line { color: var(--ink-2); font-size: 0.75rem; }
+.button { padding: 4px 10px; border: 1px solid var(--line-3); border-radius: var(--r-ctl); background: var(--s4); font-size: 0.75rem; font-weight: 500; white-space: nowrap; }
+
+/* match: the order, the challan and the invoice, line by line; the three share one set of rows so the ticks sit level with the lines */
+.match { display: grid; grid-template-columns: minmax(0, 1fr) 22px minmax(0, 1fr) 22px minmax(0, 1fr); grid-template-rows: repeat(5, auto); width: 100%; }
+.doc { grid-column: var(--col); grid-row: 1 / span 5; display: grid; grid-template-rows: subgrid; padding: 12px; border: 1px solid var(--line-2); border-radius: var(--r-win); background: var(--s2); }
+.doc[data-invoice] { background: var(--s3); }
+.doc dl, .ticks { display: contents; }
+.docTop { display: grid; align-content: start; gap: 1px; padding-bottom: 8px; border-bottom: 1px solid var(--line-2); font-size: 0.75rem; color: var(--ink-2); }
+.docTop b { font-weight: 600; font-size: 0.8125rem; color: var(--ink); }
+.doc dl > div { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 7px 0; border-bottom: 1px solid var(--line); font-size: 0.8125rem; }
+.doc dt { color: var(--ink-2); }
+.doc dd { font-weight: 500; text-align: right; }
+.doc dd.swap { justify-items: end; }
+.doc .button { justify-self: start; align-self: start; margin-top: 8px; }
+.sent { display: inline-flex; align-items: center; gap: 6px; }
+.sent svg { width: 13px; height: 13px; color: var(--done); }
+.ticks svg { grid-column: var(--col); grid-row: var(--row); align-self: center; justify-self: center; width: 13px; height: 13px; color: var(--cyan); }
+.card .art .posted { grid-column: 1 / -1; grid-row: 6; display: flex; align-items: center; gap: 8px; margin-top: 14px; color: var(--cyan); font-size: 0.8125rem; font-weight: 500; }
+.posted svg { width: 14px; height: 14px; }
+
+@media (max-width: 999px) {
+  .head { grid-template-columns: minmax(0, 1fr); }
+  .card, .card[data-wide] { grid-column: 1 / -1; }
+}
+@media (max-width: 599px) {
+  .card { padding: 24px 20px; }
+  .art { height: auto; min-height: 236px; margin-inline: -4px; }
+  .quote { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  .match { grid-template-columns: minmax(0, 1fr) 14px minmax(0, 1fr) 14px minmax(0, 1fr); }
+  .doc { padding: 8px; }
+  .doc dl > div { display: grid; gap: 1px; justify-content: stretch; font-size: 0.75rem; }
+  .doc dd, .doc dd.swap { text-align: left; justify-items: start; }
+  .doc .button { padding: 4px 6px; white-space: normal; }
+}

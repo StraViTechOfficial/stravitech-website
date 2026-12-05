@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import { clients } from "@/lib/clients";
 import s from "./Clients.module.css";
 
@@ -14,12 +14,9 @@ const PACE = -32; // px per second, leftwards
 const GLIDE = 3; // how quickly a throw settles back to the pace (per second)
 const MAX = 3000;
 
-type Tone = "mono" | "colour";
-
 export function Clients() {
   const row = useRef<HTMLDivElement>(null);
   const track = useRef<HTMLDivElement>(null);
-  const [tone, setTone] = useState<Tone>("mono");
 
   useEffect(() => {
     const el = row.current!;
@@ -130,7 +127,7 @@ export function Clients() {
                   <li key={c.id} className={s.item}>
                     {/* eslint-disable-next-line @next/next/no-img-element -- small, pre-sized files */}
                     <img
-                      src={`/img/clients/${tone}/${c.id}.webp`}
+                      src={`/img/clients/colour/${c.id}.webp`}
                       alt={copy || "text" in c ? "" : c.name}
                       width={c.w}
                       height={c.ih}
@@ -144,15 +141,6 @@ export function Clients() {
             ))}
           </div>
         </div>
-      </div>
-
-      {/* REVIEW ONLY: remove with the unused logo set once the founder picks */}
-      <div className={s.review} role="group" aria-label="Review: logo colours">
-        {(["mono", "colour"] as const).map((t) => (
-          <button key={t} type="button" aria-pressed={tone === t} onClick={() => setTone(t)}>
-            {t === "mono" ? "One colour" : "Colour"}
-          </button>
-        ))}
       </div>
     </section>
   );

@@ -1,0 +1,14 @@
+.title { max-width: 12em; }
+.grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 56px; border-block: 1px solid var(--line-2); }
+.grid > li { padding: 32px 32px 40px; }
+.grid > li:first-child { padding-left: 0; }
+.grid > li + li { border-left: 1px solid var(--line-2); }
+.logo { display: flex; align-items: center; gap: 12px; height: 60px; font: 600 1.125rem/1 var(--f-body); }
+.grid h3 { margin-top: 32px; }
+.more { margin-top: 32px; }
+@media (max-width: 979px) {
+  .grid { grid-template-columns: minmax(0, 1fr); }
+  .grid > li, .grid > li:first-child { padding: 28px 0 32px; }
+  .grid > li + li { border-left: 0; border-top: 1px solid var(--line-2); }
+  .grid h3 { margin-top: 20px; }
+}

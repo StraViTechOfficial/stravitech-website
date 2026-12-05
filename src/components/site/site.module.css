@@ -2,7 +2,9 @@
 .hdr { position: sticky; top: 0; z-index: 40; height: var(--hdr); background: var(--bg); border-bottom: 1px solid var(--line); }
 .hdrIn { display: flex; align-items: center; height: 100%; gap: 36px; }
 /* over the Home hero the header is clear until the page scrolls (Hero.tsx sets data-top) */
-.hdr { transition: background-color var(--hover-out) var(--ease), border-color var(--hover-out) var(--ease); }
+.hdr { transition: background-color var(--hover-out) var(--ease), border-color var(--hover-out) var(--ease), translate var(--hover-out) var(--ease); }
+/* out of the way while scrolling down (HeaderShell.tsx); never while its menu is open or a link in it has keyboard focus */
+.hdr[data-away]:not(:has(details[open], :focus-visible)) { translate: 0 -100%; }
 :global(body:has([data-hero][data-top])) .hdr:not(:has(details[open])) { background: transparent; border-color: transparent; }
 :global(body:has([data-hero][data-top])) .nav { color: var(--film-ink-2); }
 @media (scripting: none) { :global(body:has([data-hero])) .hdr { position: relative; background: transparent; border-color: transparent; } }

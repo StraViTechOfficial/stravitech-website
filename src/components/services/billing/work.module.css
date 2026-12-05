@@ -1,0 +1,116 @@
+.head { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); align-items: end; gap: 20px clamp(32px, 6vw, 96px); margin-bottom: clamp(36px, 4vw, 56px); }
+.head h2 span { display: block; }
+
+.cards { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 16px; }
+.card { grid-column: span 5; display: flex; flex-direction: column; padding: 28px 32px 32px; border: 1px solid var(--line-2); border-radius: var(--r-win); background: var(--s1); }
+.card[data-wide] { grid-column: span 7; }
+.card p { max-width: 30em; margin-top: 10px; color: var(--ink-2); }
+.card .art p { max-width: none; margin: 0; }
+.art { display: grid; place-items: center; height: 272px; margin-bottom: 28px; font-size: 0.875rem; line-height: 1.3; }
+.art i, .art em { font-style: normal; }
+.art svg { flex: none; }
+.foot { display: flex; justify-content: flex-end; margin-top: 12px; }
+
+/* words that take each other's place; the last one is the finished state */
+.swap { display: grid; }
+.swap > * { grid-area: 1 / 1; opacity: 0; }
+.swap > :last-child { opacity: 1; }
+
+.top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding-bottom: 10px; border-bottom: 1px solid var(--line-2); }
+.top b { font-weight: 600; font-size: 0.9375rem; }
+.top span { color: var(--ink-2); font-size: 0.8125rem; }
+.blank { color: var(--ink-3); }
+.cap { color: var(--ink-3); font-size: 0.75rem; letter-spacing: 0.02em; }
+
+/* a cyan wash that marks where something has just arrived */
+.wash { position: absolute; inset: 0 -8px; border-radius: var(--r-chip); background: var(--cyan-wash); opacity: 0; pointer-events: none; }
+.amber { color: var(--wait); }
+.cyan { color: var(--cyan); }
+.quiet { color: var(--ink-3); }
+
+/* delivery: the signed receipt on white paper beside the list of bills to send */
+.deliver { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 32px; width: 100%; align-items: center; }
+.slip { position: relative; padding: 14px 16px 12px; border-radius: var(--r-chip); background: var(--paper); color: var(--paper-2); font-size: 0.75rem; }
+.slipTop { display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 8px; border-bottom: 2px solid var(--paper-ink); }
+.slipTop b { font-weight: 600; font-size: 0.875rem; color: var(--paper-ink); }
+.slipTop span { color: var(--paper-ink); font-weight: 500; }
+.slip dl > div { display: flex; justify-content: space-between; gap: 10px; padding: 6px 0; border-bottom: 1px solid var(--paper-line); }
+.slip dd { color: var(--paper-ink); font-weight: 500; }
+.sign { height: 48px; padding-top: 10px; }
+.sign svg { width: 86px; height: 26px; fill: none; stroke: var(--paper-ink); stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+.stamp { position: absolute; right: 14px; bottom: 9px; display: grid; justify-items: center; padding: 4px 10px; border: 2px solid var(--paper-done); border-radius: var(--r-chip); color: var(--paper-done); font-weight: 700; font-size: 0.8125rem; letter-spacing: 0.06em; text-transform: uppercase; rotate: -8deg; }
+.stamp small { font-size: 0.5625rem; font-weight: 600; letter-spacing: 0.04em; }
+.list { display: grid; }
+.list .cap { padding-bottom: 8px; border-bottom: 1px solid var(--line-2); }
+.billRow { position: relative; display: grid; grid-template-columns: 62px minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 9px 0; border-bottom: 1px solid var(--line); font-size: 0.8125rem; color: var(--ink-2); }
+.billRow[data-on] { color: var(--ink); }
+.billRow .swap { justify-items: end; }
+.sent { display: inline-flex; align-items: center; gap: 6px; color: var(--cyan); font-weight: 500; }
+.sent svg { width: 13px; height: 13px; }
+.card .art .attach { margin-top: 10px; color: var(--ink-2); font-size: 0.75rem; }
+.attach b { font-weight: 600; color: var(--ink); }
+
+/* rate: the customer's rate card, and the bill's lines taken from it */
+.rate { display: grid; gap: 10px; width: min(100%, 360px); }
+.card2 { width: 100%; border-collapse: collapse; font-size: 0.75rem; }
+.card2 th { font-weight: 500; color: var(--ink-2); text-align: right; }
+.card2 thead th { padding: 0 0 6px 6px; vertical-align: bottom; line-height: 1.2; }
+.card2 tbody th { padding: 7px 0; text-align: left; white-space: nowrap; }
+.card2 td { padding: 7px 0 7px 6px; text-align: right; color: var(--ink-2); }
+.card2 tbody tr { border-top: 1px solid var(--line); }
+.card2 .swap { justify-items: end; }
+.pick { margin: -3px -6px; padding: 2px 5px; border: 1px solid var(--cyan); border-radius: var(--r-chip); color: var(--cyan); font-weight: 600; }
+.lines { margin-top: 4px; border-top: 1px solid var(--line-2); }
+.lines > div { display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; border-bottom: 1px solid var(--line); font-size: 0.8125rem; }
+.lines dt { color: var(--ink-2); }
+.lines dd { font-weight: 500; }
+.lines .total { border-bottom: 0; }
+.lines .total dt { color: var(--ink); font-weight: 500; }
+.lines .total dd { font-weight: 600; }
+
+/* remind: the days to the due date, with the reminder three days before it */
+.remind { display: grid; gap: 22px; width: min(100%, 360px); }
+.strip { display: grid; grid-template-columns: 1fr 0.8fr 1fr 1fr 1fr 1fr; gap: 5px; }
+.day, .gap { display: grid; grid-template-rows: auto 52px; gap: 6px; }
+.day > span { color: var(--ink-2); font-size: 0.6875rem; text-align: center; white-space: nowrap; }
+.day > b { display: grid; place-items: center; align-content: center; gap: 3px; border: 1px solid var(--line-2); border-radius: var(--r-chip); background: var(--s2); font-weight: 500; font-size: 0.6875rem; color: var(--ink-2); }
+.day > b svg { width: 13px; height: 13px; }
+.day[data-k="remind"] > b { color: var(--ink); border-color: var(--line-3); }
+.day[data-k="due"] > b { border-style: dashed; border-color: var(--line-3); color: var(--ink); }
+.day[data-k="paid"] > b > span { display: grid; place-items: center; align-content: center; gap: 3px; width: 100%; height: 100%; }
+.day[data-k="paid"] > b > :last-child { border-radius: var(--r-chip); background: var(--cyan-wash); color: var(--cyan); font-weight: 600; }
+.day[data-k="paid"] > b { padding: 0; overflow: hidden; }
+.gap { grid-template-rows: auto 52px; }
+.gap::before { content: "\00a0"; font-size: 0.6875rem; }
+.gap span { display: grid; place-items: center; border-top: 1px dashed var(--line-3); border-bottom: 1px dashed var(--line-3); color: var(--ink-3); font-size: 0.6875rem; text-align: center; line-height: 1.2; }
+.message { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 12px; align-items: start; padding: 12px 14px; border: 1px solid var(--line-2); border-radius: var(--r-win); background: var(--s3); }
+.message > svg { width: 15px; height: 15px; margin-top: 2px; color: var(--ink-2); }
+.message div { display: grid; gap: 3px; font-size: 0.8125rem; color: var(--ink-2); }
+.message b { font-weight: 600; color: var(--ink); }
+
+/* settle: one bank receipt matched to the customer's open bills */
+.settle { display: grid; gap: 14px; width: 100%; }
+.bank { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 16px; align-items: baseline; padding: 10px 14px; border: 1px solid var(--line-3); border-radius: var(--r-win); background: var(--s3); font-size: 0.8125rem; color: var(--ink-2); }
+.bank b { font-weight: 600; font-size: 0.9375rem; color: var(--ink); }
+.ledger { width: 100%; border-collapse: collapse; font-size: 0.8125rem; }
+.ledger th { padding: 0 0 8px; font-weight: 500; color: var(--ink-2); font-size: 0.75rem; text-align: left; border-bottom: 1px solid var(--line-2); }
+.ledger td { padding: 7px 0; border-bottom: 1px solid var(--line); color: var(--ink-2); }
+.ledger td:first-child { color: var(--ink); font-weight: 500; }
+.ledger th:nth-child(n + 3), .ledger td:nth-child(n + 3) { text-align: right; }
+.ledger .swap { justify-items: end; }
+.ledger svg { width: 14px; height: 14px; }
+.ledger tfoot th, .ledger tfoot td { padding-top: 9px; border: 0; color: var(--ink); font-size: 0.8125rem; }
+.ledger tfoot th { text-align: left; }
+.ledger tfoot b { font-weight: 600; }
+
+@media (max-width: 999px) {
+  .head { grid-template-columns: minmax(0, 1fr); }
+  .card, .card[data-wide] { grid-column: 1 / -1; }
+}
+@media (max-width: 599px) {
+  .card { padding: 24px 20px; }
+  .art { height: auto; min-height: 236px; margin-inline: -4px; }
+  .deliver { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  .bank { grid-template-columns: minmax(0, 1fr) auto; }
+  .bank span:nth-child(2) { display: none; }
+}

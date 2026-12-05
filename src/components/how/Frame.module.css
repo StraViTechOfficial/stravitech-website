@@ -1,0 +1,14 @@
+/* the phone parts take the sample company's colour */
+.frame { --krisha: var(--biz); position: relative; }
+.control { position: absolute; right: 8px; top: 4px; display: grid; place-items: center; width: 32px; height: 24px; border-radius: var(--r-chip); color: var(--app-ink-2); transition: background-color var(--hover-out) var(--ease); }
+/* the window is 1020 of the picture's 1250 px */
+.frame[data-device] .control { right: calc(18.4% + 8px); }
+.control::after { content: ""; position: absolute; inset: -9px; }
+.control:hover { background: var(--app-line-2); transition-duration: var(--hover-in); }
+@media (max-width: 699px) {
+  .control { top: -2px; }
+  .frame[data-device] .control { right: 160px; }
+  /* closed in on the phone: the window runs off the left edge */
+  .frame > [data-cropped][data-cropped] { border: 0; border-radius: 0; -webkit-mask-image: linear-gradient(90deg, transparent, #000 22%); mask-image: linear-gradient(90deg, transparent, #000 22%); }
+}
+@media (scripting: none), (prefers-reduced-motion: reduce) { .control { display: none; } }

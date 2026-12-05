@@ -1,0 +1,50 @@
+.lede { margin-top: 20px; }
+.story { display: grid; grid-template-columns: minmax(340px, 1fr) minmax(0, 760px); gap: clamp(32px, 5vw, 72px); align-items: start; margin-top: 48px; }
+
+/* five equal places, so nothing moves when the open stage changes */
+.stages { display: grid; grid-template-rows: repeat(5, 100px); }
+.stage { position: relative; padding-left: 24px; border-left: 1px solid var(--line-2); }
+.stage h3 { display: flex; align-items: baseline; gap: 12px; font-size: 1.5rem; line-height: 1.75rem; color: var(--ink-3); transition: color var(--step) var(--ease); }
+.stage[data-state] h3 { color: var(--ink-2); }
+.stage[data-open] h3, .stage:hover h3 { color: var(--ink); }
+.stage h3 span { display: inline-block; width: 1.65rem; font-variant-numeric: tabular-nums; }
+.stage h3 em { font: 600 var(--t-small) var(--f-body); letter-spacing: 0; color: var(--cyan); }
+.stage button { text-align: left; letter-spacing: inherit; }
+.stage button::after { content: ""; position: absolute; inset: 0; }
+.line { margin-top: 2px; padding-left: 1.65rem; font-size: var(--t-small); line-height: 1.4; color: var(--ink-2); opacity: 0; transition: opacity var(--step) var(--ease); }
+.stage[data-open] .line { opacity: 1; }
+
+/* one line runs down all five stages; the current one's part is the timer */
+.stage > i { position: absolute; left: -1px; top: 0; bottom: 0; width: 2px; background: var(--ink); transform: scaleY(0); transform-origin: 50% 0; }
+.stage[data-state="done"] > i { transform: none; }
+.stage[data-state="now"] > i { animation: fill var(--total) linear forwards; animation-play-state: var(--play); }
+@keyframes fill { to { transform: none; } }
+
+.more { display: inline-flex; align-items: center; gap: 8px; }
+.foot { display: flex; align-items: center; justify-content: space-between; margin-top: 28px; }
+.pause { display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid var(--line-2); border-radius: var(--r-ctl); color: var(--ink-2); transition: background-color var(--hover-out) var(--ease); }
+.pause:hover { background: var(--s4); transition-duration: var(--hover-in); }
+
+/* stacked: one stage is open at a time, at a fixed height, so the list and the sheet share a screen */
+@media (max-width: 1023px) {
+  .story { grid-template-columns: minmax(0, 1fr); gap: 24px; margin-top: 36px; }
+  .stages { display: block; }
+  .stage { padding: 6px 0 6px 18px; }
+  .stage h3 { font-size: 1.25rem; }
+  .line { display: none; height: 4.2em; }
+  .stage[data-open] .line { display: block; }
+}
+
+@media (min-width: 640px) and (max-width: 1023px) {
+  .line { height: 2.8em; }
+}
+
+/* complete without motion: every line is readable, and without JavaScript the whole sheet is unrolled */
+@media (prefers-reduced-motion: reduce) {
+  .line { opacity: 1; }
+}
+@media (scripting: none) {
+  .pause { display: none; }
+  .stage .line { display: block; height: auto; opacity: 1; }
+  .story [role="img"] { --h: 2066 !important; }
+}

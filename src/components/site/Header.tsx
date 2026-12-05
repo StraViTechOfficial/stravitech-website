@@ -1,11 +1,12 @@
 import Link from "next/link";
 import { nav, site } from "@/lib/site";
 import { Brand } from "./Brand";
+import { HeaderShell } from "./HeaderShell";
 import s from "./site.module.css";
 
 export function Header() {
   return (
-    <header className={s.hdr}>
+    <HeaderShell>
       <div className={`wrap ${s.hdrIn}`}>
         <Brand mark />
         <nav className={s.nav} aria-label="Main">
@@ -35,6 +36,6 @@ export function Header() {
           </nav>
         </details>
       </div>
-    </header>
+    </HeaderShell>
   );
 }

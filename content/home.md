@@ -2,7 +2,7 @@
 
 > **Read this first.** The **Content** parts of this file are the agreed words and stand. The **UI** and **Motion** parts describe an earlier design and are superseded by `DESIGN.md`; each is rewritten as its section is built. Decision numbers (D…) refer to the archived log (`docs/decisions.md`).
 
-**Status:** ◐ in progress. §1–§4 built. Next to plan: §5 Case studies (client facts needed). Sections 5–9 not started.
+**Status:** ◐ every section built; founder review pending.
 **Template:** `docs/03-templates/home.md` (D59–D61). **Reader:** the founder or MD (D27). **No place names anywhere** (D49).
 **How to read this file:** one block per section, each in three parts: **Content** (the words), **UI** (how it is shown, from `visual-direction.md` and `components.md`), **Motion** (whether it moves and how, from `animation-inventory.md` and `motion-library.md`). Text in `[brackets]` is still open.
 
@@ -64,7 +64,7 @@ Phones start in the finished layout over a lighter copy of the film. Reduced mot
 - One endless row directly under the hero, fading out at both edges. New clients are added in `src/lib/clients.ts`.
 - It drifts left at 32 px/s, also on hover. Dragging, swiping or scrolling sideways moves it either way; a throw keeps its speed and glides back to the pace. Press and hold, or keyboard focus, stops it.
 - Reduced motion and no JavaScript show every logo in a still, wrapping row.
-- Logo colour: one colour or full colour, on a review toggle until the founder picks.
+- Logos are in full colour.
 
 ### Facts still needed
 - A larger Bulbule Enterprise logo (the file is 98 × 34 px).
@@ -74,7 +74,7 @@ Phones start in the finished layout over a lighter copy of the film. Reduced mot
 
 **One point (principle 45):** the reader sees a problem they recognise play out, then sees the same thing working once the system is in place. Problem and solution sit side by side.
 
-**Source (D110):** the problems and solutions come **only** from the team's four videos (`research/team-animations/`: v2 approvals problem, v1 approvals solution, v4 documents problem, v3 documents solution). Nothing outside them. Rebuilt as coded scenes, never embedded video (D81); calm, company-level wording (D33, D4): no "Sir, please approve", no pen drives or cupboards.
+**Source:** the problems and solutions come **only** from the team's four videos (`research/team-animations/`: v2 approvals problem, v1 approvals solution, v4 documents problem, v3 documents solution). Nothing outside them. Rebuilt as coded scenes, never embedded video (D81); calm, company-level wording (D33, D4): no "Sir, please approve", no pen drives or cupboards.
 
 ### Content
 | Element | Copy | Notes |
@@ -92,81 +92,29 @@ Phones start in the finished layout over a lighter copy of the film. Reduced mot
 | **03** | **Every file has four versions.** Documents live in email, chats, laptops and shared drives, and no one is sure which copy is final. | v4 beats 1–3 | **One place, one version.** Every document in one system, with its history and the latest version marked. | v3 beats 1–3 |
 | **04** | **Sensitive files are open to anyone, and slow to find.** Pricing and drawings reach people who should not see them, and a search takes minutes. | v4 beats 4–5 | **Access by role, found in seconds.** Each role sees what it should, every opening is logged, and search finds the file at once. | v3 beats 4–5 |
 
-**Scene captions** (one per beat, in each panel's caption bar):
+### UI and motion
+- Four slides. Each has the problem on the left and its solution on the right (stacked on phones). The next slide shows at the edge; numbered tabs, side arrows, swiping or the clock move between them. Pause control beside the tabs.
+- Red is the problem, green is the solution. A result line above each screen states the outcome at all times, so the point lands without watching.
+- The problem plays first in everyday desktop tools (mail, chat, file explorer, spreadsheets) while the solution is dimmed. Then the solution plays in one business system. Both stay in view at the end.
+- The screens use roles and codes, never personal or company names. The company is "Your business".
+- Reduced motion and no JavaScript show the finished screens; without JavaScript all four slides are listed.
+- Scenes: `src/scenes/problems.tsx`. Section: `src/components/home/Problems.tsx`. Desktop tools: `src/components/kit/Os.tsx`.
 
-| # | Problem panel captions | Solution panel captions |
+| Slide | Problem result · scene | Solution result · scene |
 |---|---|---|
-| 01 | Unread for three days. · Seen, no reply. · Agreed on a call, then gone. · Pending, day six. | Raised once. · Routed in order. · Reminder sent automatically. · Approved in one day. |
-| 02 | Who approved the vendor payment in January? · No record, no reminder, no view. | Every step logged. · Visible to management, every week. |
-| 03 | One file, six places. · Four copies. Which one is final? | Everything in one place. · One version, always the latest. |
-| 04 | Open to anyone with the link. · Minutes lost on every search. | Access by role. · Every opening logged. · Found in seconds. |
+| Approvals | **Day 5, and still not ordered.** A request is emailed, then chased by chat, call and in person; nothing is in writing | **Approved in one day.** Submitted once, approved in order, Accounts reminded automatically |
+| Approval record | **The approval cannot be found.** An auditor asks who approved a January payment; the mailbox holds no approval | **Every approval found in one click.** The payment opens with every step, its role and time |
+| Versions | **Two final files, two different totals.** Four "final" quotations; two are opened and the totals do not match | **One latest version, sent.** One quotation with its history |
+| Access | **A former employee opened the price list.** Anyone with the link can open it; a search for one drawing finds 148 files | **Only the right roles can open it.** Access by role, every opening logged, the search finds one drawing |
 
-**Scene labels** (screen readers): one full sentence per pair describing the problem and then the solution, e.g. "A purchase request arrives by email, chat, call and in person and stays pending for six days; then the same request is raised once, routed through four approvers with an automatic reminder, and approved in a day." Inner parts `aria-hidden`, `data-nosnippet`.
-
-### UI
-```
-DESKTOP (≥ 960 px), Soft Tint section; the stage sticks while the four pairs pass (~1 screen of scroll per pair)
- Problems you may be facing,                  Each one as it happens today, then as it
- and how they get solved.                     works once the system is in place.
-┌──────────────────────────────────────────────────────────────────────────────┐
-│  01 Approvals ▬▬▬   02 Approval record   03 Versions   04 Access             │ pair strip + progress
-│  Approvals wait in four places.     →     Every approval is routed and reminded.│ pair titles
-│ ┌──────────────────────────────┐ (→) ┌──────────────────────────────┐        │
-│ │ THE PROBLEM          (grey)  │     │ THE SOLUTION         (cyan)  │        │
-│ │  grey scene plays first      │     │  waits dim, then plays       │        │
-│ │ ▬▬▭▭ Unread for three days.  │     │ ▭▭▭▭ Solution next           │        │
-│ └──────────────────────────────┘     └──────────────────────────────┘        │
-└──────────────────────────────────────────────────────────────────────────────┘
-PHONE (375 px): per pair: number + problem title · problem panel · arrow · solution title · solution panel
-```
-
-| Item | Spec |
-|---|---|
-| **Surface** | Soft Tint section; both panels are scene-kit panels (`docs/04-visual-motion/scene-kit.md`), Navy 950 |
-| **Mechanism** | **Sticky split stage.** The section is about 100vh + 4 × 100vh tall; the stage (pair strip, pair titles, two panels) is `position: sticky` under the header. A reading position (as in §3 before) decides the active pair: pair 1 for the first quarter of the run, pair 2 for the second… Scroll speed is never changed; nothing is hijacked. Clicking a pair in the strip scrolls to it |
-| **Pair strip** | Four items "01 Approvals · 02 Approval record · 03 Versions · 04 Access" (Inter 600, 14 px); active item Navy 800 with a Cyan 500 underline that fills over the pair's run; the others Grey 600 |
-| **Pair titles** | Above the panels, one line each side: problem title in Sora 600 22 px Navy 800; solution title the same size, with a small cyan arrow between them. Titles swap with the pair (word-rise, scene kit §5) |
-| **Problem panel** (left, 6 columns) | Scene-kit panel, §3 look: story greys, off-white cards, no cyan. Label chip "The problem" (grey) top-left |
-| **Solution panel** (right, 6 columns) | Scene-kit panel, §4 look: white cards, Cyan the only accent, faint cyan glow in the panel's lower right. Label chip "The solution" (Cyan 300 on white 10%) top-left. **Before its turn** it shows a dim skeleton of the solution (cards as outlines at 30%) with the caption "Solution next" |
-| **Seam node** | A 44 px circle on the seam between the panels, Navy 950 with a white 15% ring and an arrow icon; it fills cyan at the hand-over |
-| **Control** | One Pause / Play / Replay button for the stage (caption bar of the solution panel); pauses both panels |
-| **Phones** | No sticking. Each pair stacks: number and problem title · problem panel · seam node (rotated to point down) · solution title · solution panel. The problem plays when its panel is on screen; the solution starts after the problem ends if it is on screen, otherwise when it scrolls into view |
-| **No JS / reduced motion** | Four rows, each the two panels side by side (stacked on phones) in their **final frames**; strip and titles static |
-
-### Motion (per pair, about 13 s, starts when the pair becomes active)
-| Time | What happens |
-|---|---|
-| 0.0 s | New pair: the previous pair's panels close with an **iris** (circle from the centre, 0.6 s, `cubic-bezier(.76,0,.24,1)`) and the new ones open the same way; the solution panel opens into its dim skeleton |
-| 0.4–6.0 s | **The problem plays** in the left panel, beat by beat (below), caption bar advancing |
-| 6.0 s | **Hand-over:** the seam node fills cyan and pulses once; a cyan line runs from the node into the solution panel (400 ms); the skeleton brightens |
-| 6.4–12.6 s | **The solution plays** in the right panel, beat by beat |
-| 12.6 s → | Both panels hold their final frames, so the reader can compare them side by side |
-
-If the reader moves on before the hand-over, the next pair starts; scrolling back to a pair replays it from 0 (D96). Phones use the same beats.
-
-**Beats per pair** (reuse what is already built where noted):
-
-| # | Problem panel beats | Solution panel beats |
-|---|---|---|
-| 01 | *Reuse the current §3 Decisions scene, shortened to 5.6 s:* four channel cards around the "Your desk" card: Email "Unread · today → 3 days"; Chat two bubbles "Seen 11:02", "Seen 16:40"; Call "Go ahead, approve it." blurs away, "No record"; In person "Fine, go ahead." blurs away; the request ticket's day-dots fill to "Pending · day 6" | *Reuse the §4 Structure scene's first part, 6.2 s:* the request card fills itself (Purchase request · for Accounts · raised by Stores · Mon 10:05) and the pointer taps Submit · the chain draws (Manager → Department head → Accounts → Owner) and ticks land in turn · Accounts "Pending 4 h" → bell "Reminder sent" → tick · the ticket turns white: "Approved · Tue 11:05 · 1 day" |
-| 02 | A question card rises in the centre: "Who approved the vendor payment in January?"; around it three small cards land one by one, each greying out: **No record** (a blank log with a dashed outline) · **No reminder** (a calendar with "0 reminders sent") · **No view** (a status card blurred behind frosted glass) | A **History** card with a lock icon fills line by line ("Submitted · Stores · Mon 10:05", "Approved · Manager · Mon 11:20" …) · then a dashboard card "This week, in the system" rises beside it: Requests tracked 42/42 · Decisions logged 42/42 · Reminders sent 5 · Status: Live (a small pulsing dot) — figures marked illustrative, `data-nosnippet` |
-| 03 | *Reuse the current §3 Versions scene:* "Quotation #2417" splits to email, chat, laptop and shared drive; four names (Quotation_final.xlsx, Quotation_FINAL_new.xlsx, Quotation_final_v2.xlsx, Quotation final (corrected).pdf); "Which one is final?" settles in the centre | The four file cards fly into one **document hub** card ("All documents · one system", a file count rolling up to 1,284) · the quotation opens with a version rail v1 · v2 · v3 · **v4** (cyan dot, "Latest") · *reuse §4 Operations beat 2 for the rail* |
-| 04 | A "Confidential" folder card (salaries, pricing, drawings) marked "Open to all"; four people chips light up around it with an eye icon: Intern · Vendor · Former employee · Anyone with the link · then a search card with a timer ring running 0 → 45 min, the result list still empty | The folder locks (lock icon closes); role chips: Sales head ✓ · Accounts ✓ · Production ✕ (neutral, not red) · Owner ✓ · a log line slides in "Accounts opened Quotation #2417 · 10:42" · a search bar types "quotation 2417" → "1 result · 0.4 s", the result card highlights in cyan |
-
-**Rules:** scene kit (D105) throughout; transform, opacity, filter and stroke only; stop off screen and in a hidden tab; final frames ship in the HTML; illustrative figures only, never claims (principle 12).
-
-### Decisions for section 3
-- **D110:** problems and solutions only from the team's four videos; four pairs.
-- **D111:** sticky split stage, problem first, then the solution, timed per pair, side by side.
-
-## 4. How we work, short (D115, D116)
+## 4. How we work, short (D116, D153)
 
 **One point (principle 45):** working with StraViTech starts with one free conversation, and a plan made for the business comes before anything is built.
 
 ### Content
 | Element | Copy | Notes |
 |---|---|---|
-| **H2** | It starts with a free conversation. | D116. Heading chain: "Problems you may be facing, and how they get solved." → "It starts with a free conversation." "free" is the section's one highlight: Cyan 600 (principle 49) |
+| **H2** | It starts with a free conversation. | D116. Heading chain: "Problems you may be facing, and how they get solved." → "It starts with a free conversation." The "Free" tag on stage 1 is the one cyan element |
 | **Lede** | Then a plan made for your business, and only then the build. | Supporting truth 1 (understand, plan, then build) |
 | **Link** (after the path) | See how we work → `/how-we-work/` | Text link with arrow |
 
@@ -180,66 +128,91 @@ If the reader moves on before the hand-over, the next pair starts; scrolling bac
 | 4 | **Put the plan into action** | — | We build the systems and ways of working, and train your team to use them. |
 | 5 | **Measure and improve** | — | Progress tracked against the goals in the plan, with support after go-live. |
 
-Stages are numbered 01–05 (they are steps, so numbers belong; D7 forbids numbers only for areas).
+Stages are numbered 1–5 (they are steps, so numbers belong; D7 forbids numbers only for areas).
 
-**Card labels** (screen readers, one sentence each, `role="img"`, inner parts `aria-hidden`, `data-nosnippet`):
-1. A consultation card shows a free first conversation booked, with a time confirmed.
-2. A map of how work flows through the business, with three gaps marked.
-3. A growth plan document whose priorities sort into order, each with a measure.
-4. Three systems switch to live and the team is marked as trained.
-5. A progress line rises towards its goal, with a weekly review marked done.
+### UI and motion
+- The five stages run down the left, always in view; the current one shows its line, and one vertical line through all five is the timer. On the right is one long growth plan on white paper. It shows one part at a time and slides up to the next as each stage finishes (about 32 s in all).
+- The plan follows one problem from start to finish. A pen writes, circles and ticks on it.
+- It plays on a clock. Any stage can be clicked; there is a pause control.
+- Phones: the five stage names, the current one open, above the same sheet.
+- Reduced motion shows every stage's line and finished parts, one per click. Without JavaScript the whole sheet is unrolled.
+- Scene: `src/scenes/plan.tsx`. Section: `src/components/home/Process.tsx`. Document parts: `src/components/kit/Doc.tsx`.
 
-### UI
-```
-DESKTOP (≥ 960 px), white section
-        It starts with a free conversation.
-   Then a plan made for your business, and only then the build.
-
-        01 ●━━ Understand the business  [FREE]        ┌──────────────────────┐
-           ┃   A first conversation about …            │ live card (stage 1)  │
-           ┃                                           └──────────────────────┘
- ┌──────────────────────┐            ●━━ 02 Identify the gaps
- │ live card (stage 2)  │            ┃   Time inside the business …
- └──────────────────────┘            ┃
-        03 ○   Build the growth plan …                 [card]
-           ┆   (the line fills in cyan as you scroll; a dot lights when reached)
-        …                                   See how we work →
-PHONE (375 px): line on the left edge; each stage: number + name + tag + line, its card full width under it
-```
-
-| Item | Spec |
+| Stage | What the reader sees |
 |---|---|
-| **Surface** | White section (after §3 on Soft Tint) |
-| **Header** | Centred. H2 Sora 600 Navy 800 display size, "free" in Cyan 600; lede 20 px Grey 600 |
-| **Mechanism** | **Filling path** (D115). A vertical line runs down the centre of the section (desktop) through five stage dots. The line fills in Cyan 500 as you scroll (progress through the path: 0 when the first dot reaches 70% of the screen, 1 when the last dot does); each dot lights the moment the fill reaches it. Stages alternate: text on one side of the line, its live card on the other (1: text left, card right; 2: card left, text right; and so on). Scroll speed is never changed; nothing sticks |
-| **Line** | 2 px, Line colour as the track; the fill Cyan 500 with a soft glow (`0 0 12px rgba(18,165,201,.35)`) |
-| **Dots** | 40 px circles with the stage number (Inter 600, 14 px). Not reached: white with a 2 px Line ring, number Grey 600. Reached: Navy 800 fill, white number, a cyan ring pulse once (300 ms) |
-| **Stage text** | Number + name in Sora 600 24 px Navy 800; the "Free" tag (stage 1 only) as a chip, Cyan 600 text on Cyan 500 at 12%, beside the name; the line in 17 px Ink, max 42 characters per line. Text fades from 40% to full strength as its dot lights |
-| **Live cards** | Scene-kit mock cards (white, radius 14, layered shadow, glyph tile, chips; `docs/04-visual-motion/scene-kit.md` §3) on a soft Navy 950 **mini panel** (radius 20, padding 24, the panel light and grid from the scene kit), width about 5 columns. Cyan is the accent (this is the solution side of the story) |
-| **Link** | Centred under the path: "See how we work →" |
-| **Phones** | Line on the left edge (24 px in), dots on it; each stage's text beside the line and its card full width under the text; the fill works the same way |
-| **No JS / reduced motion** | Line fully filled, all dots lit, all cards in their final frames |
+| 1 | "What is slowing you down?" "Orders wait for approval." The pen underlines the answer |
+| 2 | An order moves from enquiry to quotation and stops at approval. The pen circles it: "waits for days" |
+| 3 | Approvals move to the top of three priorities, with the goal "same day"; the plan is ticked as agreed |
+| 4 | The approval system goes from Planned to Live; the team is trained |
+| 5 | The order passes approval, now circled in green, and progress rises to the goal (no scale, no claims) |
 
-### Motion
-**Path:** the fill follows scroll (scrubbed both ways). A stage's card **plays once when its dot lights**, about 3–4 s, then holds; scrolling back above a dot unlights it, and the card replays when the dot lights again (D96 spirit).
+## 5. Client work (D154)
 
-| Stage | Card beats (≈ 3.5 s each, illustrative data only) |
+**One point:** real companies run on systems StraViTech built.
+
+### Content
+| Element | Copy |
 |---|---|
-| **01 Understand** | A "Free consultation" card (calendar glyph tile): the time row fills ("Thu · 11:00"), then a chip lands "Confirmed within 24 hours" with a cyan tick. *Matches the real promise (D15)* |
-| **02 Identify the gaps** | A small flow map: five nodes (Enquiry → Quote → Approval → Delivery → Invoice) connected by lines drawing left to right; three links show a small "Gap" marker that pulses once, then turns into a cyan dot ("noted") |
-| **03 Build the plan** | A "Growth plan" document card: four priority rows arrive out of order, then **re-sort** (FLIP) into 1–4; each gains a small measure chip ("Weekly", "Monthly") |
-| **04 Put into action** | Three system rows (Approvals · Documents · Dashboard) flip from "In build" (grey chip) to "Live" (cyan chip) one after another; then a "Team trained" row gains a tick |
-| **05 Measure and improve** | A small chart card: a dashed goal line, and a progress line drawing up towards it; a "Weekly review · done" chip lands with a tick. No numbers on the axis (no claims, principle 12) |
+| **H2** | See what we built for our clients. |
+| **Krisha Mechatronics** | Every service request, from raised to resolved. · A customer app and an admin panel. |
+| **Marriotz** | The quotation becomes the invoice. · A billing system made for project work. |
+| **Sara Optics** | Billing made for an optical store. · Frames, lenses and cases on one bill. |
+| **Offertag** | Deals from many stores, in one search. · A deals website for shoppers. |
+| **Foot** | See all case studies → `/case-studies/` · Screens are redrawn with sample data. |
+| **Quotes** | One per client, two lines. None approved yet. Placeholders show in development only, marked as such; production builds drop them. Approved quotes go in `approved` in `Work.tsx` |
 
-**Rules:** transform, opacity and stroke only; one shared progress value drives the line and dots; cards pause off screen; final frames ship in the HTML; reduced motion shows everything finished.
+### UI and motion
+- Each client's app arrives in full view; scrolling shrinks it to the right as one picture while the logo, text and quote rise on the left, then both move up (D156). One story plays at a time, with a pause control on the window.
+- All four clients are built; founder review pending (`docs/client-work-plan.md`).
+- Reduced motion and no JavaScript show every finished screen beside its text.
+- Scenes: `src/scenes/krisha.tsx`, `marriotz.tsx`, `sara.tsx`, `offertag.tsx`. Section: `src/components/home/Work.tsx`. Parts: `src/components/kit/App.tsx`.
 
-### Decisions for section 4
-- **D115:** filling path with a live card per stage.
-- **D116:** H2 "It starts with a free conversation." with the lede; stage lines as drafted.
+### Facts still needed
+- Approved quotes from all four clients. Whether the client's name is Sara Optics or Sarah Optilens, as its app says. Whether Offertag's new site is live.
 
-## 5–9. Not started
-Order: 5 case studies · 6 why StraViTech · 7 testimonials · 8 FAQ · 9 CTA band.
+## 6. Why StraViTech (D163, D167)
 
----
-## Dark rebuild (2026-12-01): where the live copy is
-The dark Home in `prototype-dark/index.html` is the current source for Home copy. Changes from the blocks above: no "What we do" statement (D121); client work = project + testimonial cards, quotes are UI placeholders (D122); **Why StraViTech** (D132): H2 "Why businesses trust StraViTech." · lede "A partner that understands the business, plans with you and stays accountable until the results show." · Business-first thinking · Strategy and execution together · Ownership and accountability · Measurable progress (body lines in the HTML); CTA band with the animated mark (D124).
+**One point:** StraViTech understands the business, plans with it and stays accountable.
+
+### Content
+| Element | Copy |
+|---|---|
+| **H2** | Why businesses trust StraViTech. |
+| **Lede** | A partner that understands the business, plans with you and stays accountable until the results show. |
+| **Business-first thinking** | We start from your goals, your numbers and how your operations really run. Every recommendation is tied to a clear business outcome. |
+| **Strategy and execution together** | The partner that builds your growth plan also puts it into practice: processes, roles, systems and digital presence, delivered as one programme. |
+| **Ownership and accountability** | We take ownership of the work as if the business were our own, and stay accountable for the results we commit to. |
+| **Measurable progress** | Clear goals, regular reviews and transparent reporting. You always know what has been done, what it has changed and what comes next. |
+
+### UI and motion
+- All four reasons are readable at once, in one frame split by hairlines, with large titles (D167). Nothing opens, closes or moves on by itself.
+- Each has one small drawing in fine white and grey lines. It plays once (under 2 s) as it comes into view, left before right, then rests. Pointing at a reason plays its drawing again.
+
+| Reason | What its drawing shows |
+|---|---|
+| Business-first thinking | Lines from goals, numbers and operations meet at one outcome |
+| Strategy and execution together | Processes, roles, systems and digital presence: the plan is the outline, the work fills it in |
+| Ownership and accountability | One owner, all the way round from the commitment to the result |
+| Measurable progress | Progress rises through three reviews to the goal |
+
+- Reduced motion and no JavaScript show the finished drawings.
+- Section: `src/components/home/Why.tsx`. Drawings: `src/scenes/why.tsx`.
+
+## 7. Questions (D163)
+- **H2:** Questions, answered. **Lede:** Anything else, ask us directly (WhatsApp). We reply within 24 hours.
+- The seven questions and answers are in `src/components/home/Questions.tsx`; the page's FAQ schema is made from them.
+
+## 8. Invitation (D163, D171)
+
+| Element | Copy |
+|---|---|
+| **H2** | Start with one conversation. |
+| **Lede** | Tell us where your business is going. We will show you what would get it there. |
+| **Buttons and microcopy** | As in the hero |
+
+**On the map:** One conversation · Where your business is going (D171)
+
+- Height lines fill the right side and run off the edge. On arrival a cyan route draws itself from "One conversation" to the goal; then the goal moves once and the route follows (about 4 s in all). After that it rests.
+- Wherever the reader points or taps becomes the goal, and the easiest way there appears, around the hills.
+- Reduced motion and no JavaScript show the map with its finished route.
+- Section: `src/components/home/Invitation.tsx`. Map: `src/components/home/Route.tsx`. Land and routes: `src/lib/terrain.ts`.

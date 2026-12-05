@@ -1,0 +1,45 @@
+.title { max-width: 12em; }
+
+.stack { --step: 76px; --rest: 24px; --gap: 20px; --tall: 232px; margin-top: clamp(40px, 5vw, 64px); }
+.place + .place { margin-top: var(--gap); }
+.card { min-height: var(--tall); background: var(--s1); border: 1px solid var(--line-2); border-radius: var(--r-win); }
+
+/* the strip that stays in view once the next card covers the rest */
+.head { display: flex; align-items: baseline; gap: 20px; height: var(--step); padding: 0 clamp(20px, 3vw, 40px); padding-top: 24px; }
+.no { width: 32px; flex: none; font: 400 1.75rem/1 var(--f-display); color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.head h3 { font-size: clamp(1.375rem, 1.1rem + 0.9vw, 1.875rem); line-height: 1; transition: color 300ms var(--ease); }
+.free { font: 600 0.9375rem/1 var(--f-body); font-style: normal; color: var(--cyan); }
+
+.body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 28px clamp(32px, 5vw, 80px); padding: 20px clamp(20px, 3vw, 40px) clamp(28px, 3vw, 40px) calc(clamp(20px, 3vw, 40px) + 52px); }
+.body > p { max-width: 24em; font-size: var(--t-lede); line-height: 1.4; color: var(--ink-2); }
+.body dl { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--line-2); }
+.body dl > div { padding-top: 16px; }
+.body dl > div + div { padding-left: 24px; border-left: 1px solid var(--line-2); }
+.body dt { font-size: 0.875rem; color: var(--ink-3); }
+.body dd { margin-top: 6px; line-height: 1.45; }
+
+/* with motion: each card stops one strip lower than the one before, and covered cards go quiet */
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  /* each place reaches down to the same line as the last card's foot, so the five leave together when the list ends;
+     the next place starts back up by the same amount, so the reading order and spacing stay as they are */
+  .stack { --gap: 28px; padding-bottom: 16svh; }
+  .place { position: sticky; top: calc(var(--rest) + var(--i) * var(--step)); padding-bottom: calc((4 - var(--i)) * var(--step)); pointer-events: none; }
+  .place + .place { margin-top: calc(var(--gap) - (5 - var(--i)) * var(--step)); }
+  .card { pointer-events: auto; }
+  .place[data-past] h3 { color: var(--ink-2); }
+}
+
+@media (max-width: 859px) {
+  .stack { --tall: 0px; }
+  .body { grid-template-columns: minmax(0, 1fr); padding-left: clamp(20px, 3vw, 40px); }
+}
+@media (max-width: 480px) {
+  .stack { --step: 60px; --rest: 16px; --tall: 268px; }
+  .head { gap: 12px; padding-top: 20px; }
+  .no { width: 22px; font-size: 1.5rem; }
+  .body { gap: 20px; padding-top: 12px; }
+  .body > p { font-size: 1.0625rem; }
+  .body dl > div + div { padding-left: 16px; }
+  .body dd { font-size: 0.9375rem; }
+}
+@media (prefers-reduced-motion: reduce) { .head h3 { transition: none; } }

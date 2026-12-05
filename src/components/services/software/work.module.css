@@ -1,0 +1,113 @@
+.head { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); align-items: end; gap: 20px clamp(32px, 6vw, 96px); margin-bottom: clamp(36px, 4vw, 56px); }
+.head h2 span { display: block; }
+
+.cards { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 16px; }
+.card { grid-column: span 5; display: flex; flex-direction: column; padding: 28px 32px 32px; border: 1px solid var(--line-2); border-radius: var(--r-win); background: var(--s1); }
+.card[data-wide] { grid-column: span 7; }
+.card p { max-width: 30em; margin-top: 10px; color: var(--ink-2); }
+.card .art p { max-width: none; margin: 0; }
+.art { display: grid; place-items: center; height: 272px; margin-bottom: 28px; font-size: 0.875rem; line-height: 1.3; }
+.art i, .art em { font-style: normal; }
+.art svg { flex: none; }
+.foot { display: flex; justify-content: flex-end; margin-top: 12px; }
+
+/* words that take each other's place; the last one is the finished state */
+.swap { display: grid; }
+.swap > * { grid-area: 1 / 1; opacity: 0; }
+.swap > :last-child { opacity: 1; }
+
+/* a sheet's title line, shared by the pick list, the slip and the chart */
+.sheetTop { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding-bottom: 10px; border-bottom: 1px solid var(--line-2); }
+.sheetTop b { font-weight: 600; font-size: 0.9375rem; }
+.sheetTop span { color: var(--ink-2); font-size: 0.8125rem; }
+
+
+/* pick: the pick list for one order */
+.pick { width: 100%; }
+
+/* a cyan wash that marks where something has just arrived */
+.wash { position: absolute; inset: 0 -8px; border-radius: var(--r-chip); background: var(--cyan-wash); opacity: 0; pointer-events: none; }
+
+/* sheet: the survey spreadsheet beside the job record */
+.survey { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px; width: 100%; align-items: start; }
+.sheet { opacity: 0.55; border: 1px solid var(--line-2); border-radius: var(--r-win); background: var(--s2); overflow: hidden; }
+.card .art .file { display: flex; align-items: center; gap: 8px; padding: 10px 12px; border-bottom: 1px solid var(--line-2); color: var(--ink-2); font-size: 0.8125rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.file svg { width: 15px; height: 15px; }
+.grid { display: grid; grid-template-columns: 28px minmax(0, 0.9fr) minmax(0, 1fr); font-size: 0.8125rem; }
+.corner, .col { padding: 4px 8px; border-bottom: 1px solid var(--line-2); border-left: 1px solid var(--line); background: var(--s3); color: var(--ink-3); font-size: 0.6875rem; text-align: center; }
+.corner { border-left: 0; }
+.line { position: relative; display: grid; grid-template-columns: subgrid; grid-column: 1 / -1; }
+.line > span { padding: 8px; border-bottom: 1px solid var(--line); border-left: 1px solid var(--line); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.line[data-a] { opacity: 0.4; }
+.line > span:first-child { padding-inline: 0; border-left: 0; background: var(--s3); color: var(--ink-3); font-size: 0.6875rem; text-align: center; }
+/* the active selection over a row's two cells */
+.sel { position: absolute; inset: -1px -1px 0 28px; border: 1.5px solid var(--ink-2); border-radius: 2px; opacity: 0; }
+.record dl > div { position: relative; display: grid; grid-template-columns: 104px minmax(0, 1fr); padding: 9px 0; border-bottom: 1px solid var(--line); }
+.record dt { color: var(--ink-2); font-size: 0.8125rem; }
+.record dd { font-weight: 500; }
+.card .art .part { margin-top: 14px; color: var(--ink-3); font-size: 0.75rem; letter-spacing: 0.02em; }
+.card .art .moved { display: flex; align-items: center; gap: 8px; margin-top: 14px; color: var(--ink-2); font-size: 0.8125rem; }
+.moved svg { width: 14px; height: 14px; color: var(--done); }
+
+/* once: one field, three documents that take its value */
+.once { display: grid; gap: 18px; width: min(100%, 340px); }
+.input { display: grid; gap: 6px; }
+.input span { color: var(--ink-2); font-size: 0.8125rem; }
+.input b { display: flex; align-items: center; height: 40px; padding: 0 12px; border: 1px solid var(--line-3); border-radius: var(--r-ctl); background: var(--s3); font-weight: 500; font-size: 1rem; }
+.input b span { white-space: pre; }
+.caret { width: 1.5px; height: 18px; margin-left: 2px; background: var(--ink); opacity: 0; }
+.docs { position: relative; display: grid; gap: 8px; padding-left: 22px; }
+.rail { position: absolute; left: 6px; top: -14px; bottom: 22px; width: 1px; background: var(--line-3); transform-origin: 50% 0; }
+.docs li { position: relative; display: grid; grid-template-columns: 16px minmax(0, 1fr) auto; align-items: center; gap: 10px; padding: 10px 12px; border-radius: var(--r-win); background: var(--s4); }
+.docs li::before { content: ""; position: absolute; left: -16px; top: 50%; width: 12px; height: 1px; background: var(--line-3); }
+.docs li svg { width: 16px; height: 16px; color: var(--ink-2); }
+.docName { display: grid; font-size: 0.75rem; color: var(--ink-2); }
+.docName b { font-weight: 500; font-size: 0.8125rem; color: var(--ink); }
+.docValue { display: grid; text-align: right; font-size: 0.75rem; color: var(--ink-2); }
+.docValue b { font-weight: 500; font-size: 0.8125rem; color: var(--ink); }
+.blank { color: var(--ink-3); }
+.docs .swap { justify-items: end; }
+
+/* rules: two choices, and the steps they add */
+.rules { display: grid; gap: 14px; width: min(100%, 340px); }
+.selects { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.select { position: relative; display: grid; gap: 6px; }
+.select > span { color: var(--ink-2); font-size: 0.8125rem; }
+.select b { align-items: center; height: 38px; padding: 0 30px 0 12px; border: 1px solid var(--line-3); border-radius: var(--r-ctl); background: var(--s3); font-weight: 500; white-space: nowrap; }
+.select b > span { align-self: center; }
+.select svg { position: absolute; right: 10px; bottom: 11px; width: 16px; height: 16px; color: var(--ink-2); }
+.list li { display: flex; align-items: center; gap: 12px; height: 31px; border-bottom: 1px solid var(--line); }
+.dot { flex: none; width: 7px; height: 7px; border: 1.5px solid var(--ink-3); border-radius: 50%; }
+.list [data-a="added"] .dot { border-color: var(--cyan); }
+.rule { margin-left: auto; padding: 2px 8px; border-radius: var(--r-chip); background: var(--cyan-wash); color: var(--cyan); font-size: 0.75rem; font-weight: 500; white-space: nowrap; }
+
+/* report: the job commissioned, and the month moving with it */
+.report { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 32px; width: 100%; align-items: start; }
+.job { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 14px; border-radius: var(--r-win); background: var(--s4); }
+.who { display: grid; font-size: 0.75rem; color: var(--ink-2); }
+.who b { font-weight: 500; font-size: 0.875rem; color: var(--ink); }
+.job .swap { justify-items: end; }
+.pill { display: inline-flex; align-items: center; gap: 6px; padding: 4px 9px; border: 1px solid var(--line-3); border-radius: var(--r-chip); color: var(--ink-2); font-size: 0.75rem; font-weight: 500; white-space: nowrap; }
+.pill.on { border-color: transparent; background: var(--cyan-wash); color: var(--cyan); }
+.pill svg { width: 12px; height: 12px; }
+.stages { display: grid; grid-template-columns: minmax(0, 1fr) auto; margin-top: 14px; font-size: 0.8125rem; }
+.stages > * { padding: 7px 0; border-bottom: 1px solid var(--line); }
+.stages > span { color: var(--ink-2); }
+.stages > b { font-weight: 500; text-align: right; }
+.stages .swap { justify-items: end; }
+.stages .total { border-bottom: 0; color: var(--ink); font-weight: 600; }
+.figures dl > div { padding: 12px 0; border-bottom: 1px solid var(--line); }
+.figures dl > div:last-child { border-bottom: 0; }
+.figures dt { color: var(--ink-2); font-size: 0.8125rem; }
+.figures dd { margin-top: 2px; font-size: 1.5rem; line-height: 1.15; letter-spacing: -0.02em; }
+
+@media (max-width: 999px) {
+  .head { grid-template-columns: minmax(0, 1fr); }
+  .card, .card[data-wide] { grid-column: 1 / -1; }
+}
+@media (max-width: 599px) {
+  .card { padding: 24px 20px; }
+  .art { height: auto; min-height: 236px; margin-inline: -4px; }
+  .survey, .report { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  .figures dd { font-size: 1.25rem; }
+}

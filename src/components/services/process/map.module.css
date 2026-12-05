@@ -1,0 +1,46 @@
+/* one process map, drawn at 480 × 604 and scaled to its column; each part read adds its layer */
+.title { max-width: 14em; }
+.layout { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 96px); align-items: start; }
+.layout :global(.tlink) { grid-column: 2; justify-self: start; }
+.frame { grid-row: span 2; position: sticky; top: max(24px, calc(50svh - 320px)); display: flex; justify-content: center; container-type: inline-size; height: min(660px, 100svh - 48px); }
+.map { flex: none; align-self: start; width: 480px; max-width: none; height: auto; overflow: visible; transform-origin: 50% 0; scale: min(1.15, calc(100cqw / 500px), calc((min(660px, 100svh - 48px)) / 616px)); font-family: var(--f-body); }
+
+.rule { stroke: var(--line-2); stroke-width: 1; }
+.name { fill: var(--ink); font-size: 15px; font-weight: 600; }
+.lane { fill: var(--ink); font-size: 13px; font-weight: 500; }
+.small { fill: var(--ink-2); font-size: 11.5px; }
+.tiny { fill: var(--ink-2); font-size: 10.5px; font-weight: 500; }
+.strong { fill: var(--ink); font-weight: 500; }
+.step { fill: var(--ink); font-size: 11.5px; font-weight: 500; }
+.figure { fill: var(--ink); font-size: 22px; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+
+.box { fill: var(--s3); stroke: var(--line-3); stroke-width: 1; }
+.arrow { fill: none; stroke: var(--ink-3); stroke-width: 1.25; stroke-linejoin: round; }
+.doc { fill: none; stroke: var(--ink-2); stroke-width: 1.25; stroke-linejoin: round; }
+.diamond { fill: var(--s3); stroke: var(--ink-2); stroke-width: 1.25; }
+.gate { fill: var(--bg); stroke: var(--line-3); stroke-width: 1; }
+.tick { fill: none; stroke: var(--done); stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+
+/* a layer not read yet stays faint; the one being read is the change */
+.layer { transition: opacity 400ms var(--ease); }
+.layer * { transition: fill 400ms var(--ease), stroke 400ms var(--ease); }
+@media (scripting: enabled) {
+  .layer[data-at="next"] { opacity: 0.12; }
+  .layer[data-at="now"] :is(.box, .arrow, .doc, .diamond, .gate) { stroke: var(--cyan); }
+  .layer[data-at="now"] :is(.small, .tiny, .strong, .figure) { fill: var(--cyan); }
+  .layer[data-at="now"] .tick { stroke: var(--cyan); }
+}
+
+.list { padding-top: 10svh; }
+.list > div { padding: clamp(36px, 6svh, 60px) 0; border-top: 1px solid var(--line-2); }
+.list dt { font: 400 var(--t-h3)/1.2 var(--f-display); letter-spacing: -0.012em; color: var(--ink-2); transition: color 400ms var(--ease); }
+.list [data-on] dt { color: var(--ink); }
+.list dd { max-width: 26em; margin-top: 10px; color: var(--ink-2); }
+
+@media (max-width: 899px) {
+  .layout { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .frame { grid-row: auto; top: 0; z-index: 1; height: 54svh; padding-top: 12px; overflow: hidden; background: var(--bg); }
+  .map { scale: min(1, calc(100cqw / 480px), calc((54svh - 12px) / 604px)); }
+  .layout :global(.tlink) { grid-column: 1; }
+  .list { padding-top: 0; }
+}

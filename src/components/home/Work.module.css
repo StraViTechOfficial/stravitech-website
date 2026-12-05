@@ -1,0 +1,59 @@
+.work > h2 { margin-bottom: 48px; }
+
+/* the settled layout: text on the left, the app in its slot on the right */
+.client { --stage: min(100svh, 1040px); position: relative; }
+.stage { position: relative; padding-block: 48px; }
+.pair { display: grid; grid-template-columns: minmax(340px, 32%) minmax(0, 1fr); align-items: center; column-gap: 56px; }
+.slot { --bleed: clamp(0px, (100vw - var(--wrap)) / 2 - 40px, 84px); position: relative; width: calc(100% + var(--bleed)); aspect-ratio: 1250 / 680; container-type: inline-size; }
+.app { position: absolute; z-index: 1; left: 0; top: 0; width: 1250px; height: 680px; transform-origin: 0 0; transform: scale(calc(100cqw / 1250px)); }
+
+/* with scroll: the stage holds still while the app resizes (same condition as LIVE in Work.tsx) */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) and (max-height: 1500px) {
+  .client { height: calc(var(--stage) * 2.5); }
+  .stage { position: sticky; top: calc((100svh - var(--stage)) / 2); height: var(--stage); padding-block: 0; overflow: clip; }
+  .pair { height: 100%; }
+}
+
+.logo { display: flex; align-items: center; gap: 14px; margin-bottom: 28px; }
+.logo img { width: auto; height: calc(var(--h) * 1.3px); }
+.logo span { font: 600 1.5rem/1 var(--f-body); letter-spacing: -0.01em; }
+.text h3 { font-size: clamp(1.75rem, 1.1rem + 1.45vw, 2.375rem); line-height: 1.12; letter-spacing: -0.02em; }
+.text > p { margin-top: 12px; font-size: 1.125rem; line-height: 1.5; color: var(--ink-2); }
+.text figure { margin-top: 32px; }
+.text blockquote { margin: 0; font: 400 clamp(1.25rem, 1rem + 0.55vw, 1.5rem)/1.38 var(--f-display); letter-spacing: -0.01em; text-wrap: pretty; }
+.text figcaption { margin-top: 14px; font-size: 1rem; line-height: 1.5; color: var(--ink-2); }
+.text em { display: block; font-size: var(--t-small); font-style: normal; color: var(--ink-3); }
+
+.pause { position: absolute; left: 976px; top: 5px; display: grid; place-items: center; width: 32px; height: 26px; border-radius: var(--r-chip); color: var(--app-ink-2); transition: background-color var(--hover-out) var(--ease); }
+.client[data-wide] .pause { left: 1206px; }
+.pause::after { content: ""; position: absolute; inset: -14px; }
+.pause:hover { background: var(--app-line-2); transition-duration: var(--hover-in); }
+
+.end { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 32px; padding-top: 48px; }
+.more { display: inline-flex; align-items: center; gap: 8px; }
+
+/* tablets and phones: the app settles above the text */
+@media (max-width: 1023px) {
+  .pair { grid-template-columns: minmax(0, 1fr); align-content: center; row-gap: 32px; }
+  .slot { --bleed: 0px; grid-row: 1; }
+  .text { grid-row: 2; }
+}
+@media (min-width: 700px) and (max-width: 1023px) {
+  .text { display: grid; grid-template-columns: 1fr 1fr; column-gap: 40px; }
+  .text > * { grid-column: 1; }
+  .text figure { grid-column: 2; grid-row: 1 / 4; margin: 0; }
+}
+@media (max-width: 699px) {
+  .work > h2 { margin-bottom: 32px; }
+  .pair { row-gap: 20px; }
+  .logo { margin-bottom: 14px; }
+  .logo img { height: calc(var(--h) * 0.85px); }
+  .text h3 { font-size: 1.625rem; }
+  .text > p { margin-top: 6px; font-size: 1.0625rem; }
+  .text figure { margin-top: 16px; }
+  .text blockquote { font-size: 1.1875rem; }
+  .text figcaption { margin-top: 8px; font-size: var(--t-small); }
+}
+@media (scripting: none), (prefers-reduced-motion: reduce) {
+  .pause { display: none; }
+}

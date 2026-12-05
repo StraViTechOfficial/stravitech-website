@@ -14,6 +14,7 @@ export function Stage({
   bleed = false,
   min = 0,
   focus = 0,
+  narrow,
   label,
   sceneRef,
   children,
@@ -25,6 +26,8 @@ export function Stage({
   min?: number;
   /** which part stays in view when cropped: 0 = left edge, 1 = right edge */
   focus?: number;
+  /** canvas width on a phone: sidebars drop out and the rest is drawn whole (law 14) */
+  narrow?: number;
   /** what the scene shows, for screen readers */
   label: string;
   sceneRef?: React.RefObject<HTMLDivElement | null>;
@@ -40,11 +43,15 @@ export function Stage({
     if (!el || !c) return;
     const fit = () => {
       const width = el.clientWidth;
-      const fitK = Math.min(1, width / w);
+      const slim = !!narrow && width / w < 0.7;
+      const cw = slim ? narrow : w;
+      el.style.setProperty("--w", String(cw));
+      el.toggleAttribute("data-narrow", slim);
+      const fitK = Math.min(1, width / cw);
       const k = Math.max(fitK, min);
       const cropped = k > fitK;
       c.style.setProperty("--k", String(k));
-      c.style.setProperty("--x", cropped ? `${-(w * k - width) * focus}px` : "0px");
+      c.style.setProperty("--x", cropped ? `${-(cw * k - width) * focus}px` : "0px");
       el.style.height = cropped ? `${h * k}px` : "";
       el.toggleAttribute("data-cropped", cropped);
     };
@@ -52,7 +59,7 @@ export function Stage({
     const ro = new ResizeObserver(fit);
     ro.observe(el);
     return () => ro.disconnect();
-  }, [w, h, min, focus]);
+  }, [w, h, min, focus, narrow]);
 
   return (
     <div
@@ -68,3 +75,12 @@ export function Stage({
     </div>
   );
 }
+
+/** A client's application drawn at w × h pixels. The section that shows it does the scaling, so all of it moves as one picture. */
+export const Screen = ({ w, h, label, children }: { w: number; h: number; label: string; children: React.ReactNode }) => (
+  <div role="img" aria-label={label}>
+    <div className={`${k.canvas} ${k.screen}`} data-canvas aria-hidden="true" style={{ "--w": w, "--h": h } as React.CSSProperties}>
+      {children}
+    </div>
+  </div>
+);

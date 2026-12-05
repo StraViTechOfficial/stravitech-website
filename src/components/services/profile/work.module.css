@@ -1,0 +1,91 @@
+.head { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); align-items: end; gap: 20px clamp(32px, 6vw, 96px); margin-bottom: clamp(36px, 4vw, 56px); }
+.head h2 span { display: block; }
+
+.cards { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 16px; }
+.card { grid-column: span 5; display: flex; flex-direction: column; padding: 28px 32px 32px; border: 1px solid var(--line-2); border-radius: var(--r-win); background: var(--s1); }
+.card[data-wide] { grid-column: span 7; }
+.card p { max-width: 30em; margin-top: 10px; color: var(--ink-2); }
+.card .art p { max-width: none; margin: 0; }
+.art { display: grid; place-items: center; height: 272px; margin-bottom: 28px; font-size: 0.875rem; line-height: 1.3; }
+.art i, .art em { font-style: normal; }
+.art svg { flex: none; }
+.foot { display: flex; justify-content: flex-end; margin-top: 12px; }
+
+/* words that take each other's place; the last one is the finished state */
+.swap { display: grid; }
+.swap > * { grid-area: 1 / 1; opacity: 0; }
+.swap > :last-child { opacity: 1; }
+
+.top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding-bottom: 10px; border-bottom: 1px solid var(--line-2); }
+.top b { font-weight: 600; font-size: 0.9375rem; }
+.top span { color: var(--ink-2); font-size: 0.8125rem; }
+.card .art .cap { color: var(--ink-3); font-size: 0.75rem; letter-spacing: 0.02em; }
+.now { color: var(--cyan); font-weight: 500; }
+.button { justify-self: start; padding: 4px 10px; border: 1px solid var(--line-3); border-radius: var(--r-ctl); background: var(--s4); font-size: 0.75rem; font-weight: 500; white-space: nowrap; }
+.rows > div { position: relative; display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--line); }
+.rows dt { color: var(--ink-2); font-size: 0.8125rem; }
+.rows dd { font-weight: 500; font-size: 0.8125rem; }
+
+/* a cyan wash that marks where something has just arrived */
+.wash { position: absolute; inset: 0 -8px; border-radius: var(--r-chip); background: var(--cyan-wash); opacity: 0; pointer-events: none; }
+
+/* hours: the week, the special days, and the line searchers see */
+.hours { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 32px; width: 100%; align-items: center; }
+.card .art .sub { margin-top: 14px; color: var(--ink-3); font-size: 0.75rem; letter-spacing: 0.02em; }
+.special dt { display: grid; gap: 1px; }
+.special dt span { color: var(--ink); font-weight: 500; }
+.special dt em { color: var(--ink-3); font-size: 0.75rem; }
+.special dd { align-self: center; }
+.add { display: inline-flex; align-items: center; gap: 6px; margin-top: 10px; padding: 4px 10px; border: 1px solid var(--line-3); border-radius: var(--r-ctl); background: var(--s4); font-size: 0.75rem; font-weight: 500; }
+.add svg { width: 13px; height: 13px; }
+.preview { display: grid; gap: 8px; }
+.glance { display: grid; gap: 6px; padding: 14px 16px; border: 1px solid var(--line-2); border-radius: var(--r-win); background: var(--s2); font-size: 0.8125rem; color: var(--ink-2); }
+.glance > b { color: var(--ink); font-weight: 600; font-size: 0.9375rem; }
+.open { color: var(--done); font-weight: 500; }
+.holiday { color: var(--ink-3); font-size: 0.75rem; }
+
+/* services: the category, then the services as chips */
+.services { display: grid; gap: 14px; width: min(100%, 360px); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chips li { padding: 6px 10px; border: 1px solid var(--line-2); border-radius: var(--r-chip); background: var(--s3); font-size: 0.8125rem; }
+
+/* review: what was said, and the reply */
+.review { display: grid; gap: 10px; width: min(100%, 380px); }
+.said { display: grid; gap: 8px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+.said p { color: var(--ink); }
+.who { display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 0.75rem; color: var(--ink-3); }
+.who b { font-weight: 600; font-size: 0.8125rem; color: var(--ink); }
+.who > span { display: inline-flex; align-items: center; gap: 8px; }
+.stars { display: inline-flex; gap: 1px; }
+.stars svg { width: 12px; height: 12px; color: var(--ink-3); }
+.stars [data-on] { color: var(--wait); fill: var(--wait); }
+.reply { display: grid; gap: 8px; padding: 12px 14px; border-left: 2px solid var(--line-3); background: var(--s2); border-radius: 0 var(--r-chip) var(--r-chip) 0; }
+.reply p { min-height: 2.6em; color: var(--ink-2); }
+.sent { display: inline-flex; align-items: center; gap: 6px; color: var(--cyan); }
+.sent svg { width: 13px; height: 13px; }
+
+/* post: the draft, and the profile's updates as a row */
+.post { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 28px; width: 100%; align-items: center; }
+.draft { display: grid; gap: 8px; padding: 12px; border: 1px solid var(--line-2); border-radius: var(--r-win); background: var(--s2); }
+.draft p { font-size: 0.8125rem; color: var(--ink); }
+.status { font-size: 0.75rem; color: var(--ink-2); }
+.updates { display: grid; gap: 8px; min-width: 0; }
+.strip { overflow: hidden; }
+.track { display: grid; grid-auto-flow: column; grid-auto-columns: 170px; column-gap: 10px; }
+.update { position: relative; display: grid; align-content: start; gap: 5px; padding: 8px; border: 1px solid var(--line-2); border-radius: var(--r-win); background: var(--s1); font-size: 0.75rem; color: var(--ink-3); }
+.update .wash { inset: 0; border-radius: var(--r-win); }
+.card .art .update p { color: var(--ink); font-size: 0.75rem; line-height: 1.35; }
+.link { color: var(--ink-2); font-weight: 500; }
+
+@media (max-width: 999px) {
+  .head { grid-template-columns: minmax(0, 1fr); }
+  .card, .card[data-wide] { grid-column: 1 / -1; }
+}
+@media (max-width: 599px) {
+  .card { padding: 24px 20px; }
+  .art { height: auto; min-height: 236px; margin-inline: -4px; }
+  .hours, .post { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  .track { grid-auto-columns: 150px; }
+}
+.card .art .draft svg { aspect-ratio: 2 / 1; }
+.card .art .update svg { aspect-ratio: 16 / 9; }

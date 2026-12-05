@@ -1,0 +1,62 @@
+/* the job board on one day, drawn at 692 × 480 and scaled to its column; each column fills as its part is read */
+.title { max-width: 14em; margin-bottom: clamp(36px, 4vw, 56px); }
+.layout { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 80px); align-items: start; }
+.layout :global(.tlink) { grid-column: 2; justify-self: start; }
+.frame { grid-row: span 2; position: sticky; top: max(24px, calc(50svh - 270px)); display: flex; justify-content: center; container-type: inline-size; height: min(540px, 100svh - 48px); }
+.stage { position: relative; flex: none; align-self: start; width: 692px; max-width: none; height: 480px; transform-origin: 50% 0; scale: min(1.15, calc(100cqw / 700px), calc((min(540px, 100svh - 48px)) / 490px)); font-size: 12px; line-height: 1.3; }
+
+.head { display: flex; align-items: baseline; gap: 14px; height: 40px; border-bottom: 1px solid var(--line-2); }
+.head b { font-weight: 600; font-size: 15px; }
+.head span { color: var(--ink-2); font-size: 13px; }
+.head span:last-child { margin-left: auto; }
+
+.board { --col: 132px; --gap: 8px; display: grid; grid-template-columns: repeat(5, var(--col)); gap: var(--gap); margin-top: 16px; transition: translate var(--step) var(--ease); }
+.column { display: flex; flex-direction: column; gap: 8px; height: 424px; padding: 6px; border: 1px solid var(--line); border-radius: var(--r-win); background: var(--s1); transition: opacity var(--step) var(--ease), border-color var(--step) var(--ease); }
+.colHead { display: flex; justify-content: space-between; align-items: baseline; padding: 2px 2px 6px; }
+.colHead b { font-weight: 600; font-size: 12.5px; }
+.colHead span { color: var(--ink-3); font-size: 11.5px; }
+.column ul { display: grid; gap: 6px; }
+.part { margin-top: auto; padding: 0 2px; color: var(--ink-3); font-size: 11px; transition: color var(--step) var(--ease); }
+
+.card { display: grid; gap: 3px; padding: 7px 8px; border: 1px solid var(--line-2); border-radius: var(--r-chip); background: var(--s3); }
+.card[data-marked] { border-color: var(--line-3); }
+.cardTop { display: flex; justify-content: space-between; align-items: center; gap: 6px; white-space: nowrap; }
+.cardTop b { font-weight: 600; font-size: 12px; }
+.due { display: inline-flex; align-items: center; gap: 4px; color: var(--ink-2); font-size: 11px; transition: color var(--step) var(--ease); }
+.due svg { flex: none; width: 11px; height: 11px; }
+.kind { overflow: hidden; color: var(--ink-2); font-size: 11px; white-space: nowrap; text-overflow: ellipsis; }
+.what { font-size: 11.5px; }
+.owner { display: flex; align-items: center; gap: 5px; overflow: hidden; color: var(--ink-3); font-size: 11px; white-space: nowrap; text-overflow: ellipsis; }
+.owner svg { flex: none; width: 12px; height: 12px; }
+.waiting { justify-self: start; padding: 1px 6px; border: 1px solid var(--wait); border-radius: var(--r-ctl); color: var(--wait); font-size: 10.5px; white-space: nowrap; }
+.checks { display: grid; gap: 4px; color: var(--ink-2); font-size: 11px; }
+.checks i { position: relative; height: 3px; border-radius: 2px; background: var(--line-2); overflow: hidden; }
+.checks i::after { content: ""; position: absolute; inset: 0; background: var(--ink-2); transform: scaleX(var(--done)); transform-origin: 0 50%; }
+.more { padding: 2px; color: var(--ink-3); font-size: 11px; }
+.due[data-alert] { color: var(--cyan); }
+
+/* with scripts the board follows the reader: columns not read yet wait, the column being read is the change */
+@media (scripting: enabled) {
+  .column[data-s="next"] { opacity: 0.16; }
+  .column[data-s="now"] { border-color: var(--cyan); }
+  .column[data-s="now"] .part { color: var(--cyan); }
+  .due[data-alert="next"] { color: var(--ink-2); }
+  .due[data-alert="next"] svg { display: none; }
+}
+
+.list { padding-top: 10svh; }
+.list > div { padding: clamp(36px, 6svh, 60px) 0; border-top: 1px solid var(--line-2); }
+.list dt { font: 400 var(--t-h3)/1.2 var(--f-display); letter-spacing: -0.012em; color: var(--ink-2); transition: color var(--step) var(--ease); }
+.list [data-on] dt { color: var(--ink); }
+.list dd { max-width: 26em; margin-top: 10px; color: var(--ink-2); }
+
+@media (max-width: 899px) {
+  .layout { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  /* cropped to two columns at a time: the board slides to the column being read */
+  .frame { grid-row: auto; top: 0; z-index: 1; height: 56svh; padding-top: 12px; overflow: hidden; background: var(--bg); justify-content: flex-start; }
+  .stage { width: 272px; height: 480px; transform-origin: 0 0; scale: min(1.25, calc(100cqw / 272px), calc((56svh - 16px) / 480px)); }
+  .head span:last-child { display: none; }
+  .board { translate: calc(-1 * clamp(0, var(--at) - 1, 3) * (var(--col) + var(--gap))) 0; }
+  .layout :global(.tlink) { grid-column: 1; }
+  .list { padding-top: 0; }
+}

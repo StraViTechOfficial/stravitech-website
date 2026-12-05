@@ -1,0 +1,38 @@
+.area { border-top: 1px solid var(--line); padding-block: clamp(72px, 8vw, 112px); }
+.pair { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr); gap: 32px clamp(40px, 5vw, 80px); align-items: center; }
+.area:nth-of-type(even) .pair { grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr); }
+.area:nth-of-type(even) .text { order: 2; }
+
+.name { color: var(--ink); font-weight: 600; }
+.name span { color: var(--ink-3); font-weight: 400; }
+.text h2 { margin-top: 14px; font-size: clamp(2rem, 1.1rem + 1.75vw, 2.75rem); line-height: 1.08; }
+
+.signs { display: grid; gap: 14px; margin-top: 32px; font-size: 1.0625rem; line-height: 1.4; }
+.signs li { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 12px; align-items: center; transition: color 300ms var(--ease); }
+.signs svg { box-sizing: border-box; width: 24px; height: 24px; padding: 5px; border-radius: 50%; border: 1px solid transparent; background: var(--cyan); color: var(--bg); transition: background-color 300ms var(--ease), border-color 300ms var(--ease), color 300ms var(--ease); }
+.signs [data-off] { color: var(--ink-3); }
+.signs [data-off] svg { border-color: var(--line-3); background: transparent; color: transparent; }
+
+.services { display: flex; flex-wrap: wrap; gap: 6px 24px; margin-top: 32px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 0.875rem; line-height: 1.6; }
+.services a { color: var(--ink-3); transition: color var(--hover-out) var(--ease); }
+.services a:hover { color: var(--ink); transition-duration: var(--hover-in); }
+
+/* the drawing sits on one panel, a step up from the canvas */
+.panel { display: grid; place-items: center; padding: clamp(24px, 3vw, 40px); background: var(--s1); border: 1px solid var(--line-2); border-radius: var(--r-win); }
+.panel svg { max-width: 560px; }
+
+/* wide screens with motion: each area holds the screen while its drawing plays, then the next one arrives */
+@media (min-width: 980px) and (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  .area { min-height: 210svh; padding-block: 0; }
+  .hold { position: sticky; top: 0; display: grid; align-items: center; height: 100svh; padding-block: 40px; }
+  .panel svg { width: auto; max-height: calc(100svh - 160px); }
+  .text h2 { font-size: clamp(2rem, 1.1rem + 1.75vw, min(2.75rem, 6.4svh)); }
+}
+
+@media (max-width: 979px) {
+  .pair, .area:nth-of-type(even) .pair { grid-template-columns: minmax(0, 1fr); }
+  .area:nth-of-type(even) .text { order: 0; }
+  .panel { order: -1; }
+}
+@media (max-width: 480px) { .panel { margin-inline: calc(8px - var(--gut)); padding: 16px 12px; } }
+@media (prefers-reduced-motion: reduce) { .signs li, .signs svg { transition: none; } }

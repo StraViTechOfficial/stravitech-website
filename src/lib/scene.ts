@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 
 /**
  * The scene player (DESIGN laws 18–22).
@@ -30,24 +30,26 @@ export type Scene = {
   running: boolean;
 };
 
-export function useReducedMotion() {
-  const [reduced, setReduced] = useState(false);
-  useEffect(() => {
-    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const set = () => setReduced(mq.matches);
-    set();
-    mq.addEventListener("change", set);
-    return () => mq.removeEventListener("change", set);
-  }, []);
-  return reduced;
-}
+/** A scene without its ref: what the parts of a scene are given. */
+export type Play = Omit<Scene, "ref">;
 
-export function useScene(steps: readonly Step[], opts: { loop?: boolean; onDone?: () => void; enabled?: boolean } = {}): Scene {
-  const { loop = true, onDone, enabled = true } = opts;
+const motionQuery = "(prefers-reduced-motion: reduce)";
+const onMotionChange = (changed: () => void) => {
+  const mq = window.matchMedia(motionQuery);
+  mq.addEventListener("change", changed);
+  return () => mq.removeEventListener("change", changed);
+};
+/** Known from the first client render, so a still scene never flashes its opening step. */
+export const useReducedMotion = () => useSyncExternalStore(onMotionChange, () => window.matchMedia(motionQuery).matches, () => false);
+
+export function useScene(steps: readonly Step[], opts: { loop?: boolean; onDone?: () => void; enabled?: boolean; view?: number; hold?: boolean } = {}): Scene {
+  const { loop = true, onDone, enabled = true, view = 0.35, hold = false } = opts;
   const last = steps.length - 1;
   const ref = useRef<HTMLDivElement | null>(null);
   const [step, setStep] = useState(0);
   const [inView, setInView] = useState(false);
+  // null until the first measurement, so the server render shows the finished state
+  const [onScreen, setOnScreen] = useState<boolean | null>(null);
   const [paused, setPaused] = useState(false);
   const [run, setRun] = useState(0);
   const reduced = useReducedMotion();
@@ -60,21 +62,36 @@ export function useScene(steps: readonly Step[], opts: { loop?: boolean; onDone?
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
-    const io = new IntersectionObserver(([e]) => setInView(e.isIntersecting && e.intersectionRatio >= 0.35), { threshold: [0, 0.35, 0.6] });
+    const io = new IntersectionObserver(
+      ([e]) => {
+        setOnScreen(e.isIntersecting);
+        if (!hold) setInView(e.isIntersecting && e.intersectionRatio >= view);
+      },
+      { threshold: [0, view] },
+    );
+    // full-screen scenes: the one at the middle of the screen plays, so never two at once
+    const middle = new IntersectionObserver(([e]) => setInView(e.isIntersecting), { rootMargin: "-50% 0px" });
     io.observe(el);
-    return () => io.disconnect();
-  }, []);
+    if (hold) middle.observe(el);
+    return () => {
+      io.disconnect();
+      middle.disconnect();
+    };
+  }, [view, hold]);
 
   const live = inView && enabled && !reduced;
-  // while the clock is not running the scene shows its finished state
-  const i = live ? Math.min(step, last) : last;
+  // while the clock is not running the scene shows its finished state;
+  // with `hold` it waits where it is and starts over only after leaving the screen
+  const drawn = live || (hold && onScreen !== null && !reduced);
+  const i = drawn ? Math.min(step, last) : last;
+  const started = hold ? onScreen === true && !reduced : live;
 
   // every time the scene becomes live, or its steps change (a new chapter), start from the first step
-  const [seen, setSeen] = useState<{ live: boolean; steps: readonly Step[] }>({ live: false, steps });
-  if (seen.live !== live || seen.steps !== steps) {
-    setSeen({ live, steps });
+  const [seen, setSeen] = useState<{ started: boolean; steps: readonly Step[] }>({ started: false, steps });
+  if (seen.started !== started || seen.steps !== steps) {
+    setSeen({ started, steps });
     setStep(0);
-    if (live) setRun((r) => r + 1);
+    if (started) setRun((r) => r + 1);
   }
 
   // the clock
@@ -92,7 +109,7 @@ export function useScene(steps: readonly Step[], opts: { loop?: boolean; onDone?
   }, [live, paused, i, last, loop, steps]);
 
   const idx = useCallback((id: string) => steps.findIndex((s) => s.id === id), [steps]);
-  const still = !live;
+  const still = !drawn;
 
   return {
     ref,
@@ -122,5 +139,5 @@ export function useTyped(text: string, on: boolean, whole: boolean, msPerChar = 
     const t = window.setTimeout(() => setN(n + 1), msPerChar);
     return () => window.clearTimeout(t);
   }, [on, n, text, msPerChar]);
-  return whole ? text : text.slice(0, n);
+  return whole ? text : on ? text.slice(0, n) : "";
 }

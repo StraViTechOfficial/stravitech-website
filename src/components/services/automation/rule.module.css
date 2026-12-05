@@ -1,0 +1,56 @@
+/* the rule that handled one policy, drawn at 520 × 660 and scaled to its column; each block is added as its part is read */
+.title { max-width: 14em; margin-bottom: clamp(36px, 4vw, 56px); }
+.layout { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 96px); align-items: start; }
+.layout :global(.tlink) { grid-column: 2; justify-self: start; }
+.frame { grid-row: span 2; position: sticky; top: max(24px, calc(50svh - 340px)); display: flex; justify-content: center; container-type: inline-size; height: min(680px, 100svh - 48px); }
+.stage { position: relative; flex: none; align-self: start; width: 520px; max-width: none; height: 660px; transform-origin: 50% 0; scale: min(1.1, calc(100cqw / 540px), calc((min(680px, 100svh - 48px)) / 670px)); font-size: 12px; line-height: 1.3; }
+
+.head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; height: 40px; border-bottom: 1px solid var(--line-2); }
+.head b { font-weight: 600; font-size: 15px; }
+.on { display: inline-flex; align-items: center; gap: 8px; color: var(--ink-2); font-size: 12px; }
+.on i { position: relative; width: 26px; height: 14px; border-radius: 7px; background: var(--s4); border: 1px solid var(--line-3); }
+.on i::after { content: ""; position: absolute; top: 2px; right: 2px; width: 8px; height: 8px; border-radius: 50%; background: var(--done); }
+
+.blocks { display: grid; gap: 22px; margin-top: 22px; }
+.block { position: relative; height: 70px; transition: opacity var(--step) var(--ease); }
+/* the line from one block to the next */
+.block + .block::before { content: ""; position: absolute; left: 36px; bottom: 100%; height: 22px; border-left: 1px solid var(--line-3); }
+.body { display: grid; grid-template-columns: 52px minmax(0, 1fr); grid-template-rows: auto auto; column-gap: 12px; align-items: start; height: 100%; padding: 12px 14px; border: 1px solid var(--line-2); border-radius: var(--r-win); background: var(--s2); transition: border-color var(--step) var(--ease), opacity var(--step) var(--ease); }
+.block[data-if] .body { margin-right: 120px; }
+.kind { grid-row: span 2; align-self: center; justify-self: start; padding: 3px 7px; border: 1px solid var(--line-3); border-radius: var(--r-ctl); color: var(--ink-2); font-size: 11px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; transition: color var(--step) var(--ease), border-color var(--step) var(--ease); }
+.what { display: grid; gap: 2px; min-width: 0; }
+.what b { font-weight: 500; font-size: 13px; }
+.what span { overflow: hidden; color: var(--ink-3); font-size: 11.5px; white-space: nowrap; text-overflow: ellipsis; }
+.result { display: inline-flex; align-items: center; gap: 5px; margin-top: 4px; overflow: hidden; color: var(--ink-2); font-size: 11.5px; white-space: nowrap; }
+.result svg { flex: none; width: 12px; height: 12px; color: var(--done); }
+.branch { position: absolute; top: 50%; right: 0; display: flex; align-items: center; gap: 8px; width: 104px; padding: 8px 10px; translate: 0 -50%; border: 1px dashed var(--wait); border-radius: var(--r-win); color: var(--wait); font-size: 12px; font-weight: 500; transition: opacity var(--step) var(--ease); }
+.branch svg { width: 14px; height: 14px; }
+.branch::before { content: ""; position: absolute; right: 100%; top: 50%; width: 16px; border-top: 1px dashed var(--wait); }
+.ghost { position: absolute; inset: 0; display: grid; place-items: center; border: 1px dashed var(--line-2); border-radius: var(--r-win); color: var(--ink-3); opacity: 0; transition: opacity var(--step) var(--ease); }
+.ghost svg { width: 16px; height: 16px; }
+.run { margin-top: 18px; padding-top: 12px; border-top: 1px solid var(--line); color: var(--ink-3); font-size: 11.5px; }
+
+/* with scripts the rule is built as the reader goes: blocks not read yet are empty places, the block being read is the change */
+@media (scripting: enabled) {
+  .block[data-s="next"] .body, .block[data-s="next"] .branch { opacity: 0; }
+  .block[data-s="next"] .ghost { opacity: 1; }
+  .block[data-s="now"] .body { border-color: var(--cyan); }
+  .block[data-s="now"] .kind { border-color: var(--cyan); color: var(--cyan); }
+}
+
+.list { padding-top: 10svh; }
+.list > div { padding: clamp(36px, 6svh, 60px) 0; border-top: 1px solid var(--line-2); }
+.list dt { font: 400 var(--t-h3)/1.2 var(--f-display); letter-spacing: -0.012em; color: var(--ink-2); transition: color var(--step) var(--ease); }
+.list [data-on] dt { color: var(--ink); }
+.list dd { max-width: 26em; margin-top: 10px; color: var(--ink-2); }
+
+@media (max-width: 899px) {
+  .layout { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  /* cropped to three blocks: the rule slides up to the block being read */
+  .frame { grid-row: auto; top: 0; z-index: 1; height: 52svh; padding-top: 12px; overflow: hidden; background: var(--bg); }
+  .stage { width: 380px; scale: min(1, calc(100cqw / 380px)); translate: 0 calc(-1 * clamp(0, var(--at) - 1, 3) * 92px); transition: translate var(--step) var(--ease); }
+  .block[data-if] .body { margin-right: 96px; }
+  .branch { width: 84px; }
+  .layout :global(.tlink) { grid-column: 1; }
+  .list { padding-top: 0; }
+}

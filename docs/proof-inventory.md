@@ -86,6 +86,10 @@ Titles are working hypotheses from what was built; the founder confirms the actu
 | S9 | Himalayan Chai Patti | [confirm] | [confirm] | — | **[confirm]** |
 | S10 | Offertag | [confirm] | [confirm] | — | **[confirm]** |
 
+**How Krisha Connect works** (seen in the product, 2026-12-04; covers S1 and S2): a customer raises a ticket in the phone app (machine, issue type, problem, priority, photos) → a Krisha admin assigns an engineer in the admin panel → the engineer schedules the visit, works on site and files a service report → the customer rates the job and the ticket closes. The customer sees every step on the phone. Problem it replaces: service requests by calls and WhatsApp. The engineer app has not been seen. Product tour: krisha.stravitech.in.
+
+**How Marriotz Accounts works** (seen in the product, 2026-12-04; covers S5): a quotation, with every line item, converts into a proforma or tax invoice, and a proforma into a delivery challan; the documents stay linked. One bill holds long item lists (31 lines in the one seen) and several GST rates, and shows the last rate charged per item. Finished documents can be revised with a version history. It is a document and billing system: no ledger or payments screen was found. The problem behind it is still **[confirm]**.
+
 ### 3.2 Candidate observations (from founder input and earlier material)
 | # | Pattern (working) | Source | Area |
 |---|---|---|---|

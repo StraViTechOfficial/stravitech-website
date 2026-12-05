@@ -1,0 +1,44 @@
+/* a hairline graticule with places at their true positions */
+.plot { width: 100%; }
+.sheet svg { display: block; width: 100%; height: auto; overflow: visible; border-block: 1px solid var(--line-2); }
+.grid path { stroke: var(--line); }
+.ticks text { font: 400 10px var(--f-mono); fill: var(--ink-3); font-variant-numeric: tabular-nums; }
+.ring circle { fill: none; stroke: var(--line-2); stroke-dasharray: 3 5; }
+.ring text { font: 500 10.5px var(--f-mono); fill: var(--ink-3); }
+
+.pt { cursor: pointer; }
+.hit { fill: transparent; }
+.dot { fill: var(--ink-2); transition: fill var(--hover-out) var(--ease); }
+.halo { fill: none; stroke: var(--cyan); opacity: 0; transition: opacity var(--hover-out) var(--ease); }
+.pt:hover .dot { fill: var(--ink); transition-duration: var(--hover-in); }
+.on .dot { fill: var(--cyan); }
+.on .halo { opacity: 0.6; }
+.name { font: 500 13px var(--f-body); fill: var(--ink); paint-order: stroke; stroke: var(--bg); stroke-width: 4px; stroke-linejoin: round; }
+
+.centre rect { fill: var(--ink); }
+.centre .name { font-weight: 600; }
+
+/* the line from the centre is drawn each time the reader picks a place */
+.route { fill: none; stroke: var(--cyan); stroke-width: 1.25; stroke-dasharray: 1; animation: draw 0.45s var(--ease) both; }
+@keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+
+.readout { display: flex; align-items: center; gap: 10px; min-height: 1.6em; margin-top: 16px; font-size: var(--t-small); font-variant-numeric: tabular-nums; color: var(--ink-2); }
+.readout::before { content: ""; flex: none; width: 7px; height: 7px; border-radius: 50%; background: var(--cyan); }
+
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+.chips button { min-height: 34px; padding: 0 12px; border: 1px solid var(--line-2); border-radius: var(--r-chip); font-size: 0.875rem; color: var(--ink-2); transition: color var(--hover-out) var(--ease), border-color var(--hover-out) var(--ease), background-color var(--hover-out) var(--ease); }
+.chips button:hover { color: var(--ink); border-color: var(--line-3); transition-duration: var(--hover-in); }
+.chips button[aria-pressed="true"] { color: var(--ink); background: var(--s2); border-color: var(--line-3); }
+
+/* plays once on arrival: the lines, the rings from the centre outwards, then each place in turn */
+.ring, .pt, .centre { transform-box: fill-box; transform-origin: center; }
+.sheet[data-state="wait"] :is(.grid, .ticks, .ring, .pt, .centre, .route) { opacity: 0; }
+.sheet[data-state="play"] :is(.grid, .ticks) { animation: appear 0.5s var(--ease) both; }
+.sheet[data-state="play"] .centre { animation: pop 0.4s var(--ease-settle) 0.25s both; }
+.sheet[data-state="play"] .ring { animation: grow 0.6s var(--ease-settle) calc(0.4s + var(--i) * 0.14s) both; }
+.sheet[data-state="play"] .pt { animation: pop 0.35s var(--ease-settle) calc(0.7s + var(--i) * 0.06s) both; }
+.sheet[data-state="play"] .route { animation: draw 0.5s var(--ease) 1.5s both; }
+.sheet[data-state="play"] .route.live { animation-delay: 0s; }
+@keyframes appear { from { opacity: 0; } }
+@keyframes pop { from { opacity: 0; transform: scale(0.4); } }
+@keyframes grow { from { opacity: 0; transform: scale(0.2); } }

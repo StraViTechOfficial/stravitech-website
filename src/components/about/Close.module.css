@@ -1,0 +1,14 @@
+/* one ruled line: the sentence and the link */
+.method { border-top: 1px solid var(--line); }
+.methodRow { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 48px; padding-block: clamp(40px, 5vw, 64px); }
+.methodRow p { max-width: 30em; font: 400 var(--t-h3)/1.3 var(--f-display); letter-spacing: -0.012em; }
+.methodLink { display: inline-flex; align-items: center; gap: 10px; padding-bottom: 4px; font-weight: 600; border-bottom: 1px solid var(--line-3); transition: border-color var(--hover-out) var(--ease); }
+.methodLink:hover { border-color: var(--ink); transition-duration: var(--hover-in); }
+
+/* the invitation: one centred statement */
+.invite { text-align: center; padding-block: clamp(96px, 13vw, 184px); }
+.invite h2 { max-width: 13em; margin-inline: auto; font-size: var(--t-h1); line-height: 1.02; }
+.lede { max-width: 30em; margin: 28px auto 0; }
+.actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 40px; }
+.note { margin-top: 18px; }
+@media (max-width: 480px) { .actions > * { width: 100%; } }

@@ -1,0 +1,81 @@
+/* the profile, drawn at 480 × 770 and scaled to its column; each part takes its place as it is read */
+.title { max-width: 14em; }
+.layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 96px); align-items: start; }
+.layout :global(.tlink) { grid-column: 2; justify-self: start; }
+.frame { grid-row: span 2; position: sticky; top: max(24px, calc(50svh - 395px)); display: flex; justify-content: center; container-type: inline-size; height: min(790px, 100svh - 48px); }
+.stage { flex: none; align-self: start; display: grid; width: 480px; max-width: none; border: 1px solid var(--line-2); border-radius: var(--r-win); background: var(--s1); transform-origin: 50% 0; scale: min(1.1, calc(100cqw / 500px), calc((min(790px, 100svh - 48px)) / 780px)); font-size: 12px; line-height: 1.35; color: var(--ink-2); }
+
+.part { position: relative; display: grid; gap: 6px; padding: 12px 18px; border-top: 1px solid var(--line); transition: opacity var(--step) var(--ease), translate var(--step) var(--ease); }
+.part:first-child { border-top: 0; padding-top: 18px; }
+.part p { margin: 0; }
+.part em { font-style: normal; }
+.tag { position: absolute; top: 12px; right: 18px; color: var(--ink-3); font-size: 11px; transition: color var(--step) var(--ease); }
+.part:first-child .tag { top: auto; bottom: 14px; }
+.part::before { content: ""; position: absolute; left: -1px; top: 10px; bottom: 10px; width: 2px; background: var(--cyan); opacity: 0; transition: opacity var(--step) var(--ease); }
+
+.name { display: flex; align-items: center; gap: 8px; color: var(--ink); font-family: var(--f-display); font-size: 20px; line-height: 1.15; letter-spacing: -0.01em; }
+.verified { display: inline-flex; align-items: center; gap: 4px; font-family: var(--f-body); font-size: 11px; color: var(--ink-2); }
+.verified svg { width: 13px; height: 13px; }
+.rating { display: flex; align-items: center; gap: 6px; }
+.rating b { color: var(--ink); font-weight: 600; }
+.stars { display: inline-flex; gap: 1px; }
+.stars svg { width: 12px; height: 12px; color: var(--ink-3); }
+.stars [data-on] { color: var(--wait); fill: var(--wait); }
+.quiet { color: var(--ink-3); font-size: 11.5px; }
+.open { color: var(--done); font-weight: 500; }
+.buttons { display: flex; gap: 8px; margin-top: 4px; }
+.buttons span { display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border: 1px solid var(--line-3); border-radius: var(--r-ctl); background: var(--s3); color: var(--ink); font-weight: 500; }
+.buttons svg { width: 13px; height: 13px; }
+.row { display: flex; gap: 10px; }
+.row span { color: var(--ink-3); }
+.row b { color: var(--ink); font-weight: 600; }
+
+.chips { display: flex; flex-wrap: wrap; gap: 6px; max-width: 350px; }
+.chips li { padding: 4px 9px; border: 1px solid var(--line-2); border-radius: var(--r-chip); background: var(--s3); color: var(--ink); }
+
+.photos { display: grid; grid-template-columns: 1.6fr 1fr 1fr; grid-template-rows: 42px 42px; gap: 4px; max-width: 320px; }
+.photos svg { height: 100%; aspect-ratio: auto; }
+.photos svg:first-child { grid-row: span 2; }
+
+.post { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 12px; align-items: start; max-width: 340px; }
+.post p { color: var(--ink); }
+.link { color: var(--ink-2); font-weight: 500; }
+
+.review { display: grid; gap: 5px; }
+.who { display: flex; align-items: center; gap: 8px; }
+.who b { color: var(--ink); font-weight: 600; }
+.review > p:nth-child(2) { color: var(--ink); max-width: 340px; }
+.reply { display: grid; gap: 2px; max-width: 360px; margin-top: 2px; padding: 6px 10px; border-left: 2px solid var(--line-3); background: var(--s2); }
+.reply span { color: var(--ink-3); font-size: 11px; }
+
+.reportTitle { color: var(--ink); font-weight: 600; }
+.report { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; max-width: 340px; }
+.report dt { font-size: 11px; }
+.report dd { margin-top: 2px; color: var(--ink); font-size: 20px; letter-spacing: -0.01em; }
+
+/* with scripts the profile follows the reader: parts not read yet wait, the part being read is the change */
+@media (scripting: enabled) {
+  .part[data-s="next"] { opacity: 0.12; translate: 0 8px; }
+  .part[data-s="now"] .tag { color: var(--cyan); }
+  .part[data-s="now"]::before { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .part { transition: none; }
+}
+
+.list { padding-top: 10svh; }
+.list > div { padding: clamp(36px, 6svh, 60px) 0; border-top: 1px solid var(--line-2); }
+.list dt { font: 400 var(--t-h3)/1.2 var(--f-display); letter-spacing: -0.012em; color: var(--ink-2); transition: color var(--step) var(--ease); }
+.list [data-on] dt { color: var(--ink); }
+.list dd { max-width: 26em; margin-top: 10px; color: var(--ink-2); }
+
+@media (max-width: 899px) {
+  .layout { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .frame { grid-row: auto; top: 0; z-index: 1; height: 62svh; padding-top: 12px; overflow: hidden; background: var(--bg); }
+  /* cropped to the left of the profile and moved to the part being read, so its words stay legible */
+  .frame { justify-content: flex-start; }
+  .stage { transform-origin: 0 0; scale: min(1, calc(100cqw / 400px)); translate: 0 var(--lift, 0px); transition: translate var(--step) var(--ease); }
+  .tag { display: none; }
+  .layout :global(.tlink) { grid-column: 1; }
+  .list { padding-top: 0; }
+}

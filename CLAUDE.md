@@ -33,7 +33,7 @@ Archive (not needed to build): `~/stravitech/website-prototype/` holds the resea
 - **The founder iterates on the built page.** Build, check with screenshots, report briefly. When a design choice is abstract, explain it in plain words with a small side-by-side sketch.
 - **Questions:** few, each with 2–4 options, a recommendation, the trade-off and how reversible it is.
 - **Record only the decided state.** Docs never carry from→to history, and nothing refers to an old site or logo.
-- **Commit** when the founder asks, or at the end of a finished section.
+- **Commit** only when the founder says so.
 
 ## Hard rules
 1. **Clarifications are not copy.** Record the meaning of what the founder explains, never their phrasing, as a headline.

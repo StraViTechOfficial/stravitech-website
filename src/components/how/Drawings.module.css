@@ -1,0 +1,44 @@
+/* `--p` runs 0 → 1 while the area is read; each part turns `--p` into its own `--t` between `--a` and `--b` */
+.drawing { --p: 1; display: block; width: 100%; height: auto; overflow: visible; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.k { --t: clamp(0, (var(--p) - var(--a)) / (var(--b) - var(--a)), 1); }
+
+.label { font: 400 14px var(--f-body); fill: var(--ink-3); stroke: none; }
+.name { font: 500 14px var(--f-body); fill: var(--ink); stroke: none; }
+.small { font: 500 12px var(--f-body); fill: var(--ink-2); stroke: none; }
+.note { font: 500 14px var(--f-body); fill: var(--cyan); stroke: none; opacity: var(--t); }
+.fade { font: 400 14px var(--f-body); fill: var(--ink-3); stroke: none; opacity: calc(1 - var(--t)); }
+.onDone { fill: var(--bg); opacity: var(--t); }
+.done { fill: var(--cyan); stroke: none; opacity: var(--t); }
+.role, .station, .channel { fill: var(--s1); stroke: var(--ink-2); stroke-width: 1.5; }
+.order { fill: var(--ink-2); stroke: none; }
+
+/* lines that draw themselves (pathLength 1) */
+.edge, .route { stroke-dasharray: 1px 2px; stroke-dashoffset: calc((1 - var(--t)) * 1px); opacity: min(1, var(--t) * 20); }
+.edge { stroke: var(--line-3); stroke-width: 1.5; }
+.route { stroke: var(--cyan); stroke-width: 2; }
+
+/* vision */
+.ring { stroke: var(--line-3); stroke-width: 1.25; }
+.turn { transform-box: fill-box; transform-origin: center; transform: rotate(calc(var(--r) * (1 - var(--t)) * 1deg)); opacity: calc(0.45 + 0.55 * var(--t)); }
+.arrow { stroke: var(--ink); stroke-width: 1.75; }
+
+/* structure */
+.tangle { stroke: var(--ink-3); stroke-width: 1.25; opacity: calc(1 - var(--t)); }
+.settle { transform: translate(calc(var(--x) * (1 - var(--t)) * 1px), calc(var(--y) * (1 - var(--t)) * 1px)); }
+
+/* operations */
+.track { stroke: var(--line-3); stroke-width: 1.5; }
+.gate { stroke: var(--ink); stroke-width: 2.5; transform: translateY(calc(var(--t) * -40px)); opacity: calc(1 - var(--t)); }
+.wait { stroke: var(--ink-2); stroke-width: 6; stroke-linecap: butt; }
+.shorten { transform-box: view-box; transform-origin: 36px 0; transform: scaleX(calc(1 - 0.6 * var(--t))); }
+.run { transform: translateX(calc(var(--x) * (1 - var(--t)) * 1px)); }
+
+/* presence */
+.wave { stroke: var(--line-2); stroke-width: 1.25; transform-box: fill-box; transform-origin: center; transform: scale(calc(0.35 + 0.65 * var(--t))); opacity: var(--t); }
+.arrive { transform: translate(calc(var(--x) * var(--t) * 1px), calc(var(--y) * var(--t) * 1px)); }
+
+/* on phones the picture is scaled down: its words stay readable */
+@media (max-width: 560px) {
+  .label, .name, .note, .fade { font-size: 18px; }
+  .small { font-size: 14px; }
+}

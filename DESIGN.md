@@ -32,7 +32,7 @@ Why this resolves the "AI-made" problem while staying dark and mock-led: what ge
 | Wordmark | Sora 600, "Vi" in cyan | The name only |
 | Radius | 3 px controls · 4 px chips and cells · 8 px windows and panels | By role. Nothing rounder |
 | Container | 1240 px, gutter `clamp(20px, 4vw, 48px)` | |
-| Header | 68 px, one hairline under it | |
+| Header | 68 px, one hairline under it. Hides on scrolling down, returns on a small scroll up (D158) | |
 | Scroll | Native | No smooth-scroll library, no scroll capture |
 
 ---
@@ -56,7 +56,7 @@ Why this resolves the "AI-made" problem while staying dark and mock-led: what ge
 10. **Built in code.** Every scene is DOM and inline SVG. No screenshots, no video of UI, no Lottie.
 11. **Built from one kit.** Window, sidebar, toolbar, table, row, cell, status mark, avatar, field, button, chart, cursor, toast and document are made once and reused, so every scene looks like the same family of software. No scene invents its own parts.
 12. **Real density.** A scene shows a believable full screen: navigation, a header row, 6–10 rows of data, counts, dates, people. If it looks sparse next to a real app, it is not finished. Empty stages with a few floating cards fail this law.
-13. **Domain-true data.** Indian business data that is internally consistent: the same people, order numbers, amounts in ₹ and dates across a scene and across its steps. Totals add up. No "Lorem", no "John Doe", no round placeholder numbers.
+13. **Domain-true data.** Indian business data that is internally consistent: the same roles, order numbers, amounts in ₹ and dates across a scene and across its steps. Totals add up. People are roles, never personal names (D150). No "Lorem", no round placeholder numbers.
 14. **Fixed canvas, scaled.** Each scene is built at one pixel size and scaled to its container (`scale(min(1, calc(100cqw / Wpx)))`). On phones it is the same picture, scaled or cropped to its key region; never a second, simpler drawing.
 15. **Cropped, not framed.** No browser chrome, no device frame, no tilt. Large scenes bleed off one edge of the container or fade out through a mask. A scene may be bigger than its column.
 16. **Mock surface:** dark, one fill step above the canvas, drawn with the site's own lines, radii and type, so scene and page are one drawing. The Client work section may show a client's real light screen as the one exception.
@@ -78,6 +78,20 @@ Why this resolves the "AI-made" problem while staying dark and mock-led: what ge
 29. **Hover never moves the layout.** Colour or brightness only. No lift, tilt, cursor-following light or magnetic effects.
 30. **Compositor only.** Animate transform and opacity; SVG stroke drawing is allowed on small drawings.
 
+**Agreed exception: Home section 3 (D151).** Red (problem) and green (solution) frame its screens, and green replaces cyan for the change there. Its problem scenes are drawn as everyday desktop tools in neutral greys (`src/components/kit/Os.tsx`), so law 16 does not apply to them. Its slides scroll sideways by arrow, tab, swipe or clock, never by page scroll.
+
+**Documents are white paper (D152).** A document inside a scene (a quotation, a drawing, the growth plan) is drawn on white paper, so law 16 does not apply to it.
+
+**Agreed exception: Home section 5 (D154).** The Krisha phone is a drawn device standing at an angle, so the tilt and device-frame bans and law 15 do not apply to it. Each app holds still while it shrinks with the scroll and its text rises beside it (D156), so law 25's bans on pinned stages and moving sections do not apply. Scrolling stays native and stories still play on a clock. **Client apps are drawn in their light theme** (D157), in a Mac window, so laws 15 and 16 do not apply to them. Offertag's screen uses product-only photos from its own site (D161), so law 10 does not apply to those photos.
+
+**Agreed exception: How we work (D173).** The page shows no software. Each area holds the screen while its line drawing follows the scroll from the problem to the working state, and the stage cards stop one under another as the page scrolls, so laws 12, 18–21 and 25's bans on pinned stages and scroll-tied motion do not apply to them. The Technology line under the four areas draws once on arrival (law 26). Text never moves while it is read, scrolling stays native, and without motion every drawing shows its finished state.
+
+**Agreed exception: service pages (D162, D166, D167).** Words that explain stand still beside small scenes that play one at a time on a clock; the scenes may sit in cards (law 2). Other scenes are abstract drawings that follow the scroll, and one may hold the screen while it plays, so laws 12, 20 and 25 do not apply to them. Canvas is allowed where a drawing has thousands of parts (law 10). Scrolling stays native, and each drawing shows its finished state without motion. Use `src/lib/motion.ts`.
+
+**Agreed exception: the four drawings in Why StraViTech on Home (D167)** play once as they come into view and then rest, so laws 12, 21 and 26 do not apply to them.
+
+**Agreed exception: the closing map on Home (D171).** Its goal and route follow the pointer, and it draws itself once on arrival, so laws 12, 21, 26 and 29 do not apply to it.
+
 **Agreed exception: the Home client logos (D149)** are a moving row, so laws 25 and 27 and the marquee ban do not apply to it.
 
 ## 6. Laws: sections, pages and type
@@ -88,7 +102,7 @@ Why this resolves the "AI-made" problem while staying dark and mock-led: what ge
 34. **Two-level headings:** the first sentence in primary text, the continuation in secondary, inside one heading, where a section would otherwise need a heading and a paragraph.
 35. **Numbers are set as numbers:** tabular figures, a small mono or uppercase caption beneath, a hairline between them. Only real, sourced numbers.
 36. **Numbered markers only for real sequences** (the five stages).
-37. **Logos: two treatments, switchable during review.** One colour (drawn in text colour through a mask) and full colour, both in the same moving row, each linking to its case study; a review switch flips between them until the founder picks one. No white tiles in either.
+37. **Logos in full colour** (D157), without white tiles, in the moving row, each linking to its case study.
 38. **Pages tell their own story.** No section, scene or CTA is reused from another page; a page type shares its template, not its content.
 39. **Every page ends in one invitation:** the consultation button and WhatsApp, written from upside and ease.
 
@@ -97,8 +111,8 @@ Why this resolves the "AI-made" problem while staying dark and mock-led: what ge
 | Page | Structure | Modelled on |
 |---|---|---|
 | Home | Hero with a scene in the first screen → clients → the problem-to-solution demonstration → how we work in brief → client work → reasons → questions → invitation | Linear, Attio home |
-| Service page | Compact hero → one large scene → what you receive (ruled listing) → 3–5 blocks of one claim and one scene, alternating sides, ordered by the buyer's questions → connected services → client proof → questions → invitation | Raycast feature page, Mercury product page |
-| How we work | The five stages as a sequence the reader steps through: stages listed on one side, a scene that changes on the other, a spine marking progress; then what the client does and receives at each stage | Railway chapter spine, Attio and Clerk steppers, Linear Method index |
+| Service page | Hero that opens into one scroll-driven drawing → how it works, in a few small scenes → what you receive, drawn → how it takes shape → connected services → client proof → questions → invitation | Raycast feature page, Mercury product page |
+| How we work | The five stages as a sequence, in a layout of its own (Home section 4 already uses stages beside a changing scene, D153); then what the client does and receives at each stage | Railway chapter spine, Attio and Clerk steppers, Linear Method index |
 | Case studies | Heading with inline filters → hairline grid of stories → a ruled directory | Linear, Attio customers |
 | Case study | Title, client and person → sticky fact panel beside the article → the system shown as scenes → outcome → next story | Attio story |
 | About | Statement → the people → two-column essay blocks → facts | Linear, Attio about |
@@ -141,6 +155,5 @@ Why this resolves the "AI-made" problem while staying dark and mock-led: what ge
 | Item | State |
 |---|---|
 | Frame marker (law 5) | Not chosen yet; the Home hero does not use one |
-| Client logos (law 37) | Both treatments behind a review switch until the founder picks |
 
 The research behind these laws (reference-site teardowns, the AI-slop audit, earlier studies) is archived outside this repository in `~/stravitech/website-prototype/` (`research/ref-dark-product-sites/`, `research/ai-slop/`). It is not needed to build.

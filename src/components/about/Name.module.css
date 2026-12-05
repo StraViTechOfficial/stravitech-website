@@ -1,0 +1,33 @@
+.head { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: 24px clamp(40px, 6vw, 96px); align-items: end; }
+.head h2 { max-width: 12em; }
+.head p { max-width: 26em; }
+.tagline { color: var(--ink); }
+
+/* three columns between rules: the word, then what it means */
+.row { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: clamp(56px, 7vw, 96px); border-block: 1px solid var(--line-2); }
+.part { padding: clamp(36px, 4vw, 56px) clamp(20px, 2.6vw, 36px) clamp(36px, 4vw, 52px); }
+.part:first-of-type { padding-left: 0; }
+.part + .part { border-left: 1px solid var(--line-2); }
+.word { font: 600 clamp(2.25rem, 1.1rem + 3vw, 3.875rem)/1 var(--f-word); letter-spacing: -0.035em; white-space: nowrap; }
+.stem { display: inline-block; color: var(--ink); }
+.part:nth-of-type(2) .stem { color: var(--cyan); }
+.rest { color: var(--ink-3); }
+.rest > span { display: inline-block; }
+.line { max-width: 22em; margin-top: clamp(28px, 3vw, 40px); color: var(--ink-2); }
+
+/* the wordmark gathers into one word, then opens into three and each finishes its word */
+.row[data-state] .rest > span { opacity: 0; }
+.row[data-state="wait"] .part + .part { border-left-color: transparent; }
+.row[data-state="play"] .part + .part { transition: border-color 0.5s var(--ease) 0.6s; }
+.row[data-state="play"] .stem { transition: transform 0.9s var(--ease-move); }
+.row[data-state="play"] .rest > span { opacity: 1; transition: opacity 0.25s var(--ease) calc(0.85s + var(--i) * 60ms); }
+
+@media (max-width: 899px) {
+  .head { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 759px) {
+  .row { grid-template-columns: minmax(0, 1fr); }
+  .part, .part:first-of-type { padding: 28px 0 32px; }
+  .part + .part { border-left: 0; border-top: 1px solid var(--line-2); }
+  .line { margin-top: 16px; }
+}

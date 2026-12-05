@@ -1,0 +1,96 @@
+/* White-paper document (Doc.tsx). Sizes: 25 title · 30 speech and pen notes · 18 entry · 15 label. */
+.doc { --part-h: 400px; --pad: 40px; --bw: 136px; --bh: 64px; --gap: 45px; position: absolute; inset: 0; display: flex; flex-direction: column; border-radius: var(--r-chip); background: var(--paper); color: var(--paper-2); font-size: 15px; line-height: 1.4; overflow: hidden; }
+.doc b { font-weight: 600; color: var(--paper-ink); }
+.head { display: flex; align-items: baseline; gap: 14px; height: 64px; flex: none; padding: 18px var(--pad) 0; border-bottom: 2px solid var(--paper-ink); white-space: nowrap; }
+.head b { font: 500 25px/1 var(--f-display); letter-spacing: -0.015em; }
+
+/* the sheet slides up behind the window; the next part's heading shows at the bottom edge */
+.window { flex: 1; min-height: 0; overflow: hidden; }
+.sheet { transform: translateY(calc(var(--part) * var(--part-h) * -1)); transition: transform 900ms var(--ease-move); }
+.part { height: var(--part-h); padding: 14px var(--pad) 0; }
+.part + .part { border-top: 1px solid var(--paper-line); }
+.label { font-weight: 500; }
+
+/* pen marks */
+.doc [data-tone="stop"] { --pen: var(--paper-stop); }
+.doc [data-tone="done"] { --pen: var(--paper-done); }
+.ink { position: absolute; pointer-events: none; color: var(--pen); }
+.ink > svg:first-child { display: block; overflow: visible; fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.ink > svg:first-child path { stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0; transition: stroke-dashoffset 800ms var(--ease-move), opacity 80ms; }
+.ink[data-show] > svg:first-child path { stroke-dashoffset: 0; opacity: 1; transition-delay: var(--wait, 0ms); }
+.note { position: relative; display: inline-block; font: 600 30px/1.2 var(--f-pen); white-space: nowrap; color: var(--pen); }
+/* two opposite slides uncover the words in place */
+.note > span { display: block; overflow: hidden; padding-inline: 4px; transform: translateX(-100%); visibility: hidden; }
+.note > span > span { display: block; transform: translateX(100%); }
+.note[data-show] > span { visibility: visible; }
+.note[data-show] > span, .note[data-show] > span > span { transform: none; transition: transform 1000ms linear; }
+.note > i { position: absolute; inset: 0; animation: write 1000ms linear both; }
+@keyframes write { from { transform: translateX(-100%); } }
+.pen { position: absolute; z-index: 3; left: 0; top: 0; overflow: visible; fill: var(--paper-ink); stroke: var(--paper); stroke-width: 1.5; stroke-linejoin: round; animation: away 300ms 1000ms forwards; }
+.pen[data-path] { offset-rotate: 0deg; offset-anchor: 0% 100%; animation: along 800ms var(--ease-move) both, away 300ms 900ms forwards; }
+.note .pen { left: 100%; top: auto; bottom: 8px; }
+@keyframes along { from { offset-distance: 0%; } to { offset-distance: 100%; } }
+@keyframes away { to { opacity: 0; } }
+
+/* entries */
+.say, .ranked > div { opacity: 0; transition: opacity var(--step) var(--ease), transform 700ms var(--ease-move); }
+.say[data-show], .ranked > div[data-show] { opacity: 1; }
+
+.say { margin-top: 48px; }
+.say[data-reply] { margin-left: 180px; }
+.say p { margin-top: 4px; font: 400 34px/1.25 var(--f-display); letter-spacing: -0.015em; color: var(--paper-ink); }
+.say u { position: relative; display: inline-block; text-decoration: none; }
+.ink[data-kind="under"] { left: -2px; bottom: -8px; }
+
+.flow { position: relative; display: flex; gap: var(--gap); padding-top: 46px; }
+.flow:last-child { margin-top: 68px; }
+.flow > div { position: relative; width: var(--bw); }
+.flow > div > b { display: grid; place-items: center; height: var(--bh); border: 1px solid var(--paper-line); border-radius: var(--r-ctl); font-size: 18px; color: transparent; transition: color var(--step) var(--ease), border-color var(--step) var(--ease); transition-delay: calc(var(--i) * 110ms); }
+.flow[data-show] > div > b { color: var(--paper-ink); border-color: var(--paper-2); }
+.flow > div + div::before { content: ""; position: absolute; left: calc(var(--gap) * -1); top: calc(var(--bh) / 2); width: var(--gap); height: 1px; background: var(--paper-2); }
+.flow > em { position: absolute; left: 0; top: 0; width: var(--bw); text-align: center; font-style: normal; opacity: 0; transform: translateX(calc(var(--at) * (var(--bw) + var(--gap)))); transition: transform 800ms var(--ease-move), opacity var(--step) var(--ease); }
+.flow[data-show] > em { opacity: 1; }
+.flow > em span { display: inline-block; padding: 3px 10px; border-radius: var(--r-ctl); font-size: 14px; font-weight: 600; white-space: nowrap; color: var(--paper); background: var(--paper-ink); transition: background-color var(--step) var(--ease); }
+.flow > em[data-stuck] span { background: var(--paper-stop); }
+.ink[data-kind="circle"] { left: 50%; top: calc(var(--bh) / 2); translate: -50% -50%; }
+.flow .note { position: absolute; left: 50%; top: calc(var(--bh) + 22px); translate: -50% 0; }
+
+.ranked { --rh: 74px; position: relative; margin-top: 14px; border-bottom: 1px solid var(--paper-line); }
+.ranked > i { display: block; height: var(--rh); border-top: 1px solid var(--paper-line); font: 500 25px/var(--rh) var(--f-display); }
+.ranked > div { position: absolute; left: 40px; right: 0; top: 0; display: flex; align-items: center; justify-content: space-between; height: var(--rh); transform: translateY(calc(var(--row) * var(--rh))); }
+/* the entry moving up passes over the one moving down */
+.ranked > div[data-up] { z-index: 1; height: calc(var(--rh) - 2px); margin-top: 1px; background: var(--paper); }
+.ranked b, .track b { font-size: 18px; }
+.ink[data-kind="up"] { z-index: 2; left: 320px; top: 34px; }
+
+.check { display: flex; align-items: center; gap: 14px; min-height: 48px; }
+.check > i { position: relative; width: 22px; height: 22px; flex: none; border: 1px solid var(--paper-2); border-radius: var(--r-ctl); }
+.check b { font-size: 17px; }
+.ink[data-kind="tick"] { left: 1px; top: -6px; }
+.ranked + .check { margin-top: 18px; }
+
+.track { margin: 24px 0 34px; }
+.track b { font: 400 34px/1.25 var(--f-display); letter-spacing: -0.015em; }
+.track ol { position: relative; display: flex; justify-content: space-between; margin: 22px 0 0; padding: 14px 0 0; list-style: none; }
+.track ol::before, .track ol::after { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px; background: var(--paper-line); }
+.track ol::after { background: var(--paper-done); transform: scaleX(var(--done)); transform-origin: 0 50%; transition: transform 900ms var(--ease-move); }
+.track li { transition: color var(--step) var(--ease) 500ms; }
+.track li[data-done] { color: var(--paper-done); font-weight: 600; }
+.checks { display: grid; grid-template-columns: 1fr 1fr; margin-top: 8px; }
+
+.trend { margin-top: 44px; }
+.trend svg { display: block; width: 100%; height: 130px; margin-top: 2px; overflow: visible; fill: none; stroke: var(--paper-2); border-bottom: 1px solid var(--paper-line); }
+.trend path { vector-effect: non-scaling-stroke; }
+.goal { stroke-dasharray: 4 4; }
+.rise { stroke: var(--paper-done); stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; clip-path: inset(-10px 100% -10px 0); transition: clip-path 1600ms var(--ease-move); }
+.trend[data-show] .rise { clip-path: inset(-10px -10px -10px 0); }
+
+/* phone canvas: the same sheet, drawn tighter */
+[data-narrow] .doc { --pad: 22px; --bw: 88px; --bh: 52px; --gap: 14px; }
+[data-narrow] .say p, [data-narrow] .track b { font-size: 30px; }
+[data-narrow] .say[data-reply] { margin-left: 40px; }
+[data-narrow] .ink[data-kind="under"] { scale: 0.88 1; transform-origin: 0 50%; }
+[data-narrow] .flow > div > b { font-size: 16px; }
+[data-narrow] .ink[data-kind="circle"] { scale: 0.72; }
+[data-narrow] .ranked b { font-size: 17px; }
+[data-narrow] .ranked .note { font-size: 24px; }

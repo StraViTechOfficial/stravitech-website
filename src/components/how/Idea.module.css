@@ -1,0 +1,54 @@
+.head { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: 24px clamp(40px, 6vw, 96px); align-items: end; }
+.head h2 { max-width: 13em; }
+.head p { max-width: 26em; }
+
+/* one outlined grid: four areas, and technology as the line under all of them */
+.grid { position: relative; margin-top: clamp(48px, 6vw, 72px); border: 1px solid var(--line-2); border-radius: var(--r-win); }
+.areas { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.areas > li + li { border-left: 1px solid var(--line-2); }
+.cell { position: relative; display: grid; align-content: start; height: 100%; padding: 32px 28px 56px; transition: background-color var(--hover-out) var(--ease); }
+.cell:hover { background: var(--s1); transition-duration: var(--hover-in); }
+.mark { color: var(--ink-2); --cyan: var(--ink-2); overflow: visible; }
+.name { margin-top: 40px; font: 400 2rem/1.05 var(--f-display); letter-spacing: -0.02em; }
+.word { margin-top: 6px; font-size: var(--t-small); color: var(--ink-3); }
+.covers { margin-top: 20px; color: var(--ink-2); line-height: 1.5; }
+
+/* the cyan line: it runs along the foot of the grid and rises into each area */
+.tick { position: absolute; left: 28px; bottom: 0; width: 1px; height: 28px; background: var(--cyan); transform-origin: 50% 100%; }
+.tech { display: flex; gap: 10px; align-items: center; height: 64px; padding-inline: 28px; color: var(--ink-3); font-size: var(--t-small); }
+.tech span { color: var(--ink); font-weight: 600; }
+.line { position: absolute; left: 0; right: 0; bottom: 63px; height: 1px; background: var(--cyan); transform-origin: 0 50%; }
+
+/* drawn once on arrival: the line runs across, then rises into each area in turn */
+.line, .tick { transition: transform 700ms var(--ease-settle); }
+.areas > li:nth-child(2) .tick { transition-delay: 380ms; }
+.areas > li:nth-child(3) .tick { transition-delay: 500ms; }
+.areas > li:nth-child(4) .tick { transition-delay: 620ms; }
+.areas > li:nth-child(1) .tick { transition-delay: 260ms; }
+.grid[data-wait] .line { transform: scaleX(0); }
+.grid[data-wait] .tick { transform: scaleY(0); }
+
+@media (max-width: 979px) {
+  .head { grid-template-columns: minmax(0, 1fr); }
+  .cell { padding: 28px 22px 52px; }
+  .tick { left: 22px; }
+  .tech { padding-inline: 22px; }
+}
+/* one column: the line runs down the left side and reaches into each area */
+@media (max-width: 759px) {
+  .areas { grid-template-columns: minmax(0, 1fr); }
+  .areas > li + li { border-left: 0; border-top: 1px solid var(--line-2); }
+  .cell { grid-template-columns: 28px minmax(0, 1fr); column-gap: 16px; padding: 26px 22px 28px 52px; }
+  .cell > * { grid-column: 2; }
+  .cell > .tick { grid-column: auto; }
+  .mark { grid-row: 1 / span 2; grid-column: 1; margin-top: 2px; }
+  .name { margin-top: 0; font-size: 1.75rem; }
+  .covers { margin-top: 14px; }
+  .tick { left: 24px; top: 40px; bottom: auto; width: 20px; height: 1px; transform-origin: 0 50%; }
+  .tech { padding-left: 52px; }
+  .line { left: 24px; right: auto; top: 0; bottom: 32px; width: 1px; height: auto; transform-origin: 50% 0; }
+  .areas > li:last-child { border-bottom: 1px solid var(--line-2); }
+  .grid[data-wait] .line { transform: scaleY(0); }
+  .grid[data-wait] .tick { transform: scaleX(0); }
+}
+@media (prefers-reduced-motion: reduce) { .line, .tick { transition: none; } }

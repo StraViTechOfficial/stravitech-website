@@ -1,0 +1,36 @@
+.browser { position: absolute; inset: 0; display: flex; flex-direction: column; font-size: 14px; line-height: 1.4; color: var(--ink-2); animation: open 300ms var(--ease); }
+@keyframes open { from { opacity: 0; } }
+.browser b { font-weight: 600; color: var(--ink); }
+.browser > header { display: flex; align-items: center; gap: 15px; flex: none; height: 46px; padding: 0 16px; border-bottom: 1px solid var(--line); }
+.browser > header span { display: flex; align-items: center; gap: 8px; flex: 1; height: 30px; padding: 0 14px; border-radius: 15px; background: var(--s3); font-size: 13px; color: var(--ink); }
+.browser > main { position: relative; flex: 1; min-height: 0; overflow: hidden; }
+
+.google path { fill: var(--g-blue); }
+.google path:nth-child(2), .google path:nth-child(6) { fill: var(--g-red); }
+.google path:nth-child(3) { fill: var(--g-yellow); }
+.google path:nth-child(5) { fill: var(--g-green); }
+.search { display: flex; align-items: center; gap: 14px; width: min(86%, 520px); height: 50px; padding: 0 20px; border: 1px solid var(--line-3); border-radius: 25px; font-size: 17px; color: var(--ink); white-space: nowrap; }
+.search svg { flex: none; color: var(--g-blue); }
+.search[data-small] { width: 400px; max-width: 72%; height: 38px; font-size: 14.5px; }
+
+.map { width: 100%; height: 112px; background: var(--map); }
+.map [data-c="park"] { fill: var(--map-park); }
+.map [data-c="water"] { fill: var(--map-water); }
+.map [data-c="road"] { fill: none; stroke: var(--app-card); stroke-width: 6; }
+.map [data-c="pin"] { fill: var(--g-red); }
+.map circle { fill: var(--app-card); }
+
+.panel { --d: var(--app-line-2); }
+.panel [data-c="body"] { fill: var(--app-line-2); }
+.panel [data-c="side"], .panel [data-c="foot"] { fill: var(--app-bar); }
+.panel [data-c="door"] { fill: var(--app-bg); }
+.panel [data-c="screen"], .panel [data-c="handle"] { fill: var(--biz-deep); }
+.panel [data-c="trace"] { fill: none; stroke: var(--cyan-fill); stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; }
+.panel [data-c="dial"] { fill: var(--app-card); stroke: var(--app-bar); stroke-width: 2.5; }
+.panel [data-c="hand"] { stroke: var(--app-stop); stroke-width: 2; stroke-linecap: round; }
+.panel [data-c="green"] { fill: var(--g-green); }
+.panel [data-c="amber"] { fill: var(--g-yellow); }
+.panel [data-c="red"] { fill: var(--g-red); }
+.panel [data-c="blue"] { fill: var(--g-blue); }
+.panel [data-c="vent"] { stroke: var(--app-line-2); stroke-width: 4; stroke-linecap: round; }
+.panel [data-c="plate"] { fill: var(--biz); }

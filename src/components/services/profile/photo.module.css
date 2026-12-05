@@ -1,0 +1,4 @@
+/* a drawn photo: a filled frame with line work in text colours */
+.photo { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; border-radius: var(--r-chip); background: var(--s4); fill: none; stroke: var(--ink-3); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.photo [data-faint] { stroke: var(--line-3); }
+.photo [data-dots] { stroke-width: 3; }

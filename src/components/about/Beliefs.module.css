@@ -1,0 +1,75 @@
+.title2 { max-width: 12em; }
+
+/* three rows between rules: statement, drawing, reasoning */
+.list { margin-top: clamp(48px, 6vw, 80px); border-bottom: 1px solid var(--line-2); }
+.list li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr) minmax(0, 1fr); gap: clamp(28px, 4vw, 64px); align-items: center; padding-block: clamp(36px, 4vw, 56px); border-top: 1px solid var(--line-2); }
+.list h3 { max-width: 11em; font-size: var(--t-reason); line-height: 1.12; }
+.list p { max-width: 27em; color: var(--ink-2); }
+.drawing svg { display: block; width: 100%; max-width: 380px; margin-inline: auto; overflow: visible; font: 500 12.5px var(--f-body); }
+
+/* shared strokes */
+.base, .route, .drop { fill: none; stroke: var(--line-3); }
+.drop { stroke-dasharray: 3 4; }
+.track { fill: none; stroke: var(--ink); stroke-width: 1.5; stroke-dasharray: 1; }
+.dot { fill: var(--ink-2); }
+.lead { fill: var(--cyan); }
+
+.sheet rect { fill: var(--s2); stroke: var(--line-3); }
+.title { stroke: var(--ink); stroke-width: 2.5; stroke-linecap: round; }
+.line { fill: none; stroke: var(--ink-3); stroke-width: 2; stroke-linecap: round; stroke-dasharray: 1; }
+.tick { fill: none; stroke: var(--ink); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; }
+.link { fill: none; stroke: var(--line-3); stroke-dasharray: 1; }
+.block, .blockLast { fill: var(--s3); stroke: var(--ink-3); }
+.blockLast { stroke: var(--cyan); }
+
+.rule rect { fill: var(--s2); stroke: var(--line-3); }
+.rule text, .cap { fill: var(--ink-3); }
+.rule .strong { fill: var(--ink); }
+.node { fill: var(--bg); stroke: var(--ink-3); }
+.gate { fill: var(--bg); stroke: var(--ink-2); }
+.ok { fill: none; stroke: var(--cyan); stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; }
+.token { fill: var(--ink); transform: translateX(272px); }
+
+/* waiting: the first frame of each drawing */
+.drawing[data-state="wait"] :is(.dot, .lead) { transform: translate(var(--dx), var(--dy)); opacity: 0.45; }
+.drawing[data-state="wait"] :is(.track, .line, .tick, .link, .ok) { stroke-dashoffset: 1; }
+.drawing[data-state="wait"] :is(.sheet, .block, .blockLast, .drop) { opacity: 0; }
+.drawing[data-state="wait"] :is(.block, .blockLast) { transform: scaleX(0); }
+.drawing[data-state="wait"] .token { transform: none; }
+.drawing[data-state="wait"] .lead { fill: var(--ink-2); }
+.block, .blockLast { transform-box: fill-box; transform-origin: 0 50%; }
+
+/* playing, once */
+.drawing[data-state="play"] :is(.dot, .lead) { animation: settle 0.8s var(--ease-move) calc(var(--i) * 70ms) both; }
+.drawing[data-state="play"] .lead { animation: settle 0.8s var(--ease-move) 0.42s both, lit 0.3s var(--ease) 1.9s both; }
+.drawing[data-state="play"] .track { animation: draw 0.7s var(--ease-move) 1.25s both; }
+
+.drawing[data-state="play"] .sheet { animation: appear 0.35s var(--ease) both; }
+.drawing[data-state="play"] .line { animation: draw 0.35s var(--ease) calc(0.35s + var(--i) * 0.35s) both; }
+.drawing[data-state="play"] .tick { animation: draw 0.25s var(--ease) calc(0.6s + var(--i) * 0.35s) both; }
+.drawing[data-state="play"] .link { animation: draw 0.3s var(--ease) calc(1.55s + var(--i) * 0.22s) both; }
+.drawing[data-state="play"] :is(.block, .blockLast) { animation: appear 0.2s var(--ease) calc(1.8s + var(--i) * 0.22s) both, grow 0.5s var(--ease-settle) calc(1.8s + var(--i) * 0.22s) both; }
+
+.drawing[data-state="play"] .drop { animation: appear 0.35s var(--ease) 0.3s both; }
+.drawing[data-state="play"] .token { animation: travel 2.6s var(--ease) 0.6s both; }
+.drawing[data-state="play"] .ok { animation: draw 0.3s var(--ease) 1.65s both; }
+
+@keyframes appear { from { opacity: 0; } }
+@keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes grow { from { transform: scaleX(0); } }
+@keyframes settle { from { transform: translate(var(--dx), var(--dy)); opacity: 0.45; } }
+@keyframes lit { from { fill: var(--ink-2); } }
+@keyframes travel {
+  0% { transform: none; }
+  35%, 58% { transform: translateX(156px); }
+  100% { transform: translateX(272px); }
+}
+
+@media (max-width: 899px) {
+  .list li { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; }
+  .list h3 { grid-column: 1 / -1; }
+}
+@media (max-width: 599px) {
+  .list li { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .drawing svg { margin-inline: 0; }
+}

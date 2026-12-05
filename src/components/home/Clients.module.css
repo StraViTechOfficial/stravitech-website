@@ -25,10 +25,5 @@
   .row { mask-image: none; cursor: auto; }
   .track { width: auto; }
   .set { flex: 1; flex-wrap: wrap; justify-content: center; row-gap: 16px; }
-  .set[aria-hidden], .review { display: none; }
+  .set[aria-hidden] { display: none; }
 }
-
-/* review only */
-.review { position: fixed; z-index: 50; left: 50%; bottom: 16px; display: flex; gap: 4px; padding: 4px; transform: translateX(-50%); background: var(--s3); border: 1px solid var(--line-3); border-radius: var(--r-win); }
-.review button { padding: 8px 14px; border-radius: var(--r-chip); font-size: 0.875rem; color: var(--ink-2); }
-.review button[aria-pressed="true"] { background: var(--btn-bg); color: var(--btn-ink); }

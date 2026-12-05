@@ -1,0 +1,94 @@
+/* hero */
+.hero { padding-block: clamp(40px, 5vw, 72px) var(--sec); }
+.crumbs { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 28px; font-size: var(--t-small); color: var(--ink-3); }
+.crumbs a { color: var(--ink-2); transition: color var(--hover-out) var(--ease); }
+.crumbs a:hover { color: var(--ink); transition-duration: var(--hover-in); }
+.h1 > span { display: block; }
+.intro { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; gap: 28px clamp(32px, 6vw, 96px); margin-top: 32px; }
+.intro > p { max-width: 30em; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.note { margin-top: 14px; }
+
+/* section headings and the heading-beside-list layout */
+.h2 { max-width: 18em; margin-bottom: clamp(36px, 4vw, 56px); }
+.split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: 40px clamp(32px, 6vw, 96px); align-items: start; }
+.stick { position: sticky; top: calc(var(--hdr) + 32px); }
+.stick :global(.tlink) { display: inline-block; margin-top: 28px; }
+
+/* what changes */
+.change { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.change th { padding: 0 32px 14px 0; text-align: left; font-weight: 500; font-size: var(--t-small); color: var(--ink-3); }
+.change td { padding: 26px 48px 26px 0; border-top: 1px solid var(--line-2); vertical-align: top; color: var(--ink-2); }
+.change td + td { padding-right: 0; font: 400 var(--t-h3)/1.2 var(--f-display); letter-spacing: -0.012em; color: var(--ink); text-wrap: balance; }
+
+/* what is included */
+.included > div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 6px 32px; padding: 22px 0; border-top: 1px solid var(--line-2); }
+.included > div:last-child { border-bottom: 1px solid var(--line-2); }
+.included dt { font-weight: 600; }
+.included dd { color: var(--ink-2); }
+
+/* five stages */
+.plan { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border-top: 1px solid var(--line-3); }
+.plan li { display: grid; grid-template-rows: subgrid; grid-row: span 2; padding: 24px 20px 0; border-left: 1px solid var(--line); }
+.plan li:first-child { padding-left: 0; border-left: 0; }
+.plan h3 span { display: block; margin-bottom: 14px; color: var(--ink-3); }
+.plan dl { margin-top: 24px; font-size: var(--t-small); line-height: 1.5; }
+.plan dt { color: var(--ink-3); }
+.plan dd + dt { margin-top: 16px; }
+
+/* client work */
+.proof li { display: grid; grid-template-columns: 220px minmax(0, 1fr); align-items: center; gap: 20px clamp(32px, 6vw, 96px); padding: 32px 0; border-top: 1px solid var(--line-2); }
+.proof li > div { display: flex; align-items: center; gap: 12px; }
+.proof p { max-width: 34em; font: 400 var(--t-h3)/1.3 var(--f-display); letter-spacing: -0.012em; }
+
+/* connected services */
+.connect { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); align-items: end; gap: 24px clamp(32px, 6vw, 96px); margin-bottom: clamp(36px, 4vw, 56px); }
+.related { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); border: 1px solid var(--line-2); border-radius: var(--r-win); overflow: hidden; }
+.related li + li { border-left: 1px solid var(--line-2); }
+.related a { display: block; height: 100%; padding: 26px 24px 30px; transition: background-color var(--hover-out) var(--ease); }
+.related a:hover { background: var(--s2); transition-duration: var(--hover-in); }
+.related p { margin-top: 10px; color: var(--ink-2); font-size: var(--t-small); }
+
+/* questions */
+.questions details { border-top: 1px solid var(--line-2); }
+.questions details:last-child { border-bottom: 1px solid var(--line-2); }
+.questions summary { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 20px 0; font-size: 1.125rem; line-height: 1.4; cursor: pointer; list-style: none; }
+.questions summary::-webkit-details-marker { display: none; }
+.questions summary svg { flex: none; color: var(--ink-3); }
+.questions [open] summary svg { transform: scaleY(-1); }
+.questions details p { max-width: 42em; padding-bottom: 24px; color: var(--ink-2); }
+
+/* invitation */
+.invite { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, max-content); align-items: end; gap: 36px clamp(32px, 6vw, 96px); }
+.invite h2 { font-size: var(--t-h1); line-height: 1.02; }
+.invite :global(.lede) { max-width: 24em; }
+.invite .actions { margin-top: 28px; }
+
+/* the Services page: one ruled group per area */
+.area { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 28px clamp(32px, 6vw, 96px); align-items: start; padding-block: clamp(40px, 5vw, 72px); border-top: 1px solid var(--line-2); }
+.area > div p { max-width: 20em; margin: 12px 0 0; color: var(--ink-2); }
+.area li + li { border-top: 1px solid var(--line); }
+.area li a { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: baseline; gap: 4px 32px; padding: 18px 0; }
+.area li p { color: var(--ink-2); transition: color var(--hover-out) var(--ease); }
+.area li a:hover p { color: var(--ink); transition-duration: var(--hover-in); }
+
+@media (max-width: 1099px) {
+  .plan { grid-template-columns: minmax(0, 1fr); border-top: 0; }
+  .plan li, .plan li:first-child { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); grid-template-rows: none; grid-row: auto; gap: 16px 32px; padding: 24px 0; border-left: 0; border-top: 1px solid var(--line-2); }
+  .plan h3 span { display: inline; margin: 0 14px 0 0; }
+  .plan dl { margin-top: 0; }
+}
+@media (max-width: 899px) {
+  .intro, .split, .connect, .invite, .area { grid-template-columns: minmax(0, 1fr); }
+  .stick { position: static; }
+  .related { grid-auto-flow: row; }
+  .related li + li { border-left: 0; border-top: 1px solid var(--line-2); }
+}
+@media (max-width: 599px) {
+  .change thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .change, .change tbody, .change tr, .change td { display: block; }
+  .change td { padding: 22px 0 8px; }
+  .change td + td { padding: 0 0 24px; border-top: 0; }
+  .included > div, .plan li, .plan li:first-child, .proof li, .area li a { grid-template-columns: minmax(0, 1fr); }
+  .actions > * { width: 100%; }
+}

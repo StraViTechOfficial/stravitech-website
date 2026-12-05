@@ -1,0 +1,60 @@
+/* one request, drawn at 440 × 600 and scaled to its column; the part being read lights up */
+.title { max-width: 14em; }
+.anatomy { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 96px); align-items: start; }
+.anatomy :global(.tlink) { grid-column: 2; justify-self: start; }
+.frame { grid-row: span 2; position: sticky; top: max(24px, calc(50svh - 320px)); display: flex; justify-content: center; container-type: inline-size; height: min(640px, 100svh - 48px); }
+.request { flex: none; align-self: start; width: 440px; padding: 8px 8px 12px; border: 1px solid var(--line-2); border-radius: var(--r-win); background: var(--s1); font-size: 0.875rem; transform-origin: 50% 0; scale: min(1.1, calc(100cqw / 460px)); }
+
+.part { position: relative; padding: 12px 14px; border-radius: var(--r-win); opacity: 0.45; transition: opacity 400ms var(--ease); }
+.part::after { content: ""; position: absolute; inset: 0; border: 1.5px solid var(--cyan); border-radius: inherit; background: var(--cyan-wash); opacity: 0; transition: opacity 400ms var(--ease); pointer-events: none; }
+.part[data-on] { opacity: 1; }
+.part[data-on]::after { opacity: 1; }
+.part svg { flex: none; width: 15px; height: 15px; }
+
+.tabs { display: flex; gap: 6px; }
+.tabs span { padding: 5px 10px; border-radius: var(--r-chip); color: var(--ink-2); font-size: 0.8125rem; }
+.tabs [data-on] { background: var(--s4); color: var(--ink); }
+.top { display: flex; justify-content: space-between; align-items: baseline; padding: 10px 14px 4px; font-size: 1rem; }
+.top b { font-weight: 600; }
+.top span { color: var(--ink-2); }
+.top span b { color: var(--ink); margin-right: 6px; }
+
+.fields { display: grid; gap: 8px; }
+.fields div { display: grid; grid-template-columns: 96px minmax(0, 1fr); align-items: center; }
+.fields dt { color: var(--ink-2); font-size: 0.8125rem; }
+.fields dd { padding: 7px 10px; border: 1px solid var(--line-2); border-radius: var(--r-ctl); background: var(--s2); }
+
+.route { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.route li { display: grid; justify-items: start; gap: 8px; font-size: 0.8125rem; color: var(--ink-2); }
+.route i { display: grid; place-items: center; width: 24px; height: 24px; border: 1.5px solid var(--line-3); border-radius: 50%; color: var(--ink); }
+.route [data-done] i { border: 0; background: var(--s4); }
+.route [data-done] { color: var(--ink); }
+
+.cover { display: grid; gap: 8px; font-size: 0.8125rem; }
+.cover span { display: flex; align-items: center; gap: 10px; }
+.cover span:first-child { color: var(--wait); }
+
+.actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.actions i { display: flex; align-items: center; justify-content: center; gap: 8px; height: 36px; border: 1px solid var(--line-3); border-radius: var(--r-ctl); font-style: normal; font-weight: 500; }
+.actions [data-main] { border-color: var(--btn-bg); background: var(--btn-bg); color: var(--btn-ink); }
+.actions span { grid-column: 1 / -1; display: flex; align-items: center; gap: 8px; font-size: 0.8125rem; color: var(--ink-2); }
+
+.history li { display: grid; grid-template-columns: 10px minmax(0, 1fr) auto auto; align-items: center; gap: 10px; padding: 6px 0; font-size: 0.8125rem; }
+.history i { width: 8px; height: 8px; border-radius: 50%; background: var(--done); }
+.history b { font-weight: 500; }
+.history span { color: var(--ink-2); }
+
+.list { padding-top: 10svh; }
+.list > div { padding: clamp(36px, 6svh, 60px) 0; border-top: 1px solid var(--line-2); }
+.list dt { font: 400 var(--t-h3)/1.2 var(--f-display); letter-spacing: -0.012em; color: var(--ink-2); transition: color 400ms var(--ease); }
+.list [data-on] dt { color: var(--ink); }
+.list dd { max-width: 26em; margin-top: 10px; color: var(--ink-2); }
+
+@media (max-width: 899px) {
+  .anatomy { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .frame { grid-row: auto; top: 0; z-index: 1; height: 46svh; padding-top: 12px; overflow: hidden; background: var(--bg); }
+  .request { scale: min(1, calc(100cqw / 460px), calc((46svh - 12px) / 600px)); }
+  .anatomy :global(.tlink) { grid-column: 1; }
+  .list { padding-top: 0; }
+}
+.history [data-wait] i { background: var(--wait); }

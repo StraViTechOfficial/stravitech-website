@@ -1,0 +1,17 @@
+.atlas { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px clamp(40px, 6vw, 96px); align-items: start; }
+.rows { border-top: 1px solid var(--line-2); }
+.rows li { border-bottom: 1px solid var(--line-2); }
+.rows a { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "name icon" "what icon" "line icon"; align-items: center; gap: 4px 24px; padding: 28px 0; }
+.rows h2 { grid-area: name; font-size: var(--t-h2); transition: color var(--hover-out) var(--ease); }
+.what { grid-area: what; margin-top: 6px; font: 500 0.8125rem var(--f-mono); color: var(--ink-3); }
+.rows p { grid-area: line; max-width: 28em; color: var(--ink-2); }
+.rows svg { grid-area: icon; color: var(--ink-3); transition: color var(--hover-out) var(--ease); }
+.rows li:not(.on) h2 { color: var(--ink-2); }
+.on svg { color: var(--ink); transition-duration: var(--hover-in); }
+.drawing { position: sticky; top: calc(var(--hdr) + 24px); }
+
+@media (max-width: 899px) {
+  .atlas { grid-template-columns: minmax(0, 1fr); }
+  .drawing { position: static; order: -1; }
+  .rows li:not(.on) h2 { color: var(--ink); }
+}

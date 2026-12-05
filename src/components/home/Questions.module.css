@@ -1,0 +1,21 @@
+.questions { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 40px clamp(32px, 6vw, 96px); align-items: start; }
+.head { position: sticky; top: calc(var(--hdr) + 40px); }
+.head :global(.lede) { max-width: 22em; margin-top: 20px; }
+.head :global(.tlink) { font-weight: inherit; }
+
+.item { interpolate-size: allow-keywords; border-top: 1px solid var(--line-2); }
+.item:last-child { border-bottom: 1px solid var(--line-2); }
+.item summary { display: flex; align-items: flex-start; justify-content: space-between; gap: 24px; padding: 22px 0; font-size: 1.1875rem; line-height: 1.4; cursor: pointer; list-style: none; }
+.item summary::-webkit-details-marker { display: none; }
+.item svg { flex: none; margin-top: 3px; color: var(--ink-3); transition: transform var(--step) var(--ease), color var(--hover-out) var(--ease); }
+.item summary:hover svg { color: var(--ink); }
+.item[open] svg { transform: rotate(45deg); }
+.item p { max-width: 42em; padding-bottom: 28px; color: var(--ink-2); }
+/* opens and closes smoothly where the browser can; elsewhere it simply opens */
+.item::details-content { height: 0; overflow: clip; opacity: 0; transition: height var(--step) var(--ease), opacity var(--step) var(--ease), content-visibility var(--step) allow-discrete; }
+.item[open]::details-content { height: auto; opacity: 1; }
+
+@media (max-width: 899px) {
+  .questions { grid-template-columns: minmax(0, 1fr); }
+  .head { position: static; }
+}

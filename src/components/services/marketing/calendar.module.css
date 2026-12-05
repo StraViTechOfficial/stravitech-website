@@ -1,0 +1,70 @@
+/* September's content calendar, drawn at 600 × 580 and scaled to its column; each part adds its layer as it is read */
+.title { max-width: 14em; }
+.layout { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 96px); align-items: start; }
+.layout :global(.tlink) { grid-column: 2; justify-self: start; }
+.frame { grid-row: span 2; position: sticky; top: max(24px, calc(50svh - 305px)); display: flex; justify-content: center; container-type: inline-size; height: min(610px, 100svh - 48px); }
+.stage { flex: none; align-self: start; display: grid; width: 600px; max-width: none; transform-origin: 50% 0; scale: min(1.1, calc(100cqw / 610px), calc((min(610px, 100svh - 48px)) / 590px)); font-size: 12px; line-height: 1.3; color: var(--ink-2); }
+
+.head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding-bottom: 12px; transition: color var(--step) var(--ease); }
+.head b { color: var(--ink); font-weight: 600; font-size: 15px; }
+.head span { font-size: 12.5px; transition: color var(--step) var(--ease); }
+
+.row, .week { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)) 76px; }
+.row { border-top: 1px solid var(--line-2); border-bottom: 1px solid var(--line-2); transition: border-color var(--step) var(--ease); }
+.day { padding: 6px 8px; color: var(--ink-3); font-size: 11px; transition: color var(--step) var(--ease); }
+.day:last-child { text-align: right; }
+
+.week { position: relative; height: 96px; border-bottom: 1px solid var(--line); }
+.cell { display: grid; align-content: start; gap: 4px; padding: 6px 6px 0; border-left: 1px solid var(--line); }
+.cell:first-child { border-left: 0; }
+.cell[data-out] .date { opacity: 0.4; }
+.date { color: var(--ink-3); font-size: 11px; }
+.entry { display: grid; gap: 1px; padding: 4px 6px; border: 1px solid var(--line-2); border-radius: var(--r-chip); background: var(--s3); transition: opacity var(--step) var(--ease), border-color var(--step) var(--ease); }
+.entry em { font-style: normal; color: var(--ink-3); font-size: 10.5px; transition: color var(--step) var(--ease); }
+.entry span { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; color: var(--ink); font-size: 11px; line-height: 1.25; }
+.count { align-self: center; padding-right: 8px; border-left: 1px solid var(--line); height: 100%; display: grid; align-items: center; justify-items: end; color: var(--ink); font-size: 20px; letter-spacing: -0.01em; transition: opacity var(--step) var(--ease), color var(--step) var(--ease); }
+
+/* the search ads run under each week's days */
+.ad { position: absolute; bottom: 6px; height: 16px; left: calc((100% - 76px) / 5 * var(--from) + 6px); width: calc((100% - 76px) / 5 * (var(--to) - var(--from)) - 12px); display: flex; align-items: center; gap: 6px; padding: 0 8px; border-radius: var(--r-chip); background: var(--s4); border: 1px solid var(--line-2); font-size: 10.5px; white-space: nowrap; overflow: hidden; transition: opacity var(--step) var(--ease), border-color var(--step) var(--ease); }
+.ad b { color: var(--ink); font-weight: 600; }
+
+.total { display: flex; justify-content: flex-end; align-items: baseline; gap: 10px; padding: 10px 8px 0; transition: opacity var(--step) var(--ease); }
+.total b { color: var(--ink); font-size: 20px; font-weight: 400; }
+
+/* with scripts the calendar follows the reader: layers not read yet wait, the layer being read is the change */
+@media (scripting: enabled) {
+  [data-s="next"]:is(.entry, .ad, .count, .total) { opacity: 0.1; }
+  .day[data-s="next"] { color: var(--ink-3); }
+  .entry[data-s="now"], .ad[data-s="now"] { border-color: var(--cyan); }
+  .entry[data-s="now"] em { color: var(--cyan); }
+  .count[data-s="now"], .total[data-s="now"] b { color: var(--cyan); }
+  .head[data-s="now"] span { color: var(--cyan); }
+  .row[data-s="now"] { border-color: var(--cyan); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .stage * { transition: none; }
+}
+
+.list { padding-top: 10svh; }
+.list > div { padding: clamp(36px, 6svh, 60px) 0; border-top: 1px solid var(--line-2); }
+.list dt { font: 400 var(--t-h3)/1.2 var(--f-display); letter-spacing: -0.012em; color: var(--ink-2); transition: color var(--step) var(--ease); }
+.list [data-on] dt { color: var(--ink); }
+.list dd { max-width: 26em; margin-top: 10px; color: var(--ink-2); }
+
+@media (max-width: 899px) {
+  .layout { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .frame { grid-row: auto; top: 0; z-index: 1; height: min(486px, calc(99.2vw - 20px), 64svh); padding-top: 12px; overflow: hidden; background: var(--bg); }
+  /* on phones each entry shows its channel only, larger, so the calendar stays legible at its smaller scale */
+  .stage { width: 470px; scale: min(1, calc(100cqw / 470px), calc((64svh - 20px) / 466px)); }
+  .entry span { display: none; }
+  .day, .date { font-size: 13px; }
+  .head b { font-size: 17px; }
+  .head span { font-size: 13px; }
+  .total span { font-size: 13px; }
+  .entry em { color: var(--ink); font-size: 13px; }
+  .week { height: 74px; }
+  .ad { font-size: 12px; }
+  .ad span { display: none; }
+  .layout :global(.tlink) { grid-column: 1; }
+  .list { padding-top: 0; }
+}
